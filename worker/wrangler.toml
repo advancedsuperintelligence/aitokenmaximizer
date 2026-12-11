@@ -1,0 +1,25 @@
+name = "aitokenmaximizer"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[limits]
+cpu_ms = 50
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[vars]
+PUBLIC_ORIGIN = "https://aitokenmaximizer.advancedsuperintelligence.workers.dev"
+CONTACT_EMAIL = "advancedsuperintelligence@gmail.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aitokenmaximizer-db"
+database_id = "7ecf9851-2f14-4f88-b20b-44d7b027be36"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
