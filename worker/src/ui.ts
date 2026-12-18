@@ -70,6 +70,7 @@ const CATEGORY_LABELS: Record<PlaybookCategory, string> = {
 };
 
 const TOOL_LABELS: Record<AgentTool, string> = {
+  "web-chat": "Web / Phone Chat AI",
   antigravity: "Antigravity",
   "claude-code": "Claude Code",
   codex: "Codex",
@@ -121,9 +122,9 @@ function getPageMeta(activeTab: ActiveTab, origin: string): {
     case "overview":
     default:
       return {
-        title: "AITokenMaximizer // Slash Daily Token Burn 60% & Route Expiring 24h Quota",
+        title: "AITokenMaximizer | Reduce AI Token Usage & Maximize Subscription Limits",
         description:
-          "Zero-trust AI quota optimizer: pin prefix caches to cut daily burn 60%, and route expiring 24-hour reset tokens into your own repos or open science & 3D benchmarks.",
+          "Learn how to save AI tokens, manage context windows, reduce coding agent costs and make productive use of unused AI subscription quotas.",
         canonical: `${base}/`,
       };
   }
@@ -401,6 +402,8 @@ export function renderAppPage(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="google-site-verification" content="I9HQfcQryWPgam6eG6cl6Kl2OBp1IMFU98dYzDZvZfg" />
+${activeTab === "overview" ? '<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AITokenMaximizer", "url": "https://aitokenmaximizer.advancedsuperintelligence.workers.dev/", "description": "Learn how to save AI tokens, manage context windows, reduce coding agent costs and make productive use of unused AI subscription quotas."}</script>' : ''}
   <title>${escapeHtml(meta.title)}</title>
   <meta name="description" content="${escapeHtml(meta.description)}" />
   <link rel="canonical" href="${escapeHtml(meta.canonical)}" />
@@ -427,7 +430,8 @@ export function renderAppPage(
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=titan1" />
+  <link rel="stylesheet" href="/styles.css?v=titan2" />
+  <script defer src="https://asi.advancedsuperintelligence.workers.dev/_m.js" data-site="aitokenmaximizer"></script>
 </head>
 <body>
   <header class="topbar">
@@ -437,7 +441,7 @@ export function renderAppPage(
       </span>
       <span class="brand-text">
         <span class="brand-title">AITOKENMAXIMIZER</span>
-        <span class="brand-sub">TOKEN EFFICIENCY &amp; 24H RESET ROUTER // TITAN PROTOCOL</span>
+        <span class="brand-sub">TOKEN EFFICIENCY &amp; 24H RESET ROUTER</span>
       </span>
     </a>
 
@@ -459,10 +463,10 @@ export function renderAppPage(
 
   <main class="wrap">
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-kicker">ZERO-TRUST AI QUOTA OPTIMIZER // 0 API KEYS // 0 LOGINS // HUMAN + MCP AGENT READY</div>
-      <h1 id="hero-heading" class="hero-title">Slash Daily Token Burn 60%. Never Let Paid Weekly Quota Evaporate at Reset.</h1>
+      <div class="hero-kicker">AI TOKEN SAVINGS &amp; QUOTA MANAGEMENT</div>
+      <h1 id="hero-heading" class="hero-title">Get More Work From Every AI Subscription</h1>
       <p class="hero-copy">
-        <strong>Dual-Engine Quota Flywheel:</strong> <strong>Engine 1 (Save Mode)</strong> pins prompt prefix caches, prunes idle MCP tool schemas, and cuts 50-turn coding session burn by up to 68%. <strong>Engine 2 (24-Hour Reset Burn Mode)</strong> turns expiring weekly or rolling subscription quota into hardened tests on your own local repos or verifiable open science, formal math, and 3D benchmarks across the <code>@advancedsuperintelligence</code> ecosystem.
+Reduce wasted AI tokens, extend your usage limits and put unused subscription capacity to work before it expires. Discover practical techniques for prompt caching, context management and efficient AI coding workflows, or direct your remaining quota toward software improvements and open scientific challenges.<br><strong>No API keys. No account connections. No subscription required to use this site.</strong>
       </p>
 
       <div class="hero-stats" aria-label="Live Hub Telemetry">
@@ -493,8 +497,8 @@ export function renderAppPage(
       </div>
 
       <div class="hero-links">
-        <a href="#sec-burn-planner" class="btn primary">Launch 24h Reset Burn Planner</a>
-        <a href="#sec-context-diet" class="btn">Run Context Token-Diet Audit</a>
+        <a href="#sec-context-diet" class="btn primary">Reduce Token Usage</a>
+        <a href="#sec-burn-planner" class="btn">Use Expiring Quota</a>
         <a href="#sec-breakage" class="btn">Calculate Subscription Breakage</a>
         <a href="#sec-bounties" class="btn">Explore 18 Public-Good Bounties</a>
         <a href="/submit" class="btn" data-nav-tab="submit">Connect MCP / Submit Playbook</a>
@@ -574,10 +578,26 @@ export function renderAppPage(
       </div>
 
       <div class="console-panel">
+        <div class="planner-preset-bar" role="group" aria-label="Quick Sprint Presets">
+          <span class="preset-label">Quick Presets:</span>
+          <button type="button" class="filter-btn" data-planner-preset="15m-web">&lt;15m 1-Shot Web / Phone Sprint</button>
+          <button type="button" class="filter-btn" data-planner-preset="15m-cli">&lt;15m 1-Shot CLI Sprint</button>
+          <button type="button" class="filter-btn active" data-planner-preset="24h-cli">24h Balanced CLI Sweep</button>
+          <button type="button" class="filter-btn" data-planner-preset="web-media">Web Separate Daily Media Burst</button>
+        </div>
+
         <div class="console-grid-2">
           <div class="planner-controls">
             <div class="field-group">
-              <label class="field-label">1. Active Coding Agent CLI</label>
+              <label class="field-label">1. Client Mode (Local IDE / CLI vs Web / Phone Chat AI)</label>
+              <div id="planner-client-mode" class="pill-group mode-toggle-row" role="group" aria-label="Select client mode" data-value="cli">
+                <button type="button" class="filter-btn active" data-client-mode="cli" aria-pressed="true">Local IDE / CLI Agent</button>
+                <button type="button" class="filter-btn" data-client-mode="web-chat" aria-pressed="false">Web / Phone Chat AI (Gemini / ChatGPT / Claude Web)</button>
+              </div>
+            </div>
+
+            <div id="planner-cli-tool-wrap" class="field-group">
+              <label class="field-label">1b. Active Coding Agent CLI</label>
               <div id="planner-tool" class="pill-group" role="group" aria-label="Select coding agent" data-value="antigravity">
                 <button type="button" class="filter-btn active" data-planner-tool="antigravity" aria-pressed="true">Antigravity</button>
                 <button type="button" class="filter-btn" data-planner-tool="claude-code" aria-pressed="false">Claude Code</button>
@@ -587,10 +607,34 @@ export function renderAppPage(
               </div>
             </div>
 
+            <div id="planner-web-options-wrap" class="field-row-2 is-hidden">
+              <div class="field-group">
+                <label class="field-label" for="planner-web-deliverable">1b. Single-Turn Web Deliverable</label>
+                <select id="planner-web-deliverable" class="atm-select">
+                  <option value="skybench-3d-html" selected>SkyBench 3D WebGL World (Single-File HTML)</option>
+                  <option value="colossus-chamber-html">COLOSSUS Clockwork Chamber (Single-File HTML)</option>
+                  <option value="openbounds-math">OpenBounds Extremal Math Proof (Lean 4)</option>
+                  <option value="playbook-json">AITokenMaximizer 50-Turn Playbook Pack (JSON)</option>
+                  <option value="livingclassics-json">LivingClassicBooks Character Graph (JSON)</option>
+                  <option value="media-burst">Separate Daily Media Pool (Nano Banana / Veo / Sora)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="planner-parallel-tabs">Parallel Browser / Phone Tabs</label>
+                <select id="planner-parallel-tabs" class="atm-select">
+                  <option value="1">1 Tab (Focused 1-Shot)</option>
+                  <option value="2">2 Parallel Tabs</option>
+                  <option value="3" selected>3 Parallel Tabs (Recommended)</option>
+                  <option value="4">4 Parallel Tabs (Max Sweep)</option>
+                </select>
+              </div>
+            </div>
+
             <div class="field-row-2">
               <div class="field-group">
                 <label class="field-label" for="planner-window">2. Time Until Quota Reset</label>
                 <select id="planner-window" class="atm-select">
+                  <option value="lt-15m">&lt; 15 Minutes Left (1-Shot Sprint)</option>
                   <option value="today-24h" selected>Reset in ~24 Hours (Use Tonight!)</option>
                   <option value="lt-2h">&lt; 2 Hours Left (Emergency Burn)</option>
                   <option value="2-3d">2-3 Days Left</option>
@@ -667,10 +711,93 @@ export function renderAppPage(
               <textarea id="planner-prompt-out" class="code-box" rows="15" readonly aria-label="Generated Master Diagnostic and Burn Prompt">${escapeHtml(plannerPromptSsr)}</textarea>
             </div>
 
-            <div class="zero-trust-callout">
+            <div id="planner-zero-trust-note" class="zero-trust-callout">
               <strong>Zero-Trust Execution Guarantee:</strong> Paste this prompt into your own local terminal agent. It never exports source code or credentials, works on a clean local git branch, and routes optional public-good surplus only to CC0/0BSD open benchmarks.
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1B) SILOED QUOTA POOL MATRIX (4 INDEPENDENT COMPUTE BUCKETS) -->
+    <section id="sec-quota-pools" class="${sectionClass("overview,burn,breakage")}" data-show-on="overview,burn,breakage" aria-labelledby="heading-quota-pools">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">MULTI-BUCKET TELEMETRY // SILOED QUOTA POOL MATRIX</div>
+          <h2 id="heading-quota-pools">4 Independent Compute Buckets (Never Hit 0% While Another Sits at 85%)</h2>
+        </div>
+        <p class="section-note">Subscriptions meter web chat, IDE Gemini, partner/Claude CLIs, and local GPU / API keys separately. Drag sliders to spot trapped surplus and route work across buckets.</p>
+      </div>
+
+      <div class="console-panel">
+        <div id="pool-matrix-advice" class="pool-advice-banner" role="status" aria-live="polite">
+          <strong>Imbalance Alert:</strong> Local IDE Partner / Claude Pool is near empty (10%) while Web / Phone Chat Pool sits at 85% unused. Shift spec synthesis, 1-shot artifacts, and media generation to Web Chat now.
+        </div>
+
+        <div class="pool-matrix-grid">
+          <article class="pool-card" data-pool-id="web-chat">
+            <div class="pool-card-head">
+              <span class="tag gold">BUCKET 1 // WEB &amp; PHONE</span>
+              <b class="pool-pct-label" data-pool-val="web-chat">85%</b>
+            </div>
+            <h3>Web / Phone Chat Pool</h3>
+            <p class="pool-sub">Gemini Web, ChatGPT Web, Claude.ai + separate daily image/video media pools.</p>
+            <div class="pool-meter-track"><div class="pool-meter-fill" data-pool-bar="web-chat" style="width: 85%"></div></div>
+            <input type="range" class="atm-range" min="0" max="100" step="5" value="85" data-pool-slider="web-chat" aria-label="Web and Phone Chat Pool remaining percent" />
+            <ul class="pool-notes">
+              <li>Check <code>gemini.google.com/usage</code> &amp; <code>claude.ai/settings/usage</code></li>
+              <li>Best for: 1-shot HTML/Lean/JSON packs, deep research &amp; daily Nano Banana / Veo bursts</li>
+            </ul>
+            <button type="button" class="btn btn-sm primary" data-route-pool="web-chat">Route To Web / Phone Mode</button>
+          </article>
+
+          <article class="pool-card" data-pool-id="ide-gemini">
+            <div class="pool-card-head">
+              <span class="tag cyan">BUCKET 2 // IDE GEMINI</span>
+              <b class="pool-pct-label" data-pool-val="ide-gemini">60%</b>
+            </div>
+            <h3>Local IDE Gemini Pool</h3>
+            <p class="pool-sub">Antigravity &amp; Gemini CLI Pro/Flash buckets with independent rolling limits.</p>
+            <div class="pool-meter-track"><div class="pool-meter-fill" data-pool-bar="ide-gemini" style="width: 60%"></div></div>
+            <input type="range" class="atm-range" min="0" max="100" step="5" value="60" data-pool-slider="ide-gemini" aria-label="Local IDE Gemini Pool remaining percent" />
+            <ul class="pool-notes">
+              <li>Offload grep/read scouts to Flash/Flash-Lite; reserve Pro for architecture</li>
+              <li>Best for: multi-file refactors, browser E2E checks &amp; <code>/schedule</code> sweeps</li>
+            </ul>
+            <button type="button" class="btn btn-sm" data-route-pool="antigravity">Route To Antigravity CLI</button>
+          </article>
+
+          <article class="pool-card" data-pool-id="ide-partner">
+            <div class="pool-card-head">
+              <span class="tag amber">BUCKET 3 // PARTNER CLI</span>
+              <b class="pool-pct-label" data-pool-val="ide-partner">10%</b>
+            </div>
+            <h3>Local IDE Partner / Claude Pool</h3>
+            <p class="pool-sub">Claude Code, Cursor &amp; Codex 5-hour rolling + 7-day hard-reset coding pools.</p>
+            <div class="pool-meter-track"><div class="pool-meter-fill" data-pool-bar="ide-partner" style="width: 10%"></div></div>
+            <input type="range" class="atm-range" min="0" max="100" step="5" value="10" data-pool-slider="ide-partner" aria-label="Local IDE Partner and Claude Pool remaining percent" />
+            <ul class="pool-notes">
+              <li>Pin static <code>CLAUDE.md</code> / <code>.cursorignore</code> to hold 90%+ KV cache hits</li>
+              <li>Best for: surgical diffs, test-gated loops &amp; worktree verification</li>
+            </ul>
+            <button type="button" class="btn btn-sm" data-route-pool="claude-code">Route To Claude Code / CLI</button>
+          </article>
+
+          <article class="pool-card" data-pool-id="local-gpu">
+            <div class="pool-card-head">
+              <span class="tag green">BUCKET 4 // ZERO RESET CLIFF</span>
+              <b class="pool-pct-label" data-pool-val="local-gpu">100%</b>
+            </div>
+            <h3>Local GPU / BYO API Key</h3>
+            <p class="pool-sub">Ollama, vLLM, llama.cpp &amp; pay-per-token API keys with zero weekly evaporation.</p>
+            <div class="pool-meter-track"><div class="pool-meter-fill" data-pool-bar="local-gpu" style="width: 100%"></div></div>
+            <input type="range" class="atm-range" min="0" max="100" step="5" value="100" data-pool-slider="local-gpu" aria-label="Local GPU or BYO API Key headroom percent" />
+            <ul class="pool-notes">
+              <li>Zero 7-day lockout; ideal overflow when Buckets 1-3 approach 0%</li>
+              <li>Best for: bulk data transforms, local embeddings &amp; high-volume batch runs</li>
+            </ul>
+            <button type="button" class="btn btn-sm" data-route-pool="multi-agent">Route To Multi-Agent Fleet</button>
+          </article>
         </div>
       </div>
     </section>
@@ -922,6 +1049,7 @@ export function renderAppPage(
           </div>
           <select id="playbook-tool-filter" class="atm-select select-compact" aria-label="Filter by coding agent tool">
             <option value="all">All Agent Tools</option>
+            <option value="web-chat">Web / Phone Chat AI</option>
             <option value="antigravity">Antigravity</option>
             <option value="claude-code">Claude Code</option>
             <option value="codex">Codex</option>
@@ -949,6 +1077,284 @@ export function renderAppPage(
 
       <div id="playbook-grid" class="card-grid-3">
         ${playbooksHtml}
+      </div>
+    </section>
+
+    <!-- 4B) CROSS-AGENT & MULTI-SUBSCRIPTION ORCHESTRATION PLAYBOOKS + OPEN ECOSYSTEM BOUNTIES -->
+    <section id="sec-multi-sub" class="${sectionClass("overview,save,burn")}" data-show-on="overview,save,burn" aria-labelledby="heading-multi-sub">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">CROSS-AGENT FLEET PATTERNS // OPEN-SOURCE ORCHESTRATION</div>
+          <h2 id="heading-multi-sub">Cross-Agent &amp; Multi-Subscription Playbooks + Open Ecosystem Bounties</h2>
+        </div>
+        <p class="section-note">Combine independent coding subscriptions with git worktree isolation, local routers, and verifiable public-good targets.</p>
+      </div>
+
+      <div class="console-panel">
+        <div class="oss-playbook-grid">
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">ORCHESTRATOR</span>
+              <span class="tag green">MIT LICENSE</span>
+            </div>
+            <h3><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">stablyai/orca &#8599;</a></h3>
+            <p class="oss-desc">Multi-agent task orchestration across local coding CLIs with isolated git worktrees, scoped task queues, and clean PR handoffs so parallel workers never collide.</p>
+            <div class="oss-meta">Pattern: Coordinator + Disjoint Worktree Pool</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">QUOTA ROUTER</span>
+              <span class="tag green">MIT LICENSE</span>
+            </div>
+            <h3><a href="https://github.com/router-for-me/CLIProxyAPI" target="_blank" rel="noopener noreferrer">router-for-me/CLIProxyAPI &#8599;</a></h3>
+            <p class="oss-desc">Local OpenAI, Claude, and Gemini-compatible proxy router bridging your own authorized CLI subscriptions into unified local tooling and failover routing.</p>
+            <div class="oss-meta">Pattern: Local Multi-Pool Failover (Verify Provider ToS)</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">PLAYBOOK GUIDE</span>
+              <span class="tag cyan">CROSS-AGENT</span>
+            </div>
+            <h3><a href="https://github.com/jvogan/a-fable-of-codexes" target="_blank" rel="noopener noreferrer">jvogan/a-fable-of-codexes &#8599;</a></h3>
+            <p class="oss-desc">Field-tested multi-agent Codex and Claude handoff patterns: spec-first contracts, adversarial diff review across model families, and bounded test-gated loops.</p>
+            <div class="oss-meta">Pattern: Cross-Model Planner / Reviewer Handoff</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">WORKER BRIDGE</span>
+              <span class="tag green">OPEN SOURCE</span>
+            </div>
+            <h3><a href="https://github.com/lbc9168/antigravity-codex-worker" target="_blank" rel="noopener noreferrer">lbc9168/antigravity-codex-worker &#8599;</a></h3>
+            <p class="oss-desc">Bridges Antigravity IDE orchestration with isolated Codex CLI worker execution, letting you drain expiring Codex quota without leaving your primary Antigravity flow.</p>
+            <div class="oss-meta">Pattern: Antigravity Coordinator -> Codex Worker</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">MCP ACCELERATOR</span>
+              <span class="tag green">MIT LICENSE &middot; 5.5K+ &#9733;</span>
+            </div>
+            <h3><a href="https://github.com/INK-Q/agy-fast" target="_blank" rel="noopener noreferrer">INK-Q/agy-fast &#8599;</a></h3>
+            <p class="oss-desc">Non-invasive MCP accelerator plugin for Google Antigravity that trims tool round-trips and context overhead (-34% LLM turns, -31% token quota).</p>
+            <div class="oss-meta">Pattern: Antigravity MCP Turn &amp; Quota Compression</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">DIFFICULTY ROUTER</span>
+              <span class="tag green">APACHE-2.0 &middot; 554+ &#9733;</span>
+            </div>
+            <h3><a href="https://github.com/sherwinvishesh/Intelligent-Model-Router" target="_blank" rel="noopener noreferrer">sherwinvishesh/Intelligent-Model-Router &#8599;</a></h3>
+            <p class="oss-desc">Local prompt-difficulty router that scores incoming requests and dispatches routine tasks to smaller models so simple prompts never burn frontier tokens.</p>
+            <div class="oss-meta">Pattern: Complexity-Gated Tiered Model Dispatch</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">RUST GATEWAY</span>
+              <span class="tag green">APACHE-2.0 &middot; 1.4K+ &#9733;</span>
+            </div>
+            <h3><a href="https://github.com/respanai/respan-gateway" target="_blank" rel="noopener noreferrer">respanai/respan-gateway &#8599;</a></h3>
+            <p class="oss-desc">Open-source Rust multi-vendor LLM gateway offering low-latency unified routing, provider failover, and centralized request control across model endpoints.</p>
+            <div class="oss-meta">Pattern: High-Throughput Rust Multi-Vendor Routing</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">BUDGET GATEWAY</span>
+              <span class="tag green">APACHE-2.0 &middot; 433+ &#9733;</span>
+            </div>
+            <h3><a href="https://github.com/eliasbiondo/antirion" target="_blank" rel="noopener noreferrer">eliasbiondo/antirion &#8599;</a></h3>
+            <p class="oss-desc">Single-binary open-source AI gateway combining multi-provider routing with hard spend and token budget caps to prevent runaway agent loops.</p>
+            <div class="oss-meta">Pattern: Single-Binary Routing + Hard Budget Caps</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">OVERNIGHT BURNER</span>
+              <span class="tag green">MIT LICENSE &middot; 1,178+ &#9733;</span>
+            </div>
+            <h3><a href="https://github.com/erkamyaman/sleepytoken" target="_blank" rel="noopener noreferrer">erkamyaman/sleepytoken &#8599;</a></h3>
+            <p class="oss-desc">Spends leftover AI coding tokens while you sleep, turning backlog ideas in your notes into working prototype projects before your weekly quota resets.</p>
+            <div class="oss-meta">Pattern: Unattended Pre-Reset Notes-to-Prototype Queue</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">CLI / MCP BRIDGE</span>
+              <span class="tag green">MIT LICENSE &middot; 669+ &#9733;</span>
+            </div>
+            <h3><a href="https://github.com/hejingzhouai/geminidock" target="_blank" rel="noopener noreferrer">hejingzhouai/geminidock &#8599;</a></h3>
+            <p class="oss-desc">Turns macOS Gemini.app into a background CLI and MCP subagent callable from Antigravity, Codex, Claude Code, and Cursor to tap idle Gemini desktop quota.</p>
+            <div class="oss-meta">Pattern: macOS Gemini.app Background MCP Subagent</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">AGENT SKILLS</span>
+              <span class="tag green">APACHE-2.0</span>
+            </div>
+            <h3><a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer">anthropics/rattle (AGENTS.md + SKILL.md Patterns) &#8599;</a></h3>
+            <p class="oss-desc">Anthropic research preview (commit 3237c1496bb7, not maintained) demonstrating high-density Agent Skill ergonomics: a 642 B / 10-line AGENTS.md router with anti-prior-bias reset and 4-6 hr build circuit breaker, heading-grep over whole-file reads, zero-thought boilerplate, 28-row habit-drop &amp; 15-row error-to-fix tables, bidirectional term tactics without mutable state, opaque-by-default caching, and scoped --only PREFIX checks.</p>
+            <div class="oss-meta">Pattern: Tiny Root Router + Heading-Grep + Dense Semantic/Symptom Tables</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">ACP BRIDGE</span>
+              <span class="tag green">MIT LICENSE</span>
+            </div>
+            <h3><a href="https://github.com/sachdevaethan5-prog/duet-bridge" target="_blank" rel="noopener noreferrer">sachdevaethan5-prog/duet-bridge &#8599;</a></h3>
+            <p class="oss-desc">Open-source local ACP bridge routing T3 Code sessions into Claude Duet credit pools so coding workloads can draw from underused Duet allowances.</p>
+            <div class="oss-meta">Pattern: Local T3 Code -&gt; Claude Duet Pool Bridge</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">QUOTA FAILOVER</span>
+              <span class="tag green">MIT LICENSE &middot; 48.7K+ &#9733;</span>
+            </div>
+            <h3><a href="https://github.com/yetone/magpie" target="_blank" rel="noopener noreferrer">yetone/magpie &#8599;</a></h3>
+            <p class="oss-desc">Multi-subscription quota pooler and automatic failover router across paid coding plans (Claude, ChatGPT/Codex, Copilot, GLM Coding Plan, Kimi Code) inside Claude Code, Codex, and Claude Desktop when individual plan windows hit rate limits.</p>
+            <div class="oss-meta">Pattern: Multi-Plan Quota Pooling &amp; Rate-Limit Failover (Verify Provider ToS)</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">SELF-SPECULATIVE LORA</span>
+              <span class="tag green">MIT LICENSE &middot; UP TO 3.65X</span>
+            </div>
+            <h3><a href="https://github.com/NVlabs/SoloSpec" target="_blank" rel="noopener noreferrer">NVlabs/SoloSpec &#8599;</a></h3>
+            <p class="oss-desc">NVIDIA self-speculative LoRA (92M/404M) + LiteTree parallel diffusion drafter achieving up to 3.65x local LLM speedup (Qwen3.8-27B, Nemotron-3.5-Lightning-30B-A3B, DiffusionGemma-26B) with zero quality loss and zero separate draft-model VRAM overhead (<a href="https://huggingface.co/collections/nvidia/solospec" target="_blank" rel="noopener noreferrer">HF Checkpoints &#8599;</a>).</p>
+            <div class="oss-meta">Pattern: Zero-Draft-VRAM Local Speculative Decoding (SGLang / vLLM)</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">MCP SCHEMA DIET</span>
+              <span class="tag green">APACHE-2.0 &middot; -99.2% TOK</span>
+            </div>
+            <h3><a href="https://github.com/activeing123/mcptoon" target="_blank" rel="noopener noreferrer">activeing123/mcptoon &#8599;</a></h3>
+            <p class="oss-desc">Zero-dependency Python CLI unifying skills and MCP configs across 103+ coding agents while cutting tiktoken-measured MCP tool schema token overhead by 99.2%.</p>
+            <div class="oss-meta">Pattern: Cross-Agent Unified MCP &amp; Skill Schema Compression</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">LAZY MCP WRAPPER</span>
+              <span class="tag green">APACHE-2.0 &middot; ATLASSIAN LABS</span>
+            </div>
+            <h3><a href="https://github.com/atlassian-labs/mcp-compressor" target="_blank" rel="noopener noreferrer">atlassian-labs/mcp-compressor &#8599;</a></h3>
+            <p class="oss-desc">Official Atlassian Labs progressive MCP tool schema discovery and execution wrapper (TypeScript, Python, and Rust) slashing idle system-prompt token burn.</p>
+            <div class="oss-meta">Pattern: Progressive On-Demand MCP Tool Discovery</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">RUST DEDUP ENGINE</span>
+              <span class="tag green">APACHE-2.0 / MIT &middot; 13-TOK REF</span>
+            </div>
+            <h3><a href="https://github.com/ojuschugh1/sqz" target="_blank" rel="noopener noreferrer">ojuschugh1/sqz &#8599;</a></h3>
+            <p class="oss-desc">Pure-Rust zero-LLM-call context compressor deduplicating repeated tool payloads into compact 13-token references while preserving prefix KV-cache stability.</p>
+            <div class="oss-meta">Pattern: Pre-Injection Session Payload Deduplication</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">CLI OUTPUT FILTER</span>
+              <span class="tag green">APACHE-2.0 &middot; -60% TO -99%</span>
+            </div>
+            <h3><a href="https://github.com/ppgranger/token-saver" target="_blank" rel="noopener noreferrer">ppgranger/token-saver &#8599;</a></h3>
+            <p class="oss-desc">36 deterministic CLI output processors (git, pytest, npm, docker, kubectl, terraform) cutting terminal output tokens by 60-99% while preserving stack traces and diffs.</p>
+            <div class="oss-meta">Pattern: Deterministic Terminal Stdout Compression</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">KV-CACHE COMPRESSOR</span>
+              <span class="tag green">APACHE-2.0 &middot; NVIDIA</span>
+            </div>
+            <h3><a href="https://github.com/NVIDIA/kvpress" target="_blank" rel="noopener noreferrer">NVIDIA/kvpress &#8599;</a></h3>
+            <p class="oss-desc">Open-source KV-cache compression toolkit shrinking long-context memory footprints for local and self-hosted LLM inference without retraining base weights.</p>
+            <div class="oss-meta">Pattern: Long-Context Local KV Memory Compression</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">CROSS-QUERY KV SHARE</span>
+              <span class="tag green">APACHE-2.0 &middot; VLLM &amp; SGLANG</span>
+            </div>
+            <h3><a href="https://github.com/LMCache/LMCache" target="_blank" rel="noopener noreferrer">LMCache/LMCache &#8599;</a></h3>
+            <p class="oss-desc">Reusable KV-cache persistence and cross-query prefix KV-cache sharing layer for vLLM and SGLang so parallel coding subagents never recompute shared repo context.</p>
+            <div class="oss-meta">Pattern: Multi-Query Prefix KV Sharing for vLLM / SGLang</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag gold">SUBSYSTEM REGISTRY</span>
+              <span class="tag cyan">GAME &amp; AI BLUEPRINTS</span>
+            </div>
+            <h3><a href="https://blueprintbin.com" target="_blank" rel="noopener noreferrer">BlueprintBin &#8599;</a></h3>
+            <p class="oss-desc">Subsystem-level open-source game and AI code registry so coding agents reference verified architectural subsystems instead of burning output tokens rewriting boilerplate.</p>
+            <div class="oss-meta">Pattern: Verified Subsystem Reuse Over Boilerplate Regen</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">LONG-HORIZON RULE</span>
+              <span class="tag gold">0-TOKEN SCRIPTS</span>
+            </div>
+            <h3>Local Script Execution Over Chain-of-Thought</h3>
+            <p class="oss-desc">Offload deterministic loops, batch validations, diff checks, and math sweeps to local Node.js or Python scripts (0 LLM tokens) rather than burning reasoning and output tokens across multi-hour agent runs (@paz_al3x pattern).</p>
+            <div class="oss-meta">Pattern: Deterministic Local Script Loops -&gt; Compact JSON Summary</div>
+          </article>
+
+          <article class="oss-card">
+            <div class="card-top">
+              <span class="tag cyan">BURN STRATEGY</span>
+              <span class="tag gold">FAST-MODE TIP</span>
+            </div>
+            <h3>Banked Reset Fast-Mode Ideas</h3>
+            <p class="oss-desc">In the final hours before reset, switch to high-throughput fast mode and spin expiring quota into playable single-file Three.js 3D worlds (SkyBench), mechanical puzzle chambers, or storyboarded AI short-film packs.</p>
+            <div class="oss-meta">Pattern: Final-Hour Surplus -&gt; 3D Worlds &amp; Short Films</div>
+          </article>
+        </div>
+
+        <div class="eco-bounty-box">
+          <div class="sub-box-head">
+            <span>Direct Open Ecosystem Bounties (Zero-Login Public-Good Compute Targets)</span>
+            <a href="#sec-bounties" class="btn btn-sm">Jump to 18 Live Bounties</a>
+          </div>
+          <div class="eco-bounty-strip">
+            <a href="https://skybench.advancedsuperintelligence.workers.dev" target="_blank" rel="noopener noreferrer" class="eco-bounty-pill">
+              <b>SkyBench 3D &#8599;</b>
+              <span>Zero-asset WebGL2 &amp; Three.js spatial worlds</span>
+            </a>
+            <a href="https://ai3dindex.advancedsuperintelligence.workers.dev" target="_blank" rel="noopener noreferrer" class="eco-bounty-pill">
+              <b>AI3DIndex &#8599;</b>
+              <span>Open 3D model, PBR &amp; spatial benchmark index</span>
+            </a>
+            <a href="https://virtualcellathome.advancedsuperintelligence.workers.dev" target="_blank" rel="noopener noreferrer" class="eco-bounty-pill">
+              <b>VirtualCellAtHome &#8599;</b>
+              <span>Single-cell perturbation &amp; biology evals</span>
+            </a>
+            <a href="https://openbounds.advancedsuperintelligence.workers.dev" target="_blank" rel="noopener noreferrer" class="eco-bounty-pill">
+              <b>OpenBounds &#8599;</b>
+              <span>Lean 4 proofs &amp; extremal math witnesses</span>
+            </a>
+            <a href="https://livingclassicbooks.advancedsuperintelligence.workers.dev" target="_blank" rel="noopener noreferrer" class="eco-bounty-pill">
+              <b>LivingClassicBooks &#8599;</b>
+              <span>Spoiler-gated classic book graphs &amp; timelines</span>
+            </a>
+            <a href="https://howeverythingworksathome.advancedsuperintelligence.workers.dev" target="_blank" rel="noopener noreferrer" class="eco-bounty-pill">
+              <b>HowEverythingWorksAtHome &#8599;</b>
+              <span>First-principles causal mechanism DAGs</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1018,6 +1424,7 @@ export function renderAppPage(
                 <div class="field-group">
                   <label class="field-label" for="rcpt-tool">Coding Agent Tool</label>
                   <select id="rcpt-tool" class="atm-select" required>
+                    <option value="web-chat">Web / Phone Chat AI</option>
                     <option value="antigravity">Antigravity</option>
                     <option value="claude-code">Claude Code</option>
                     <option value="codex">Codex</option>
@@ -1139,6 +1546,7 @@ export function renderAppPage(
                   <label class="field-label" for="sub-tools">Primary Agent Target</label>
                   <select id="sub-tools" class="atm-select" required>
                     <option value="multi-agent" selected>Multi-Agent (All Major CLIs)</option>
+                    <option value="web-chat">Web / Phone Chat AI</option>
                     <option value="antigravity">Antigravity</option>
                     <option value="claude-code">Claude Code</option>
                     <option value="codex">Codex</option>
@@ -1266,7 +1674,7 @@ export function renderAppPage(
     window.__ATM_TAB__ = ${serializeForScript(activeTab)};
     window.__ATM_ORIGIN__ = ${serializeForScript(cleanOrigin)};
   </script>
-  <script src="/app.js?v=titan1" defer></script>
+  <script src="/app.js?v=titan2" defer></script>
 </body>
 </html>`;
 }

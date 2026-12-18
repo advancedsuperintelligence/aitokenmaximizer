@@ -716,25 +716,52 @@ Use Save Mode when remaining weekly quota is below 45% mid-week or whenever stre
 1. Prefix-Cache Clock Isolation: Remove dynamic wall-clock timestamps, random session IDs, and live git-status headers from the top of AGENTS.md / CLAUDE.md so 90%+ of transformer KV prefix cache stays warm across 50+ turns.
 2. Ignore-File Hygiene: Enforce strict .claudeignore / .cursorignore exclusions (node_modules, dist, build, coverage, *.lock, *.min.js, *.map).
 3. Scout-Builder Subagent Tiering: Offload grep, AST discovery, and log triage to fast scout subagents (Flash / Haiku tier) returning <=400-token JSON maps to the frontier coordinator.
-4. Lazy MCP Schema Hygiene: Disable idle global MCP tool schemas that burn 10,000-20,000 uncached tokens on every turn.
+4. Lazy MCP Schema & Tool-Output Compression: Disable idle global MCP tool schemas and compress active MCP definitions + CLI outputs via mcptoon, mcp-compressor, sqz, and token-saver.
+5. Local Script Execution Over Chain-of-Thought (@paz_al3x Long-Horizon Rule): Offload deterministic loops, batch validations, diff checks, and math sweeps to local Node/Python scripts (0 LLM tokens) emitting compact JSON summaries instead of burning reasoning/output tokens across multi-hour runs.
 
-## 3. 24-Hour Reset Burn Mode (Pre-Reset Expiring Quota Recovery)
-Use Burn Mode within 24 hours of a hard 7-day subscription reset when >=20% quota would otherwise evaporate:
-- Step 1 (Local Zero-Trust Inspection): Scan local git branches, failing tests, and TODO/FIXME hotspots with zero secrets.
-- Step 2 (4-Choice High-ROI Allocation Menu):
-  [1] Ship highest-leverage unfinished feature/refactor in local repo with full unit/E2E verification.
-  [2] Deep parallel hardening sweep (OWASP security audit, edge-case tests, mobile overflow & Lighthouse perf pass).
-  [3] Claim a verified Public-Good Ecosystem Bounty across the 7 live platforms below.
-  [4] Arm a bounded Pre-Reset Autopilot loop halting cleanly at an 8% quota safety reserve and writing HANDOFF_PRE_RESET.md.
+## 3. 24-Hour Reset Burn Mode & <15m 1-Shot Web / Phone Sprint
+Use Burn Mode within 24 hours of a hard 7-day subscription reset (or <15m 1-Shot Sprint right before reset) when >=10-20% quota would otherwise evaporate:
+- Client Modes:
+  * Local IDE / CLI Agent (Antigravity, Claude Code, Codex, Cursor, Multi-Agent): Local zero-trust repo scan + 4-choice ranked allocation menu (or immediate Turn-1 <15m sprint).
+  * Web / Phone Chat AI (Gemini Web, ChatGPT, Claude.ai): Self-contained single-turn mega-prompt with inline deliverable specs (never asks web chat to run local terminal commands or browse unindexed URLs).
+- 4 Siloed Quota Pools:
+  1. Web / Phone Chat Pool (Gemini Web / ChatGPT / Claude.ai + separate daily media pools)
+  2. Local IDE Gemini Pool (Antigravity / Gemini CLI)
+  3. Local IDE Partner / Claude Pool (Claude Code / Cursor / Codex)
+  4. Local GPU / BYO API Key Pool (Ollama / vLLM / SGLang / NVlabs SoloSpec / pay-per-token overflow)
+- Curated Open-Source Cross-Agent, Token-Efficiency, Compression & Local Acceleration Tools:
+  * yetone/magpie (MIT, 48.7k+ stars, https://github.com/yetone/magpie) - Multi-subscription quota pooler and automatic failover router across paid coding plans (Claude, ChatGPT/Codex, Copilot, GLM Coding Plan, Kimi Code) inside Claude Code, Codex, and Claude Desktop when individual plan windows hit rate limits
+  * NVlabs/SoloSpec (MIT, https://github.com/NVlabs/SoloSpec | Checkpoints: https://huggingface.co/collections/nvidia/solospec including https://huggingface.co/nvidia/Qwen3.8-27B-SoloSpec, https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec, https://huggingface.co/nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec) - NVIDIA self-speculative LoRA (92M/404M) + LiteTree parallel diffusion drafter achieving up to 3.65x local LLM speedup with zero quality loss and zero separate draft-model VRAM overhead
+  * activeing123/mcptoon (Apache-2.0, https://github.com/activeing123/mcptoon) - Zero-dependency Python CLI unifying skills & MCP configs across 103+ coding agents while cutting tiktoken-measured MCP tool schema token overhead by 99.2%
+  * atlassian-labs/mcp-compressor (Apache-2.0, https://github.com/atlassian-labs/mcp-compressor) - Official Atlassian Labs progressive MCP tool schema discovery/execution wrapper (TS/Python/Rust) slashing idle system-prompt token burn
+  * ojuschugh1/sqz (Apache-2.0 / MIT, https://github.com/ojuschugh1/sqz) - Pure-Rust zero-LLM-call context compressor deduplicating repeated tool payloads into 13-token references while preserving prefix KV-cache stability
+  * ppgranger/token-saver (Apache-2.0, https://github.com/ppgranger/token-saver) - 36 deterministic CLI output processors (git, pytest, npm, docker, kubectl, terraform) cutting terminal output tokens by 60-99% while preserving stack traces and diffs
+  * NVIDIA/kvpress (Apache-2.0, https://github.com/NVIDIA/kvpress) - Local/self-hosted KV-cache compression toolkit shrinking long-context memory footprints without retraining
+  * LMCache/LMCache (Apache-2.0, https://github.com/LMCache/LMCache) - Local/self-hosted KV-cache persistence and cross-query prefix KV-cache sharing for vLLM & SGLang
+  * BlueprintBin (https://blueprintbin.com) - Subsystem-level open-source game/AI code registry so coding agents reference verified subsystems instead of burning tokens rewriting boilerplate
+  * stablyai/orca (MIT, https://github.com/stablyai/orca) - Multi-agent worktree orchestration
+  * router-for-me/CLIProxyAPI (MIT, https://github.com/router-for-me/CLIProxyAPI) - Local multi-CLI proxy router
+  * jvogan/a-fable-of-codexes (https://github.com/jvogan/a-fable-of-codexes) - Cross-agent Codex + Claude review & handoff guide
+  * lbc9168/antigravity-codex-worker (https://github.com/lbc9168/antigravity-codex-worker) - Antigravity coordinator to Codex worker bridge
+  * INK-Q/agy-fast (MIT, 5.5k+ stars, https://github.com/INK-Q/agy-fast) - Non-invasive MCP accelerator plugin for Google Antigravity (-34% LLM turns, -31% token quota)
+  * sherwinvishesh/Intelligent-Model-Router (Apache-2.0, 554+ stars, https://github.com/sherwinvishesh/Intelligent-Model-Router) - Local prompt-difficulty router so simple prompts never burn frontier tokens
+  * respanai/respan-gateway (Apache-2.0, 1.4k+ stars, https://github.com/respanai/respan-gateway) - Open-source Rust multi-vendor LLM gateway
+  * eliasbiondo/antirion (Apache-2.0, 433+ stars, https://github.com/eliasbiondo/antirion) - Single-binary open-source AI gateway with routing and budget caps
+  * erkamyaman/sleepytoken (MIT, 1,178+ stars, https://github.com/erkamyaman/sleepytoken) - Spends leftover AI tokens while you sleep, turning ideas in your notes into working projects
+  * hejingzhouai/geminidock (MIT, 669+ stars, https://github.com/hejingzhouai/geminidock) - Turns macOS Gemini.app into a background CLI/MCP subagent for Antigravity, Codex, Claude Code, and Cursor
+  * sachdevaethan5-prog/duet-bridge (MIT, https://github.com/sachdevaethan5-prog/duet-bridge) - Open-source local ACP bridge from T3 Code to Claude Duet credit pools
+  * anthropics/rattle (Apache-2.0, commit 3237c1496bb7, https://github.com/anthropics/rattle) - Research preview (not maintained) showcasing exemplary token-saving Agent Skill architecture: 642 B / 10-line AGENTS.md router with anti-prior-bias reset and build circuit breaker, ~250-line SKILL.md files (rattle + antt) with heading-grep discipline, zero-thought import boilerplate, dense error/trap dispatch tables, and scoped --only PREFIX verification loops
+- Banked Reset Fast-Mode Ideas: In the final hours before weekly reset, switch to fast mode and spin expiring quota into playable single-file 3D worlds (SkyBench), mechanical chambers, or storyboarded AI short-film packs.
 
-## 4. The 7 Live Public-Good Ecosystem Platforms (Folding@Home for Expiring AI Tokens)
-1. SkyBench (https://skybench.advancedsuperintelligence.workers.dev) - Interactive 3D WebGL/Three.js worlds & spatial reasoning benchmarks (category: 3d-worlds).
-2. COLOSSUS (https://colossus.advancedsuperintelligence.workers.dev) - Deterministic mechanical puzzle chambers, cams, gears & kinematic verification (category: mech-puzzles).
-3. VirtualCellAtHome (https://virtualcellathome.advancedsuperintelligence.workers.dev) - Open single-cell perturbation & computational biology evaluations (category: open-biology).
-4. OpenBounds (https://openbounds.advancedsuperintelligence.workers.dev) - Computer-assisted formal math bounds, extremal combinatorics & proof certificates (category: formal-math).
-5. LivingClassicBooks (https://livingclassicbooks.advancedsuperintelligence.workers.dev) - Public-domain Gutenberg classic editions enriched with verified character graphs & chronology (category: classic-books).
-6. HowEverythingWorksAtHome (https://howeverythingworksathome.advancedsuperintelligence.workers.dev) - First-principles interactive causal mechanism DAGs & physical simulations (category: tech-tree).
-7. AITokenMaximizer (${origin}) - Reproducible 50-turn token-compression playbooks & agent efficiency benchmarks (category: self-upgrade).
+## 4. Open Public-Good Ecosystem Platforms (Folding@Home for Expiring AI Tokens)
+1. SkyBench 3D (https://skybench.advancedsuperintelligence.workers.dev) - Interactive 3D WebGL/Three.js worlds & spatial reasoning benchmarks (category: 3d-worlds).
+2. AI3DIndex (https://ai3dindex.advancedsuperintelligence.workers.dev) - Open 3D model, PBR & spatial benchmark index.
+3. COLOSSUS (https://colossus.advancedsuperintelligence.workers.dev) - Deterministic mechanical puzzle chambers, cams, gears & kinematic verification (category: mech-puzzles).
+4. VirtualCellAtHome (https://virtualcellathome.advancedsuperintelligence.workers.dev) - Open single-cell perturbation & computational biology evaluations (category: open-biology).
+5. OpenBounds (https://openbounds.advancedsuperintelligence.workers.dev) - Computer-assisted formal math bounds, extremal combinatorics & proof certificates (category: formal-math).
+6. LivingClassicBooks (https://livingclassicbooks.advancedsuperintelligence.workers.dev) - Public-domain Gutenberg classic editions enriched with verified character graphs & chronology (category: classic-books).
+7. HowEverythingWorksAtHome (https://howeverythingworksathome.advancedsuperintelligence.workers.dev) - First-principles interactive causal mechanism DAGs & physical simulations (category: tech-tree).
+8. AITokenMaximizer (${origin}) - Reproducible 50-turn token-compression playbooks & agent efficiency benchmarks (category: self-upgrade).
 
 ## 5. Open REST API Endpoints (CORS *, No Auth Required)
 - GET  ${origin}/api/health                 -> Operational health status
@@ -1446,7 +1473,9 @@ async function handleSingleMcpRpc(
 
 export default {
   async fetch(request: Request, env: Env, _ctx?: ExecutionContext): Promise<Response> {
-    const method = request.method.toUpperCase();
+    // Serve metadata probes through the same read-only routes as GET.
+    const method = request.method === "HEAD" && ["/", "/llms.txt", "/save", "/burn", "/breakage"].includes(new URL(request.url).pathname)
+      ? "GET" : request.method.toUpperCase();
 
     if (method === 'OPTIONS') {
       return new Response(null, {

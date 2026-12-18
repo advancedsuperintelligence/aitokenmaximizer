@@ -158,9 +158,9 @@ async function runSuite(): Promise<void> {
 
   let passedGroups = 0;
 
-  // GROUP 1: All 16 seed playbooks math & snippets
+  // GROUP 1: All 45 seed playbooks math & snippets
   {
-    assert(SEED_PLAYBOOKS.length === 16, `Expected 16 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
+    assert(SEED_PLAYBOOKS.length === 45, `Expected 45 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
     const seenSlugs = new Set<string>();
     for (const pb of SEED_PLAYBOOKS) {
       assert(!seenSlugs.has(pb.slug), `Duplicate playbook slug: ${pb.slug}`);
@@ -173,8 +173,17 @@ async function runSuite(): Promise<void> {
       const val = validatePlaybookInput(pb);
       assert(val.ok, `${pb.slug} failed validatePlaybookInput: ${val.errors.join("; ")}`);
     }
+    for (const requiredSlug of [
+      "local-script-execution-over-cot",
+      "mcp-schema-cli-output-compression-stack",
+      "nvidia-solospec-local-speculative-decoding",
+      "kvpress-lmcache-blueprintbin-reuse",
+      "magpie-multi-subscription-quota-failover",
+    ]) {
+      assert(seenSlugs.has(requiredSlug), `Missing required Dec 2026 playbook slug: ${requiredSlug}`);
+    }
     passedGroups++;
-    console.log("PASS [01/12] All 16 seed playbooks math, snippets, and verifier compliance");
+    console.log("PASS [01/12] All 45 seed playbooks math, snippets, and verifier compliance");
   }
 
   // GROUP 2: All 18 seed bounties across all 7 platforms & 3 budget tiers
@@ -369,8 +378,27 @@ async function runSuite(): Promise<void> {
     const apiBody = (await apiRes.json()) as { ok: boolean; plan: { mode: string } };
     assert(apiBody.ok && apiBody.plan.mode === "BURN_NOW", "API audit-plan expected BURN_NOW");
 
+    const webSprintPlan = buildQuotaAuditPlan(
+      {
+        tool: "web-chat",
+        reset_window: "lt-15m",
+        remaining_pct: 70,
+        plan_tier_usd: 200,
+        focus_mode: "public-good-bounties",
+        parallel_tabs: 3,
+        web_deliverable: "skybench-3d-html",
+      },
+      ORIGIN
+    );
+    assert(webSprintPlan.mode === "BURN_NOW", `Expected BURN_NOW for web-chat lt-15m, got ${webSprintPlan.mode}`);
+    assert(webSprintPlan.is_one_shot === true, "web-chat lt-15m must set is_one_shot=true");
+    assert(
+      webSprintPlan.master_audit_prompt.includes("Do NOT attempt to read local PC folders, terminal commands, or unindexed external websites"),
+      "web-chat prompt must explicitly forbid local terminal commands and unindexed URLs"
+    );
+
     passedGroups++;
-    console.log("PASS [05/12] Quota audit planner BURN_NOW / SAVE_RUNWAY modes & zero-trust prompts");
+    console.log("PASS [05/12] Quota audit planner BURN_NOW / SAVE_RUNWAY / Web 1-Shot modes & zero-trust prompts");
   }
 
   // GROUP 6: Context-diet auditor flags dynamic timestamps & eager MCP schemas
@@ -493,6 +521,23 @@ async function runSuite(): Promise<void> {
       assert(html.includes(`data-active-tab="${expectedTab}"`), `Route ${routePath} missing data-active-tab="${expectedTab}"`);
       assert(html.includes("/foundry-banner.webp"), `Route ${routePath} missing /foundry-banner.webp`);
       assert(html.includes("/ui-frames/console-deck.webp"), `Route ${routePath} missing /ui-frames/console-deck.webp`);
+      assert(html.includes("https://asi.advancedsuperintelligence.workers.dev/_m.js"), `Route ${routePath} missing /_m.js fleet analytics beacon`);
+      assert(html.includes('data-client-mode="web-chat"'), `Route ${routePath} missing Web/Phone Chat AI mode selector`);
+      assert(html.includes('value="lt-15m"'), `Route ${routePath} missing <15m 1-shot sprint option`);
+      assert(html.includes('id="sec-quota-pools"'), `Route ${routePath} missing Siloed Quota Pool Matrix`);
+      assert(html.includes('id="sec-multi-sub"'), `Route ${routePath} missing Cross-Agent & Multi-Subscription Playbooks`);
+      assert(html.includes("stablyai/orca") && html.includes("router-for-me/CLIProxyAPI"), `Route ${routePath} missing curated OSS orchestrators`);
+      assert(html.includes("jvogan/a-fable-of-codexes") && html.includes("lbc9168/antigravity-codex-worker"), `Route ${routePath} missing curated cross-agent playbooks`);
+      assert(html.includes("https://github.com/yetone/magpie"), `Route ${routePath} missing yetone/magpie`);
+      assert(html.includes("https://github.com/NVlabs/SoloSpec") && html.includes("https://huggingface.co/collections/nvidia/solospec"), `Route ${routePath} missing NVlabs/SoloSpec links`);
+      assert(html.includes("https://github.com/activeing123/mcptoon"), `Route ${routePath} missing activeing123/mcptoon`);
+      assert(html.includes("https://github.com/atlassian-labs/mcp-compressor"), `Route ${routePath} missing atlassian-labs/mcp-compressor`);
+      assert(html.includes("https://github.com/ojuschugh1/sqz"), `Route ${routePath} missing ojuschugh1/sqz`);
+      assert(html.includes("https://github.com/ppgranger/token-saver"), `Route ${routePath} missing ppgranger/token-saver`);
+      assert(html.includes("https://github.com/NVIDIA/kvpress") && html.includes("https://github.com/LMCache/LMCache"), `Route ${routePath} missing kvpress / LMCache`);
+      assert(html.includes("https://blueprintbin.com"), `Route ${routePath} missing BlueprintBin`);
+      assert(html.includes("Local Script Execution Over Chain-of-Thought"), `Route ${routePath} missing Local Script Execution Over Chain-of-Thought`);
+      assert(html.includes("https://ai3dindex.advancedsuperintelligence.workers.dev"), `Route ${routePath} missing AI3DIndex bounty link`);
     }
     passedGroups++;
     console.log("PASS [09/12] All 5 SSR routes (/, /save, /burn, /breakage, /submit) return 200 HTML with Titan assets");
@@ -504,6 +549,24 @@ async function runSuite(): Promise<void> {
     assert(llmsRes.status === 200, `/llms.txt status ${llmsRes.status}`);
     const llmsText = await llmsRes.text();
     assert(llmsText.includes("AITokenMaximizer") && llmsText.includes("/mcp"), "/llms.txt missing core documentation");
+    for (const expectedEntry of [
+      "https://github.com/yetone/magpie",
+      "https://github.com/NVlabs/SoloSpec",
+      "https://huggingface.co/collections/nvidia/solospec",
+      "https://huggingface.co/nvidia/Qwen3.8-27B-SoloSpec",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "https://huggingface.co/nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "https://github.com/activeing123/mcptoon",
+      "https://github.com/atlassian-labs/mcp-compressor",
+      "https://github.com/ojuschugh1/sqz",
+      "https://github.com/ppgranger/token-saver",
+      "https://github.com/NVIDIA/kvpress",
+      "https://github.com/LMCache/LMCache",
+      "https://blueprintbin.com",
+      "Local Script Execution Over Chain-of-Thought",
+    ]) {
+      assert(llmsText.includes(expectedEntry), `/llms.txt missing ${expectedEntry}`);
+    }
 
     const oaRes = await worker.fetch(new Request(`${ORIGIN}/openapi.json`), env);
     assert(oaRes.status === 200, `/openapi.json status ${oaRes.status}`);
