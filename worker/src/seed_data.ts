@@ -1158,6 +1158,584 @@ When reporting back to a parent coordinator or workflow stage:
     copies_count: 192,
     created_at: "2026-12-18T21:30:00Z",
   },
+  {
+    slug: "meta-muse-glimmer-1-5-30b-muse-inference",
+    title: "Meta Muse Glimmer 1.5 (30B, Apache-2.0) + muse-inference Local Coding Runtime",
+    tagline:
+      "Run Meta's 30B dense multimodal coding/agentic model (1M context, tunable low/medium/high/xhigh reasoning effort) on a single consumer GPU or Apple Silicon Mac via muse-inference.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 65,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 875000,
+    cache_hit_gain_pct: 32,
+    mechanism:
+      "Offloading routine repo navigation, test fixes, screenshot/UI debugging, and multi-step tool calls from metered cloud coding plans to a strong local 30B model cuts paid token burn dramatically. Meta Superintelligence Labs released Muse Glimmer 1.5 (meta-models/Muse-Glimmer-1.5-30B, Apache-2.0, ungated, ~29.6B dense parameters including a ~1.8B perception encoder, 1M-token context window, native image-text-to-text, and runtime reasoning_effort tiers: low, medium, high, xhigh) alongside official GGUF and ExecuTorch checkpoints and the standalone PyPI package muse-inference (v0.1.0rc7, built on PyTorch, ExecuTorch, and Helion kernels). Author-reported: designed for single consumer NVIDIA/AMD GPUs and Apple Silicon Macs with quantization-aware distillation and DFlash-2 speculative decoding, competing with far larger models on Terminal-Bench 4.1 and FrontierCode-AA 2.0.",
+    rule_snippet: `# Local 30B Coding & Multimodal Overflow (Meta Muse Glimmer 1.5, Apache-2.0)
+1. Install Meta's standalone local engine: 'pip install muse-inference' (or 'uv pip install muse-inference'), then pull and serve locally: 'muse-inference pull glimmer_1_5' and 'muse-inference serve'.
+2. Alternatively load official GGUF weights from huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF or ExecuTorch weights from huggingface.co/meta-models/Muse-Glimmer-1.5-ExecuTorch.
+3. Tune reasoning_effort ('low' or 'medium' for fast edits/linting; 'high' or 'xhigh' for hard debugging) so routine coding loops stay local and reserve paid cloud quota for architecture reviews.`,
+    verification_note:
+      "Verified Dec 19, 2026 via Hugging Face API (huggingface.co/meta-models/Muse-Glimmer-1.5-30B: Apache-2.0, ungated, updated 2026-12-18T21:19:44Z, 4,645 downloads, 633 likes, reasoning_effort low/medium/high/xhigh) and PyPI API (muse-inference 0.1.0rc7). Official blog: research.meta.ai/blog/muse-glimmer-1-5. Benchmark comparisons and DFlash-2 claims are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 96,
+    copies_count: 248,
+    created_at: "2026-12-19T17:00:00Z",
+  },
+  {
+    slug: "actual-cpp-upstream-tracking-llama-fork",
+    title: "actual-computer/actual-cpp: Upstream-Tracking llama.cpp Fork for Metal, DGX Spark & Blackwell (MIT)",
+    tagline:
+      "Accelerate local Q4_K/Q8_0 prefill and decode on Apple Silicon, DGX Spark (GB10), and RTX Blackwell via a CI-manifested MIT llama.cpp fork with --offline OpenAI/Anthropic serving.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 52,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 1056000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Slow local prefill on long coding contexts pushes developers back onto paid cloud APIs. actual-computer/actual-cpp (MIT, 61 stars) is an upstream-tracking fork of ggml-org/llama.cpp that preserves every upstream commit hash (so merges and cherry-picks work cleanly in both directions) and enforces a CI-verified FORK.md manifest (scripts/check-fork-manifest.sh) documenting every speed patch, switch, and test. On NVIDIA DGX Spark (GB10) and RTX Blackwell (sm_120), it adds int8 tensor-core Q4_K in-place prefill GEMMs with fused gate/up + SwiGLU (mmq-q4k-gemm.cu), Q8_0 structure-of-arrays (SoA) int8 GEMM (mmq-soa-gemm.cu; author-reported one-time repack ~0.4 s for 27B Q8_0 on GB10 and ~0.24 s on RTX PRO 6000), and fused Q4_K/Q6_K f16 GEMM, alongside Apple Silicon Metal optimizations. Its actual-server (also built as llama-server) serves OpenAI /v1/chat/completions, /v1/responses, and Anthropic /v1/messages locally, and 'actual --offline' runs strictly local with zero relay or telemetry.",
+    rule_snippet: `# Local Prefill/Decode Acceleration (actual-computer/actual-cpp, MIT)
+1. Clone github.com/actual-computer/actual-cpp and build for your hardware:
+   - Apple Silicon: 'cmake -B build -DGGML_METAL=ON && cmake --build build --config Release -j'
+   - NVIDIA CUDA (DGX Spark / RTX): 'cmake -B build -DGGML_CUDA=ON && cmake --build build --config Release -j'
+2. Serve local coding models via './build/bin/actual-server -hf <repo-GGUF> --port 8080' (or use 'actual --offline' to disable relay and telemetry).
+3. Review FORK.md to toggle or benchmark specific switches (GGML_CUDA_Q4K_SOA, GGML_CUDA_Q8_0_SOA, GGML_CUDA_Q4K_F16_FUSED) against upstream llama.cpp.`,
+    verification_note:
+      "Verified Dec 19, 2026 via GitHub API: github.com/actual-computer/actual-cpp (MIT, 61 stars), README.md, and FORK.md (CI-checked manifest, upstream base ce045362e1b7). Repack timings (~0.4 s GB10, ~0.24 s RTX PRO 6000) and blog speedups are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 204,
+    created_at: "2026-12-19T17:01:00Z",
+  },
+  {
+    slug: "nemochonk-engine-basalt-exl3-16gb-262k",
+    title: "NemoChonk Engine (Basalt v0.8.0 + EXL3): 95B Mistral 5 Nano at 262K Context on 16 GB VRAM (MIT)",
+    tagline:
+      "Run Mistral 5 Nano (95B-A7B) locally at full 262K context (--kv q4, zero NVMe) on 16 GB VRAM + 64 GB RAM with native MTP speculative decoding (~143 tok/s code, author-reported).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 62,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 912000,
+    cache_hit_gain_pct: 36,
+    mechanism:
+      "Fitting a 95B sparse MoE coding model with a 262K context window onto a single 16 GB consumer GPU eliminates cloud overflow for large-repo editing. ouroborosofficial/nemochonk-engine (MIT, built on Basalt v0.8.0) pairs an asymmetric quantization toolkit (both the recommended EXL3 3.12bpw expert pack at 42.05 GiB and the original imatrix Q3_K/Q2_K pack at 45.72 GB, keeping the 4.20 GiB dense trunk in VRAM at Q8_0 and MTP drafter experts in lossless MXFP4 with a 160-slot VRAM LRU cache) with zero-NVMe VRAM+RAM expert tiering, hybrid GPU + AVX-512 CPU MoE, --kv q4, and native 1-layer repeated MTP (--spec 8). A Dec 19, 2026 slot-lottery fix creates high-priority non-blocking CUDA streams and recommends --vram-reserve-mib 2048 for uniform Windows WDDM serving. Author-reported on RTX 5080 (16 GB) + Ryzen 9 9950X3D (64 GB DDR5, 262K context, --kv q4): ~143 tok/s EXL3 solo code decode (140.6 tok/s q3k2k, 2.53x vs Exp 0), 94.45 tok/s prose, 1,712.7 tok/s 1K batched prefill, ~160 agg tok/s at --max-running 4, and 98.0% GSM8K.",
+    rule_snippet: `# 95B Mistral 5 Nano on 16 GB VRAM + 64 GB RAM (ouroborosofficial/nemochonk-engine, MIT)
+1. Download the recommended EXL3 pack (42.05 GiB): 'huggingface-cli download ouroborosofficial/nemochonk-nano-95b nemochonk-exl3-experts.basalt'.
+2. Build Basalt for NemoChonk: 'cmake --preset release -DBASALT_MODELS=nemochonk && cmake --build --preset release --target basalt' (currently targets Blackwell sm_120/sm_121; multi-arch Ampere/Ada/Hopper CMake unlock is in progress).
+3. Serve OpenAI + Anthropic endpoints with full 262K context and WDDM VRAM reserve: './bin/basalt serve --config basalt_config.json' using kv='q4', max-context=262144, max-running=4, vram-reserve-mib=2048, and default --spec 8.`,
+    verification_note:
+      "Verified Dec 19, 2026 via GitHub API: github.com/ouroborosofficial/nemochonk-engine (MIT, built on Basalt v0.8.0) and README.md. All throughput (~143 tok/s code, 94.45 tok/s prose, 1,712.7 tok/s prefill, ~160 agg tok/s) and GSM8K (98.0%) numbers are author-reported on RTX 5080 + Ryzen 9 9950X3D.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 85,
+    copies_count: 196,
+    created_at: "2026-12-19T17:02:00Z",
+  },
+  {
+    slug: "ollama-v0-40-25-rc0-nemochonk-mlx-spec",
+    title: "Ollama v0.40.25-rc0: mlxrunner NemoChonk Import, Block Speculative Drafting & Muse Glimmer 1.5 (MIT)",
+    tagline:
+      "Run NemoChonk (Mistral 5) with quantized trunk import (#20649), overlap speculative block drafting behind lone verification (#20590), and serve muse-glimmer-1.5 (#20680) locally.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 58,
+    before_tokens_50t: 2300000,
+    after_tokens_50t: 966000,
+    cache_hit_gain_pct: 26,
+    mechanism:
+      "Keeping local Apple Silicon and Linux Ollama runtimes current avoids falling back to metered APIs for new model architectures. Ollama v0.40.25-rc0 (MIT, published Dec 19, 2026) delivers six targeted local-inference upgrades: (1) mlxrunner support for NemoChonk (Mistral 5) with quantized trunk import (PR #20649); (2) mlxrunner speculative-decoding latency hiding that drafts the next block behind a lone verification step (PR #20590); (3) native support for Meta's muse-glimmer-1.5 (PR #20680); (4) llama.cpp backend bump to b13494 (PR #20676); (5) control-token safety in mlxrunner so message text spelling a control token is tokenized as literal text instead of breaking agent tool calls (PR #20661); and (6) skipping browser auto-open on headless Linux signin (PR #20662).",
+    rule_snippet: `# Upgrade Local Ollama Runtime (ollama v0.40.25-rc0, MIT)
+1. Install or test Ollama v0.40.25-rc0+ (github.com/ollama/ollama/releases/tag/v0.40.25-rc0) on Apple Silicon or Linux.
+2. Enable mlxrunner workloads for NemoChonk (Mistral 5, quantized trunk import via PR #20649) and benefit automatically from speculative next-block drafting behind lone verification (PR #20590).
+3. Pull and route local coding/multimodal tasks to muse-glimmer-1.5 (PR #20680) with safe literal control-token handling (PR #20661) and headless Linux CLI compatibility (PR #20662).`,
+    verification_note:
+      "Verified Dec 19, 2026 via GitHub API: github.com/ollama/ollama/releases/tag/v0.40.25-rc0 (MIT, published 2026-12-19T09:09:59Z) listing merged PRs #20590, #20649, #20661, #20662, #20676, and #20680. Pre-release RC build; verify stability before production cutover.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 87,
+    copies_count: 210,
+    created_at: "2026-12-19T17:03:00Z",
+  },
+  {
+    slug: "llamacpp-b13520-vulkan-moe-cuda-q2k-kv-pause",
+    title: "llama.cpp b13518-b13520: Vulkan Fused MoE, CUDA MMQ q2_k, Strix Halo Q2_K & Unified KV Pause-Recompute (MIT)",
+    tagline:
+      "Upgrade llama.cpp to b13520+ for fused Vulkan MoE kernels (#33745), CUDA MMQ q2_k-to-q8_0 load requant (#35103), Strix Halo Q2_K matvec fix (#34335), and graceful KV-full pause-and-recompute (#33562).",
+    category: "cache-pinning",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 54,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 1012000,
+    cache_hit_gain_pct: 40,
+    mechanism:
+      "Four merged ggml-org/llama.cpp PRs across Dec 18-19, 2026 (releases b13518-b13520, MIT) directly eliminate local multi-agent serving bottlenecks and OOM-induced cloud fallbacks: (1) PR #33745 (merged Dec 19) fuses Vulkan MoE expert kernels (gate+up and down + expert sum), cutting kernel launch and intermediate memory traffic on AMD/Intel/NVIDIA Vulkan GPUs; (2) PR #35103 (merged Dec 19) adds CUDA MMQ re-quantization of q2_k to q8_0 on load, accelerating ultra-compact 2-bit local models on CUDA; (3) PR #34335 (merged Dec 19) restores multi-token Vulkan Q2_K matvec performance specifically on AMD Strix Halo iGPUs; and (4) PR #33562 (merged Dec 18) teaches llama-server to pause and recompute a request when the unified KV cache fills up instead of aborting concurrent agent slots.",
+    rule_snippet: `# Local Multi-Slot & Quantized MoE Upgrades (ggml-org/llama.cpp b13520+, MIT)
+1. Update local llama.cpp builds to release b13520 or newer (github.com/ggml-org/llama.cpp/releases/tag/b13520).
+2. On AMD Strix Halo or cross-vendor Vulkan GPUs running sparse MoE or Q2_K models, rebuild with Vulkan enabled to pick up fused MoE kernels (#33745) and restored Strix Halo Q2_K matvec speed (#34335).
+3. On CUDA GPUs running Q2_K quants, leverage MMQ q2_k-to-q8_0 load requantization (#35103), and run multi-agent parallel slots on llama-server with unified KV pause-and-recompute (#33562) so transient KV spikes pause cleanly instead of failing over to paid APIs.`,
+    verification_note:
+      "Verified Dec 19, 2026 via GitHub API: ggml-org/llama.cpp (MIT) releases b13518/b13519/b13520 and merged PRs #33562 (2026-12-18T17:45:26Z), #34335 (2026-12-19T10:09:23Z), #33745 (2026-12-19T15:28:51Z), and #35103 (2026-12-19T16:35:24Z).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 91,
+    copies_count: 230,
+    created_at: "2026-12-19T17:04:00Z",
+  },
+  {
+    slug: "vllm-qwen4exp-dflash-sglang-mistral4-dsa",
+    title: "vLLM #72364 (Qwen4Exp DSpark/DFlash) & SGLang #58069/#54256 (Mistral-Large-4 DSA + Breakable Prefill Graphs)",
+    tagline:
+      "Self-host frontier open models at lower GPU-seconds per token using vLLM Qwen4Exp speculative decoding and SGLang Mistral-Large-4 DSA fusions + persistent breakable prefill CUDA graphs (Apache-2.0).",
+    category: "parallel-batching",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex"],
+    reduction_pct: 58,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 1008000,
+    cache_hit_gain_pct: 38,
+    mechanism:
+      "Teams self-hosting open-weights coding fleets on vLLM or SGLang can cut per-token compute cost and long-context prefill latency via three Apache-2.0 PRs merged Dec 18-19, 2026: (1) vllm-project/vllm PR #72364 (merged Dec 18) enables auxiliary hidden states and DSpark/DFlash speculative decoding for Qwen4Exp, accelerating decode throughput for multi-step agent loops; (2) sgl-project/sglang PR #58069 (merged Dec 19) lands Mistral-Large-4 DeepSeek Sparse Attention (DSA) indexer fusions, elided KV-sharing disaggregated transfer, unified pool host support, and a PCP NoPE fix to reduce KV bandwidth and transfer overhead; and (3) sgl-project/sglang PR #54256 (merged Dec 18) persists breakable prefill CUDA graphs so chunked/variable-length agent prompt prefills stay graph-captured with lower CPU launch overhead.",
+    rule_snippet: `# Self-Hosted Server Engine Upgrades (vLLM & SGLang, Apache-2.0)
+1. On vLLM clusters serving Qwen4Exp, pull commits including vllm-project/vllm#72364 and configure DSpark/DFlash speculative decoding with auxiliary hidden states enabled.
+2. On SGLang clusters serving Mistral-Large-4 (especially disaggregated prefill/decode pools), pull commits including sgl-project/sglang#58069 for DSA indexer fusions, elided KV-sharing transfer, and unified pool host support.
+3. Enable persistent breakable prefill CUDA graphs (sgl-project/sglang#54256) on variable-length agent prompt workloads and benchmark TTFT/ITL before switching production traffic.`,
+    verification_note:
+      "Verified Dec 19, 2026 via GitHub API: vllm-project/vllm#72364 (Apache-2.0, merged 2026-12-18T19:14:52Z), sgl-project/sglang#54256 (Apache-2.0, merged 2026-12-18T17:02:25Z), and sgl-project/sglang#58069 (Apache-2.0, merged 2026-12-19T07:46:48Z).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 89,
+    copies_count: 218,
+    created_at: "2026-12-19T17:05:00Z",
+  },
+  {
+    slug: "comfyui-ref2va-vsa-13gb-minimax-h3",
+    title: "ComfyUI-Ref2VA-VSA: 75% Sparse Video Attention for MiniMax-H3 in ~13.5 GB VRAM (Apache-2.0)",
+    tagline:
+      "Offload character-consistent reference-to-video generation from paid video APIs to a single consumer GPU via dense-exempt multimodal prefix + 75% VSA pruning (~72s warm, ~13.5 GB VRAM, author-reported).",
+    category: "model-routing",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex"],
+    reduction_pct: 48,
+    before_tokens_50t: 2000000,
+    after_tokens_50t: 1040000,
+    cache_hit_gain_pct: 20,
+    mechanism:
+      "Generating reference-conditioned video clips via hosted APIs or naive 50-step dense diffusion burns high per-second costs or >22 GB VRAM. Kablex/ComfyUI-Ref2VA-VSA (Apache-2.0, 1,106 stars) adapts FastVideo Visual Sparse Attention (VSA) to MiniMax-H3 Reference-to-Video (Ref2VA) via its Ref2VAVSAGatePatch node: it isolates text, reference image, and reference audio conditioning tokens into a segment-pure dense-exempt prefix (preventing 3D tile straddling from corrupting identity), applies 75% top-k VSA sparsity strictly to generated video tiles, and transplants 50 learned to_gate_compress matrices onto the INT8 Ref2VA base paired with a 4-step Turbo LoRA (with tools/extract_vsa_gate.py for local gate extraction). Author-reported on RTX 4090 (1344x768, 5.16s @ 24 fps, 4 Euler steps): ~72s warm / 95.2s first run at ~13.5 GB peak VRAM, vs ~650s / ~22.5 GB native dense H3 (9x speedup) and ~135s / ~18.5 GB VDN-H3 (2.24x speedup).",
+    rule_snippet: `# Local Sparse Ref2VA Video Generation (Kablex/ComfyUI-Ref2VA-VSA, Apache-2.0)
+1. Clone github.com/Kablex/ComfyUI-Ref2VA-VSA into ComfyUI/custom_nodes/ (requires ComfyUI with MiniMax-H3 support, comfy-kitchen CUDA sol_attn, PyTorch 2.4+, CUDA 12.1+).
+2. Wire UNETLoader (Ref2VA INT8) -> LoraLoaderModelOnly (Turbo 4-Step LoRA) -> Ref2VAVSAGatePatch (fasth3_vsa_gate.safetensors, sparsity=0.75) -> MiniMaxH3SigmaShift (video=12, audio=3) -> 4-step Euler sampler, or load workflows/ref2va_vsa_4step_rtx4090.json.
+3. Optionally extract fasth3_vsa_gate.safetensors locally from a FastH3 checkpoint via 'python tools/extract_vsa_gate.py' so character-video loops stay local instead of hitting paid video APIs.`,
+    verification_note:
+      "Verified Dec 19, 2026 via GitHub API: github.com/Kablex/ComfyUI-Ref2VA-VSA (1,106 stars; exact LICENSE file inspected via gh api and confirmed Apache License 2.0; substantive nodes.py, tools/extract_vsa_gate.py, workflows/). All RTX 4090 timing (~72s warm, 95.2s first run), speedup (9x/2.24x), and peak VRAM (~13.5 GB) metrics are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 83,
+    copies_count: 188,
+    created_at: "2026-12-19T17:06:00Z",
+  },
+  {
+    slug: "blackadder-vulkan-rdna2-muse-glimmer",
+    title: "BLACKADDER: Bare-Metal C++17 + Vulkan 1.2 Engine for AMD RDNA2/RADV (AGPL-3.0)",
+    tagline:
+      "Run Meta Muse-Glimmer-1.5 30B on AMD RDNA2/RDNA3/Mesa RADV with zero ROCm/Python (author-reported 441 tok/s prefill, 61.5 tok/s --spec, 512K VRAM KV on 16 GB RX 6800 XT).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 60,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 880000,
+    cache_hit_gain_pct: 32,
+    mechanism:
+      "AMD RDNA2/RDNA3 Linux workstations often fall back to paid cloud APIs when ROCm breaks or lacks consumer-GPU support. darkfibr/blackadder (AGPL-3.0 copyleft fork of 1picassoai/orochi) compiles a single ~4.3 MB C++17 + Vulkan 1.2 binary with 40 spirv-val shaders and zero CUDA/ROCm/Python dependencies for Mesa RADV. It runs Meta Muse-Glimmer-1.5 30B (author-reported 441 tok/s prefill, 61.5 tok/s speculative decode via --spec, and 512K exact VRAM KV / 1M KV-Vault on a 16 GB RX 6800 XT) alongside Qwen4-35B-A3B and native vision/image/music paths. Note AGPL-3.0 copyleft obligations: network-hosted deployments must disclose modified source.",
+    rule_snippet: `# Local AMD RDNA2/RADV Offload (darkfibr/blackadder, AGPL-3.0)
+1. Build github.com/darkfibr/blackadder from source on Linux Mesa RADV (C++17 + Vulkan 1.2, no ROCm required).
+2. Serve Meta Muse-Glimmer-1.5 30B locally with --spec enabled for speculative decoding and 512K VRAM KV (or 1M KV-Vault) to handle long coding sessions off metered APIs.
+3. Respect AGPL-3.0 copyleft terms: keep usage strictly local or publish full modified source if exposing it over a network.`,
+    verification_note:
+      "Verified Dec 20, 2026 via GitHub API: github.com/darkfibr/blackadder (30 stars, AGPL-3.0 copyleft license, 174 files / 100 code files). All throughput (441 tok/s prefill, 61.5 tok/s --spec) and 512K/1M KV context numbers are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 194,
+    created_at: "2026-12-20T22:50:00Z",
+  },
+  {
+    slug: "causalelastic-750b-deepseek-v41-consumer-pc",
+    title: "CausalElastic-750B: DeepSeek-V4.1-Flash-1214 (748B) on 8 GB VRAM + 32 GB RAM PCs (MIT)",
+    tagline:
+      "Stream official 748B DeepSeek-V4.1-Flash weights on consumer Windows PCs without 1-2 bit GGUFs (author-reported 4.4-7.2 tok/s adaptive decode, 0 GB extra disk).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 55,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 1125000,
+    cache_hit_gain_pct: 24,
+    mechanism:
+      "Heavy frontier MoE checkpoints like DeepSeek-V4.1-Flash-1214 (748B / 475 GiB) normally force either paid API usage or degraded 1-2 bit GGUF re-downloads. AliceArchiveX/CausalElastic-750B (MIT) runs the official checkpoint directly on Windows consumer PCs (8 GB VRAM + 32-64 GB RAM) using custom C++/AVX2/AVX512 MoE kernels, disk slab caching, confidence-gated sparse expert routing with online in-RAM 3.50 bpw transcoding (Adaptive mode), plus a --strict-exact full 40-layer Top-6 native MXFP4_RAW tier. Author-reported decode speeds: 4.4-5.8 tok/s (32 GB RAM) and 6.4-7.2 tok/s (64 GB RAM) in Adaptive mode; 1.79 tok/s (32 GB) and 2.48+ tok/s (64 GB) in --strict-exact mode.",
+    rule_snippet: `# Consumer-PC 748B Local Fallback (AliceArchiveX/CausalElastic-750B, MIT)
+1. Clone github.com/AliceArchiveX/CausalElastic-750B on a Windows PC with >=8 GB VRAM and 32-64 GB RAM pointing at the official DeepSeek-V4.1-Flash-1214 safetensors directory.
+2. Use Default Adaptive mode for interactive local drafting/review (64 GB RAM recommended for tighter routing parity) or pass --strict-exact when bit-exact Top-6 MXFP4_RAW routing is required.
+3. Run benchmarks/run_bench.py locally to validate throughput and parity on your SSD/RAM tier before routing agent overflow traffic.`,
+    verification_note:
+      "Verified Dec 20, 2026 via GitHub API: github.com/AliceArchiveX/CausalElastic-750B (13 stars, MIT license, substantive 53 files / 25 code files including engine/cpp/elastic_moe_v41.cpp, engine/kernels/*.py, benchmarks/run_bench.py). All 4.4-7.2 tok/s adaptive and 1.79-2.48 tok/s strict-exact speeds are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 182,
+    created_at: "2026-12-20T22:51:00Z",
+  },
+  {
+    slug: "spark-cu-dgx-spark-mistral5-nano",
+    title: "spark.cu: Bare-Metal C++17/CUDA 13 Engine for DGX Spark (sm_121a) Mistral 5 Nano (MIT)",
+    tagline:
+      "Serve Mistral 5 Nano (95B-A7B) on NVIDIA DGX Spark GB10 sm_121a via custom MXFP4/FP8/MoE CUDA 13 kernels (author-reported 110 tok/s at 99% GSM8K).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 62,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 912000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Generic Python serving stacks leave substantial unified-memory bandwidth unused on NVIDIA DGX Spark (GB10 sm_121a). andginja/spark.cu (MIT) provides a bare-metal C++17 + CUDA 13 inference engine with dedicated sm_121a prefill, MXFP4, FP8, INT4, DSA, and adaptive MoE kernels plus an embedded HTTP server. Offloading routine coding, grep synthesis, and unit-test generation to a local DGX Spark running Mistral 5 Nano (95B-A7B) eliminates metered token burn on high-frequency turns (author-reported 110 tok/s at 99% GSM8K).",
+    rule_snippet: `# Bare-Metal DGX Spark Local Endpoint (andginja/spark.cu, MIT)
+1. Clone github.com/andginja/spark.cu on NVIDIA DGX Spark (GB10 sm_121a, CUDA 13) and build with 'make'.
+2. Fetch weights via scripts/download_mistral5_nano.sh and launch the embedded HTTP server via scripts/launch.sh.
+3. Run benchmarks/test_parity.py and benchmarks/eval_suite.py locally, then point scout/subagent coding tiers at the local endpoint to preserve frontier API quota.`,
+    verification_note:
+      "Verified Dec 20, 2026 via GitHub API: github.com/andginja/spark.cu (6 stars, MIT license, 59 files / 53 code files including src/kernels_sm121_prefill.cuh, src/kernels_mxfp4.cuh, src/http_server.cpp). Author-reported 110 tok/s and 99% GSM8K metrics.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 174,
+    created_at: "2026-12-20T22:52:00Z",
+  },
+  {
+    slug: "redgum-inference-amd-deepseek-v41-flash",
+    title: "redgum-inference: AMD GPU Local Engine for DeepSeek-V4.1-Flash MXFP4/MXFP8 (MIT)",
+    tagline:
+      "Run DeepSeek-V4.1-Flash-1214 locally on AMD GPUs with native MXFP4/MXFP8, hybrid CPU/GPU execution, NVMe Engram, and 256K context (author-reported 60 tok/s on dual R9700).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 60,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 960000,
+    cache_hit_gain_pct: 30,
+    mechanism:
+      "AMD workstation owners seeking local frontier MoE serving need native microscaling precision and tiered offloading rather than lossy re-quantization. posidon16/redgum-inference (MIT) targets DeepSeek-V4.1-Flash-1214 on AMD GPUs with native MXFP4 and MXFP8 execution, hybrid CPU/GPU expert placement, NVMe-backed Engram memory, speculative decoding, 256K context, and multimodal support. Author-reported throughput reaches 60 tok/s on dual Radeon AI PRO R9700 GPUs.",
+    rule_snippet: `# AMD Workstation DeepSeek-V4.1-Flash Serving (posidon16/redgum-inference, MIT)
+1. Clone github.com/posidon16/redgum-inference and follow docs/reproducible-build.md and scripts/install.sh.
+2. Select a hardware profile (e.g. profiles/dual-r9700.sh or profiles/native-r9700.sh) with native MXFP4/MXFP8 and NVMe Engram configured.
+3. Launch scripts/serve.sh (server/serve.py) and route long-context 256K local code reviews and multimodal tasks away from metered API plans.`,
+    verification_note:
+      "Verified Dec 20, 2026 via GitHub API: github.com/posidon16/redgum-inference (5 stars, MIT license, 192 files / 129 code files including Makefile, profiles/, server/serve.py, docs/native-precision.md). Author-reported 60 tok/s on dual Radeon AI PRO R9700s.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 81,
+    copies_count: 169,
+    created_at: "2026-12-20T22:53:00Z",
+  },
+  {
+    slug: "glimmer-turbo-win-rtx3090-1m-context",
+    title: "glimmer-turbo-win: Muse Glimmer 1.5 30B INT4 on 1x 24 GB RTX 3090 (512K-1M Context, MIT)",
+    tagline:
+      "Native Windows 11 CUDA 13.1 (sm_86) build serving 512K default and 1M context on a single 24 GB RTX 3090 via mask-free attention and hybrid SWA/global KV (author-reported).",
+    category: "cache-pinning",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 58,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 924000,
+    cache_hit_gain_pct: 42,
+    mechanism:
+      "Single-GPU 24 GB Windows workstations typically hit KV-cache OOMs beyond 32K-64K tokens, forcing long-repository coding loops back onto paid cloud context windows. ApatheticMioz/glimmer-turbo-win (MIT) packages a native Windows 11 CUDA 13.1 (sm_86) build of glimmer-turbo for Meta Muse Glimmer 1.5 30B INT4 with mask-free attention, hybrid sliding-window/global KV caching (author-reported 512K default and verified 1M context on one 24 GB RTX 3090), an API compatibility proxy, and reproducible agentic loop benchmarks.",
+    rule_snippet: `# 24 GB RTX 3090 Long-Context Windows Local Server (ApatheticMioz/glimmer-turbo-win, MIT)
+1. Install the prebuilt CUDA 13.1 sm_86 release or build from github.com/ApatheticMioz/glimmer-turbo-win on Windows 11.
+2. Serve Muse Glimmer 1.5 30B INT4 with 512K default context (or 1M mode) using hybrid SWA/global KV caching and the bundled compatibility proxy.
+3. Validate local throughput and tool-calling behavior with bench/agentic_loop.py and bench/tool_probe.py before binding IDE/CLI agents.`,
+    verification_note:
+      "Verified Dec 20, 2026 via GitHub API: github.com/ApatheticMioz/glimmer-turbo-win (4 stars, MIT license, 150 files / 30 code files including bench/agentic_loop.py, bench/serve_bench.py, RESULTS.md). All 512K/1M context and RTX 3090 benchmark claims are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 164,
+    created_at: "2026-12-20T22:54:00Z",
+  },
+  {
+    slug: "kvfit-rust-wasm-vllm-sglang-capacity-sizer",
+    title: "kvfit: Rust + WASM Queueing-Theoretic vLLM/SGLang KV-Cache Sizer & SSE Profiler (Apache-2.0)",
+    tagline:
+      "Size PagedAttention KV-cache budgets and simulate bursty SSE latency cliffs before prefix-cache thrashing triggers paid API failover.",
+    category: "cache-pinning",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex"],
+    reduction_pct: 46,
+    before_tokens_50t: 2100000,
+    after_tokens_50t: 1134000,
+    cache_hit_gain_pct: 36,
+    mechanism:
+      "Under-provisioned vLLM or SGLang KV caches silently evict shared agent prefixes during concurrent bursts, multiplying prefill compute and causing timeout fallbacks to cloud APIs. HammingLabs/kvfit (Apache-2.0, Rust + WASM, live at hamminglabs.github.io/kvfit/) models PagedAttention KV-cache memory, discrete-event scheduler queueing, prefix-cache breakage, and bursty SSE latency cliffs prior to deployment, backed by author-reported A100 80 GB validation datasets in benchmarks/results/2026-12-20-a100-80gb/.",
+    rule_snippet: `# Pre-Deployment KV-Cache & Concurrency Sizing (HammingLabs/kvfit, Apache-2.0)
+1. Open https://hamminglabs.github.io/kvfit/ or build github.com/HammingLabs/kvfit via Cargo before sizing a self-hosted vLLM/SGLang cluster.
+2. Input target model, GPU VRAM, max concurrency, and bursty agent prompt lengths to locate the PagedAttention KV eviction cliff.
+3. Cap max-num-seqs and reserve prefix-cache headroom so concurrent coding agents stay in the high-hit-rate regime instead of thrashing or failing over.`,
+    verification_note:
+      "Verified Dec 20, 2026 via GitHub API and HTTP HEAD: github.com/HammingLabs/kvfit (2 stars; exact LICENSE file inspected and confirmed Apache License 2.0; 78 files / 34 code files; live WASM app at https://hamminglabs.github.io/kvfit/ returned HTTP 200). A100 80 GB validation results are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 79,
+    copies_count: 158,
+    created_at: "2026-12-20T22:55:00Z",
+  },
+  {
+    slug: "mistral5-flash-nemochonk-4x-a100-marlin-ep4",
+    title: "Mistral5-Flash-NemoChonk-A100: 422B-A24B on 4x A100 via Marlin MXFP4 + EP=4 + 640K Context (Apache-2.0)",
+    tagline:
+      "Serve Mistral 5 Flash (422B-A24B) on 4x NVIDIA A100 (sm_80) using Marlin MXFP4 MoE, fused Triton activation, EP=4, FP8 KV cache, and 640K context (author-reported 1.45x-2.3x over Humming).",
+    category: "parallel-batching",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex"],
+    reduction_pct: 58,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 1092000,
+    cache_hit_gain_pct: 34,
+    mechanism:
+      "Older Ampere A100 (sm_80) nodes lack native Hopper/Blackwell FP4 tensor cores, making 400B+ MXFP4 MoE models slow or infeasible under default kernels. allover326/Mistral5-Flash-NemoChonk-A100 (Apache-2.0 vLLM fork) combines Marlin MXFP4 MoE with a fused Triton CLAMPED_RELU2_NO_MUL kernel, Expert Parallelism (EP=4), side-stream overlap, and FP8 KV caching to serve Mistral 5 Flash (422B-A24B) up to 640K context on 4x A100 GPUs. Author-reported sm_80 microbenchmarks show Marlin MXFP4 outperforming Humming by 1.45x-2.3x in TP=4 (M=4..8192) and 1.15x+ in EP=4.",
+    rule_snippet: `# 4x A100 (sm_80) Mistral 5 Flash Serving (allover326/Mistral5-Flash-NemoChonk-A100, Apache-2.0)
+1. Deploy from github.com/allover326/Mistral5-Flash-NemoChonk-A100 on 4x NVIDIA A100 80 GB (sm_80) nodes.
+2. Enable Marlin MXFP4 MoE with EP=4, side-stream overlap, and FP8 KV cache to unlock 640K context windows for multi-agent coding fleets.
+3. Benchmark against your baseline batch sizes (M=4..4096) before migrating production agent traffic off metered frontier endpoints.`,
+    verification_note:
+      "Verified Dec 20, 2026 via GitHub API: github.com/allover326/Mistral5-Flash-NemoChonk-A100 (2 stars, Apache-2.0 license, substantive vLLM fork with sm_80 Marlin MXFP4 MoE optimizations). All 1.45x-2.3x speedup, latency, and 640K context figures are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 78,
+    copies_count: 152,
+    created_at: "2026-12-20T22:56:00Z",
+  },
+  {
+    slug: "arcane-strix-halo-gfx1151-exl3-fp8-1m",
+    title: "Arcane: Native C++20/HIP Engine for AMD Strix Halo (gfx1151) with EXL3, FP8 & 1M Context (Apache-2.0)",
+    tagline:
+      "Serve Qwen4-35B-A3B and Qwen3.8-Flash-Next on AMD Strix Halo (Radeon 8060S) with lossless speculative decoding, tiered RAM+SSD state cache, 1M context, and OpenAI+Anthropic APIs.",
+    category: "cache-pinning",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 60,
+    before_tokens_50t: 2300000,
+    after_tokens_50t: 920000,
+    cache_hit_gain_pct: 44,
+    mechanism:
+      "AMD Strix Halo unified-memory APUs (Ryzen AI Max+ 395, Radeon 8060S, gfx1151) can hold large MoE weights plus massive KV caches when driven by a dedicated HIP engine. Sean-McRae/Arcane (Apache-2.0, live docs at sean-mcrae.github.io/Arcane/) is a native C++20 + HIP engine supporting EXL3 and native FP8 quantization, lossless speculative decoding, 1M-token context, a tiered RAM + SSD conversation state cache, vision, schema-guided structured output, and drop-in OpenAI + Anthropic local endpoints.",
+    rule_snippet: `# AMD Strix Halo Local Coding Server (Sean-McRae/Arcane, Apache-2.0)
+1. Install github.com/Sean-McRae/Arcane (docs at https://sean-mcrae.github.io/Arcane/) on AMD Strix Halo (gfx1151, ROCm, Python 3.12+).
+2. Load Qwen4-35B-A3B (EXL3 or native FP8) or Qwen3.8-Flash-Next (EXL3) with lossless speculative decoding and tiered RAM+SSD conversation state caching enabled.
+3. Point Claude Code, Codex, or OpenAI-compatible agent clients at Arcane's local Anthropic/OpenAI API endpoints to keep 1M-token repo sessions off paid plans.`,
+    verification_note:
+      "Verified Dec 20, 2026 via GitHub API and HTTP HEAD: github.com/Sean-McRae/Arcane (1 star, Apache-2.0 license, 1,656 files / 1,198 code files; live docs at https://sean-mcrae.github.io/Arcane/ returned HTTP 200). Engine capabilities and 1M context specs are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 77,
+    copies_count: 148,
+    created_at: "2026-12-20T22:57:00Z",
+  },
+  {
+    slug: "liquidlilly-stack-5gb-full-duplex-voice",
+    title: "LiquidLilly-stack: 5.2 GiB Local Full-Duplex Interruptible Voice Assistant (MIT)",
+    tagline:
+      "Replace metered realtime voice APIs with local 80ms full-duplex speech-to-speech (LFM3-Audio + Caramel-2) in 5.2 GiB VRAM on NVIDIA CUDA 13 or Apple Silicon MLX (author-reported).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 55,
+    before_tokens_50t: 1800000,
+    after_tokens_50t: 810000,
+    cache_hit_gain_pct: 18,
+    mechanism:
+      "Cloud realtime speech-to-speech APIs burn steep per-minute audio token charges during hands-free brainstorming and voice-driven coding. mahiatlinux/LiquidLilly-stack (MIT) runs full-duplex interruptible voice calls locally using LFM3-Audio and Caramel-2 with 80ms audio chunks, supporting both NVIDIA GPUs (CUDA 13) and Apple Silicon (native MLX Metal backend with zero conversion). Author-reported VRAM footprint on RTX 5060 Ti: 5.2 GiB with LiquidLilly1-INT8 (5.03 GB weights) or 6.9 GiB with full weights (6.99 GB); note author labels v1 experimental.",
+    rule_snippet: `# Local Full-Duplex Voice Offload (mahiatlinux/LiquidLilly-stack, MIT)
+1. Clone github.com/mahiatlinux/LiquidLilly-stack and run 'uv sync --frozen --no-dev' with Python 3.13 (NVIDIA CUDA 13 on Linux or Apple Silicon macOS 15+ via MLX).
+2. Download the LiquidLilly1-INT8 checkpoint (5.03 GB weights, author-reported 5.2 GiB VRAM) for lowest memory footprint and start the local voice server.
+3. Route voice brainstorming and interruptible hands-free sessions locally instead of paying per-minute cloud realtime audio rates.`,
+    verification_note:
+      "Verified Dec 20, 2026 via GitHub API: github.com/mahiatlinux/LiquidLilly-stack (33 stars, MIT license, 40 files / 28 code files including liquidlilly/server.py, liquidlilly/quantization.py, liquidlilly/mac/). 5.2 GiB VRAM and 80ms full-duplex specs are author-reported; v1 is experimental.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 85,
+    copies_count: 186,
+    created_at: "2026-12-20T22:58:00Z",
+  },
+  {
+    slug: "upstream-dec20-llamacpp-b13559-vllm-sglang-mlx",
+    title: "Dec 20 Engine Landings: llama.cpp b13559, vLLM NVFP4/KV-Offload, SGLang #59930 & MLX #5155 (MIT/Apache-2.0)",
+    tagline:
+      "Upgrade local and cluster runtimes for Metal TQ1_0, CUDA MMQ iq2_s/iq2_xs, Adreno 850 FlashAttention, RTX 4090 NVFP4 Muse-Glimmer, SM121 Humming, KV offload events, Hopper MXFP4, and Metal D=512 MLA SDPA.",
+    category: "parallel-batching",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 60,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 1000000,
+    cache_hit_gain_pct: 38,
+    mechanism:
+      "Nine upstream PRs merged on Dec 20, 2026 across four core open-source inference engines cut local and self-hosted per-token compute cost across Apple Silicon, consumer CUDA, mobile OpenCL, and Hopper clusters: (1) ggml-org/llama.cpp release b13559 (MIT) lands Metal TQ1_0 ternary matmul (#35093), CUDA MMQ load requantization of iq2_s (#35307) and iq2_xs (#35243) to q8_0, and OpenCL Adreno 850 int8 cooperative-matrix FlashAttention (#35277); (2) vllm-project/vllm (Apache-2.0) adds an RTX 4090 NVFP4 recipe for Muse-Glimmer-1.5-30B (#75957), prefers Humming over Marlin for NVFP4 W4A16 on SM121 (#70823), and publishes KV offload events from direct storage (#75986); (3) sgl-project/sglang (Apache-2.0) speeds up DeepSeek-V4.1-Flash verification and MXFP4 serving on Hopper (#59930); and (4) ml-explore/mlx (MIT, main post-v0.33.0 targeting 0.34.0) expands Metal D=512 vector SDPA for MLA and grouped-query decode (#5155).",
+    rule_snippet: `# Upstream Dec 20, 2026 Multi-Engine Upgrade Checklist (MIT / Apache-2.0)
+1. Local llama.cpp: upgrade to b13559+ for Metal TQ1_0 ternary matmul (#35093), CUDA MMQ iq2_s/iq2_xs load requant (#35307/#35243), and Adreno 850 OpenCL FlashAttention (#35277).
+2. vLLM clusters: pull commits with #75957 (RTX 4090 NVFP4 Muse-Glimmer-1.5-30B), #70823 (Humming NVFP4 W4A16 on SM121), and #75986 (direct-storage KV offload event publishing).
+3. SGLang & MLX: pull sglang #59930 for Hopper DeepSeek-V4.1-Flash MXFP4 speedup and mlx main #5155 (post-v0.33.0 / 0.34.0-dev) for Metal D=512 MLA vector SDPA decode.`,
+    verification_note:
+      "Verified Dec 20, 2026 via GitHub API: ggml-org/llama.cpp release b13559 + merged PRs #35093, #35307, #35243, #35277; vllm-project/vllm merged PRs #75957, #70823, #75986; sgl-project/sglang merged PR #59930; ml-explore/mlx merged PR #5155 (landed on main after v0.33.0; v0.34.0 tag not yet cut at verification time).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 90,
+    copies_count: 215,
+    created_at: "2026-12-20T22:59:00Z",
+  },
+  {
+    slug: "burger-factory-rust-metal4-m5-deepseek-v41",
+    title: "Burger Factory: Rust + Metal 4 NAX Engine for M5 Ultra DeepSeek-V4.1 & Co-Resident Nemotron STT (MIT)",
+    tagline:
+      "Run DeepSeek-V4.1 + co-resident Nemotron-3.5-Transcribe locally on Apple M5 Ultra with lossless speculative verification, SSD expert offload, and OpenAI/Anthropic APIs (author-reported 67.6-73.5 tok/s).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 62,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 988000,
+    cache_hit_gain_pct: 42,
+    mechanism:
+      "Large Apple Silicon M5 Ultra workstations can replace paid frontier coding and speech-to-text APIs when driven by native Metal 4 / NAX kernels instead of generic backends. DavidBairamian/burger-factory (MIT, v0.1.0 alpha) is a native Rust + MSL 4.0 inference engine for DeepSeek-V4.1 (LLM + Vision + DSpark MTP + Engram) and on-demand co-resident Nemotron-3.5-Transcribe-30B-A4B (STT + speaker diarization + word timestamps). It automates UMA expert residency with MTLIOCommandQueue SSD expert streaming, performs lossless speculative verification (TVD = 0), and dynamically lends 26 GiB of expert slots from DeepSeek to Nemotron without memory-pressure spikes. Author-reported Mac Studio M5 Ultra (256 GiB UMA, 512K context) results: ~67.6 tok/s solo (0-250K) and ~73.5 tok/s at 350K-404K context with 99.6% radix prefix cache hit rate, plus 104 tok/s (RTFx ~13.5x) on co-resident Nemotron STT.",
+    rule_snippet: `# Apple M5 Ultra Local DeepSeek-V4.1 + Co-Resident STT (DavidBairamian/burger-factory, MIT)
+1. Build from github.com/DavidBairamian/burger-factory with Rust 1.85+ on macOS 26+ (Apple Silicon M5 series): cargo build --release --bin bf
+2. Launch the OpenAI/Anthropic/oMLX-compatible server with lossless speculative decoding:
+   ./target/release/bf serve --model /path/to/DeepSeek-V4.1-Flash-oQ4e-ngram-mtp --host 127.0.0.1 --port 8000 --max-seq-len 524288 --spec
+3. Point Claude Code, Codex, or Antigravity at /v1/messages or /v1/chat/completions and send audio to /v1/audio/transcriptions so Nemotron-3.5-Transcribe co-loads on demand.`,
+    verification_note:
+      "Verified Dec 21, 2026 via GitHub API: github.com/DavidBairamian/burger-factory (5 stars, MIT license, 132 files across 11 Rust crates + metal/ MSL 4.0 shaders). All 67.6-73.5 tok/s, 99.6% prefix hit rate, and 104 tok/s Nemotron metrics are author-reported on M5 Ultra 256 GiB; v0.1.0 alpha.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 176,
+    created_at: "2026-12-21T18:10:00Z",
+  },
+  {
+    slug: "glimmer-apex-cuda-rust-96slot-muse-glimmer",
+    title: "Glimmer-Apex: CUDA + Rust 96-Slot Continuous-Batching & 1M-3.8M KV Engine for Muse Glimmer 1.5 (MIT/Apache-2.0)",
+    tagline:
+      "Serve Meta Muse Glimmer 1.5 30B + Q8_32 50-layer ViT on 24-96 GB NVIDIA GPUs with 1M-3.8M paged FP8 KV, 64-node DFlash-2 tree, and 96-slot continuous batching (author-reported up to 512.2 / 1,815.9 tok/s).",
+    category: "parallel-batching",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 64,
+    before_tokens_50t: 2800000,
+    after_tokens_50t: 1008000,
+    cache_hit_gain_pct: 46,
+    mechanism:
+      "Multi-agent coding fleets and multimodal screenshot workflows burn heavy cloud API budgets when local engines stall on Python overhead or run out of KV VRAM. fjlmcm/glimmer-apex (dual-licensed MIT OR Apache-2.0, refactored from itsthecsguy/loopy) is a zero-Python, zero-PyTorch CUDA + Rust engine for Meta Muse Glimmer 1.5 30B across sm_80/86/89/90/120a GPUs. It pairs 39+5 SWA circular ring buffers with a 13-layer 256-token paged FP8 E4M3 KV pool (~6.5 GiB per 1M tokens), quantizes the 50-layer ViT to Q8_32 (-48% VRAM to 2.06-2.21 GiB), and hands off Slot 0 from a 64-node DFlash-2 draft tree into 96-slot continuous batching with zero re-prefill and CUDA-Graph L2-fused multinomial sampling. Author-reported 6-GPU benchmarks (RTX 5090, PRO 6000, modded 48 GB 4090D, 4090, 3090, L4): up to 512.2 tok/s copy-lookup and 298.9 tok/s coding on RTX 5090 (1M context in 30.2 GiB with ViT), 3.05M-3.80M KV tokens on 48 GB 4090D, and 1,785-1,815.9 tok/s peak batch throughput.",
+    rule_snippet: `# Multi-Slot Local Muse Glimmer 1.5 Server (fjlmcm/glimmer-apex, MIT OR Apache-2.0)
+1. Clone github.com/fjlmcm/glimmer-apex on Linux with NVIDIA sm_80+ GPUs and launch ./scripts/deploy_local_gpu.sh (or MEGA_KV_POOL=1 on 48 GB+ cards for 3.05M-3.80M KV tokens).
+2. On 24 GB GPUs needing maximum text context (789K-964K KV), set ENABLE_VISION=0; keep ViT enabled for Q8_32 multimodal OCR and UI verification.
+3. Run benchmarks/verify_e2e.py and benchmarks/stress_concurrency.py before routing parallel subagent swarms to the local OpenAI endpoint.`,
+    verification_note:
+      "Verified Dec 21, 2026 via GitHub API: github.com/fjlmcm/glimmer-apex (4 stars, MIT OR Apache-2.0 dual license, 404 files including crates/loopy-cuda/kernels/glimmer.cu, glimmer_vision.cu, and benchmarks/). All 512.2 / 1,815.9 tok/s, 1M-3.8M KV, and 6-GPU benchmark numbers are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 188,
+    created_at: "2026-12-21T18:11:00Z",
+  },
+  {
+    slug: "extreme-quantize-anything-int3-int2-ternary-ptq",
+    title: "Extreme-Quantize-Anything: INT3/INT2/Ternary PTQ (Up to 16.7x Compression) + Agent PTQ Skill (MIT)",
+    tagline:
+      "Compress local vision, speech (Whisper), and robotics models to INT3/INT2/ternary with Qronos + GeoD PTQ (author-reported up to 16.7x smaller) and M5 CPU NEON/SME kernels.",
+    category: "context-diet",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 56,
+    before_tokens_50t: 1900000,
+    after_tokens_50t: 836000,
+    cache_hit_gain_pct: 20,
+    mechanism:
+      "Running auxiliary speech transcription, depth estimation, and policy models as compact local INT3/INT2/ternary checkpoints avoids paid multimodal API charges and preserves GPU VRAM for primary coding LLMs. WWangyyff/Extreme-Quantize-Anything (MIT) implements gradient-free Qronos post-training quantization, student-feature intermediate calibration, closed-form floating-point head refitting, and the GeoD ternary optimizer, plus ships Apple M5 CPU NEON/SME inference kernels and a reusable coding-agent skill (agent/extreme-quantize-anything/SKILL.md). Author-reported file compression ratios: 16.7x on SuperMimic Vibed ternary (34.79 to 2.09 MiB, 98.83% 60s sim success), 8.84x on SuperMimic Transformer INT3 (0.755 MB), 7.73x on Depth Anything V2 Small INT3 (12.84 MB, 94.29% DA-2K), and 4.07x-4.21x on Whisper Tiny/Base/Small INT3 with 1.14x-3.93x M5 CPU speedups.",
+    rule_snippet: `# Extreme Low-Bit PTQ & Local Aux Model Offload (WWangyyff/Extreme-Quantize-Anything, MIT)
+1. Clone github.com/WWangyyff/Extreme-Quantize-Anything and verify results without a GPU via: python -m unittest discover -s tests
+2. Load pre-quantized INT3 Whisper (Tiny/Base/Small) or Depth Anything V2 Small checkpoints locally on CPU/M5 instead of paying per-minute speech or vision API rates.
+3. For custom models, install agent/extreme-quantize-anything/SKILL.md into your coding agent to run reproducible Qronos/GeoD INT3/INT2/ternary PTQ sweeps on one RTX 4090.`,
+    verification_note:
+      "Verified Dec 21, 2026 via GitHub API: github.com/WWangyyff/Extreme-Quantize-Anything (3 stars, MIT license, 228 files including supermimic/, depth_anything_v2/, whisper/, agent/extreme-quantize-anything/SKILL.md, and tests/). All 16.7x compression, accuracy, and M5 CPU speedup figures are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 81,
+    copies_count: 166,
+    created_at: "2026-12-21T18:12:00Z",
+  },
+  {
+    slug: "llm-watch-llamacpp-moe-kv-tui-monitor",
+    title: "llm-watch: Zero-Dependency htop TUI Monitor & MoE Offload Launcher for llama-server (MIT)",
+    tagline:
+      "Monitor llama.cpp tok/s, KV prefix cache hit %, MoE CPU/GPU offload, PCIe TX, SSD read, and bottleneck tags in a stdlib-only Python curses TUI and profile report.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 48,
+    before_tokens_50t: 1800000,
+    after_tokens_50t: 936000,
+    cache_hit_gain_pct: 38,
+    mechanism:
+      "Unnoticed KV-cache misses, MoE CPU/SSD thrashing, or misconfigured -cmoe / ngl / KV-type flags silently cripple local llama-server throughput and push coding loops back onto metered cloud endpoints. alexlibre/llm-watch (MIT, v0.1.0a1 alpha) is a stdlib-only Python 3.10+ (curses) htop-like TUI, 1-second telemetry daemon, and interactive launcher tuned for MoE-offload llama.cpp servers on Linux and WSL2. It polls server logs, nvidia-smi, /proc, /slots, and /metrics to expose live decode/prefill tok/s, KV cache-hit %, context fill, PCIe TX, SSD read, IO PSI, and bottleneck tags, lets you edit ngl/-cmoe/KV-type presets and export .sh scripts, and summarizes median cold/warm prefill, decode tok/s, and cache-hit % per launch profile via llm-watch report.",
+    rule_snippet: `# Local llama-server KV Cache & MoE Offload Telemetry (alexlibre/llm-watch, MIT)
+1. Clone github.com/alexlibre/llm-watch on Linux/WSL2 (Python 3.10+ stdlib only) and run ./install.sh && source ~/.bashrc
+2. Start llama-server with --slots --metrics (or via the llm-watch Launch tab) and monitor KV cache-hit %, MoE offload bottlenecks, and PCIe/SSD read spikes in real time.
+3. Run 'llm-watch report' after tuning ngl, -cmoe, and KV quant presets to lock in the profile with highest warm prefill and cache-hit %.`,
+    verification_note:
+      "Verified Dec 21, 2026 via GitHub API: github.com/alexlibre/llm-watch (1 star, MIT license, 10 files including 47 KB stdlib Python llm_watch.py, 18.5 KB docs/manual.md, install.sh, and systemd user unit). Alpha v0.1.0a1; GPU/PCIe panels require nvidia-smi.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 78,
+    copies_count: 154,
+    created_at: "2026-12-21T18:13:00Z",
+  },
+  {
+    slug: "omlx-muse-glimmer-metal4-nax-tree-kernels",
+    title: "oMLX Muse Glimmer Metal 4 NAX Kernels & GPU Speculative Tree Verification Patches (Apache-2.0)",
+    tagline:
+      "Patch oMLX 0.8.7 with compact-GPU Metal 4 NAX split-K, fused CenteredRMSNorm/SwiGLU, and GPU speculative tree verify for Muse Glimmer 1.5 + DFlash2 (author-reported +33% to +55% decode).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 56,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 968000,
+    cache_hit_gain_pct: 30,
+    mechanism:
+      "Higher local speculative decode speed on compact Apple Silicon Macs keeps interactive coding turns off paid cloud subscriptions. markovnikov314/omlx-muse-glimmer-optimized-kernels (Apache-2.0, experimental 9-file patch set pinned to oMLX 0.8.7 with SHA-256 validated apply.py install and atomic revert) delivers three modular stages: (1) compact-GPU NAX S=8/S=2 split-K, fused Metal 4 skinny_swiglu, and tile-128 weight packing; (2) fused FP32-exact Metal CenteredRMSNorm, packed DFlash2 q(x)+kv(concat([ctx, x])) projection, and bounded per-segment DraftVocabulary; and (3) filtration-safe zero-bubble GPU speculative tree verification supporting BF16, Affine8, and Affine4 KV caches. Author-reported benchmarks on Apple M6 12-core (32 GB, identical BF16 KV): +32.7% mean decode (33.65 to 44.64 tok/s) and 1.51x wall throughput across 64 HumanEval/GSM8K/MT-Bench turns, and up to +54.8% (34.61 to 53.59 tok/s) on a 7-prompt coding/math suite.",
+    rule_snippet: `# oMLX 0.8.7 Metal 4 NAX & GPU Tree Verify Patches (markovnikov314/omlx-muse-glimmer-optimized-kernels, Apache-2.0)
+1. Clone github.com/markovnikov314/omlx-muse-glimmer-optimized-kernels and verify your oMLX 0.8.7 install: python3 apply.py --check
+2. Apply the modular stack (python3 apply.py --stage 3, or --stage 2 on non-NAX Macs) and restart oMLX: launchctl kickstart -k gui/$(id -u)/sh.brew.omlx
+3. Run tests/verify_kernels_and_tree.py and tests/test_tree_stochastic_unbiased.py; revert cleanly anytime with python3 apply.py --revert.`,
+    verification_note:
+      "Verified Dec 21, 2026 via GitHub API: github.com/markovnikov314/omlx-muse-glimmer-optimized-kernels (1 star; exact LICENSE file inspected and confirmed Apache License 2.0; 14 files including 92 KB combined patch, 42 KB + 37 KB test suites, and M6 benchmark JSON). All +32.7% to +55% speedup figures are author-reported on Apple M6 12-core 32 GB.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 168,
+    created_at: "2026-12-21T18:14:00Z",
+  },
+  {
+    slug: "vram-shift-cuda-single-gpu-oversubscription",
+    title: "VRAMShift: Transparent CUDA VRAM Oversubscription Across llama.cpp, Basalt & ComfyUI (Apache-2.0)",
+    tagline:
+      "Keep local LLMs, image, and video models co-resident on one NVIDIA GPU via CUDA-layer RAM paging with zero app changes or API proxy (author-reported 29.18s vs 73.53s/88.70s workflow time).",
+    category: "parallel-batching",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 58,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 1008000,
+    cache_hit_gain_pct: 34,
+    mechanism:
+      "Co-running a local coding LLM alongside local image or video generators on a single 8-24 GB NVIDIA GPU normally causes CUDA OOMs or slow unload/reload churn that pushes developers back onto paid cloud APIs. Syraxius/vram-shift (Apache-2.0, experimental alpha, 100% Rust controller + CLI with Lean 4 formal verification of scheduling and memory handoffs) operates at the CUDA layer on Windows 11 and Linux to transparently pause lower-priority jobs (such as ComfyUI), page tracked VRAM into system RAM, serve higher-priority llama.cpp or Basalt requests at their native APIs with zero app code changes or proxy, and restore exact GPU addresses to resume renders mid-job. Author-reported RTX 4090 (24 GB, Windows) benchmarks: 29.18s for 3 LLM replies + 1 Qwen Image render (vs 73.53s native sleep/unload and 88.70s llama-swap), 1.91-3.41s TTFT interrupting a live render, and 46.9 GiB paged across three live apps with pixel-exact outputs.",
+    rule_snippet: `# Single-GPU CUDA VRAM Oversubscription (Syraxius/vram-shift, Apache-2.0)
+1. Clone github.com/Syraxius/vram-shift on a single-GPU NVIDIA Windows 11 or Linux host and prepare a verified kit: python tools/prepare_kit.py ./VRAMShift-portable --main --revision "$(git rev-parse HEAD)"
+2. Run Diagnostics on an idle GPU, then register llama.cpp / Basalt at High priority and ComfyUI at Normal priority on distinct ports.
+3. Let coding agents query llama.cpp mid-render without manual unload/reload or paid cloud API fallback; verify round-trip fidelity before long unattended jobs.`,
+    verification_note:
+      "Verified Dec 21, 2026 via GitHub API: github.com/Syraxius/vram-shift (0 stars, Apache-2.0 license, 429 files including Rust controller/CLI, Lean 4 formal verification proofs, and experiment docs). All 29.18s workflow, 1.91-3.41s TTFT, and 46.9 GiB handoff metrics are author-reported; experimental alpha.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 83,
+    copies_count: 172,
+    created_at: "2026-12-21T18:15:00Z",
+  },
 ];
 
 export const SEED_BOUNTIES: EcosystemBounty[] = [

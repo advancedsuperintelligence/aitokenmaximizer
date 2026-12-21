@@ -158,9 +158,9 @@ async function runSuite(): Promise<void> {
 
   let passedGroups = 0;
 
-  // GROUP 1: All 45 seed playbooks math & snippets
+  // GROUP 1: All 68 seed playbooks math & snippets
   {
-    assert(SEED_PLAYBOOKS.length === 45, `Expected 45 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
+    assert(SEED_PLAYBOOKS.length === 68, `Expected 68 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
     const seenSlugs = new Set<string>();
     for (const pb of SEED_PLAYBOOKS) {
       assert(!seenSlugs.has(pb.slug), `Duplicate playbook slug: ${pb.slug}`);
@@ -179,11 +179,27 @@ async function runSuite(): Promise<void> {
       "nvidia-solospec-local-speculative-decoding",
       "kvpress-lmcache-blueprintbin-reuse",
       "magpie-multi-subscription-quota-failover",
+      "blackadder-vulkan-rdna2-muse-glimmer",
+      "causalelastic-750b-deepseek-v41-consumer-pc",
+      "spark-cu-dgx-spark-mistral5-nano",
+      "redgum-inference-amd-deepseek-v41-flash",
+      "glimmer-turbo-win-rtx3090-1m-context",
+      "kvfit-rust-wasm-vllm-sglang-capacity-sizer",
+      "mistral5-flash-nemochonk-4x-a100-marlin-ep4",
+      "arcane-strix-halo-gfx1151-exl3-fp8-1m",
+      "liquidlilly-stack-5gb-full-duplex-voice",
+      "upstream-dec20-llamacpp-b13559-vllm-sglang-mlx",
+      "burger-factory-rust-metal4-m5-deepseek-v41",
+      "glimmer-apex-cuda-rust-96slot-muse-glimmer",
+      "extreme-quantize-anything-int3-int2-ternary-ptq",
+      "llm-watch-llamacpp-moe-kv-tui-monitor",
+      "omlx-muse-glimmer-metal4-nax-tree-kernels",
+      "vram-shift-cuda-single-gpu-oversubscription",
     ]) {
       assert(seenSlugs.has(requiredSlug), `Missing required Dec 2026 playbook slug: ${requiredSlug}`);
     }
     passedGroups++;
-    console.log("PASS [01/12] All 45 seed playbooks math, snippets, and verifier compliance");
+    console.log("PASS [01/12] All 68 seed playbooks math, snippets, and verifier compliance");
   }
 
   // GROUP 2: All 18 seed bounties across all 7 platforms & 3 budget tiers
