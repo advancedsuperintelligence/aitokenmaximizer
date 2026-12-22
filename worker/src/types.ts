@@ -5,8 +5,24 @@ export interface Env {
   CONTACT_EMAIL: string;
 }
 
-export type AgentTool = "antigravity" | "claude-code" | "codex" | "cursor" | "multi-agent";
+export type AgentTool =
+  | "web-chat"
+  | "antigravity"
+  | "claude-code"
+  | "codex"
+  | "cursor"
+  | "multi-agent";
+
 export type BudgetTier = "quick-50k" | "medium-250k" | "mega-1m";
+
+export type ArtifactKind =
+  | "html-3d"
+  | "typescript"
+  | "lean4"
+  | "json-pack"
+  | "python"
+  | "markdown";
+
 export type PlaybookCategory =
   | "cache-pinning"
   | "context-diet"
@@ -40,7 +56,14 @@ export interface EcosystemBounty {
   platform_name: string;
   platform_url: string;
   platform_badge: string;
-  category: "3d-worlds" | "mech-puzzles" | "open-biology" | "formal-math" | "classic-books" | "tech-tree" | "self-upgrade";
+  category:
+    | "3d-worlds"
+    | "mech-puzzles"
+    | "open-biology"
+    | "formal-math"
+    | "classic-books"
+    | "tech-tree"
+    | "self-upgrade";
   budget_tier: BudgetTier;
   est_tokens_label: string;
   est_minutes: number;
@@ -68,6 +91,20 @@ export interface BurnReceipt {
   created_at: string;
 }
 
+export interface WebArtifact {
+  id: string;
+  title: string;
+  bounty_slug: string;
+  artifact_kind: ArtifactKind;
+  source_client: string;
+  model_name: string;
+  builder_handle: string;
+  tokens_utilized: number;
+  content: string;
+  byte_length: number;
+  created_at: string;
+}
+
 export interface GlobalStats {
   verified_playbooks: number;
   proving_playbooks: number;
@@ -77,6 +114,7 @@ export interface GlobalStats {
   total_expiring_tokens_routed: number;
   total_recovered_usd: number;
   total_votes: number;
+  hosted_artifacts?: number;
   ecosystem_live: {
     skybench_worlds: number;
     colossus_chambers: number;
@@ -93,4 +131,5 @@ export interface HubSnapshot {
   playbooks: TokenPlaybook[];
   bounties: EcosystemBounty[];
   recent_receipts: BurnReceipt[];
+  recent_artifacts?: WebArtifact[];
 }

@@ -1639,6 +1639,218 @@ html[data-theme="light"] .atm-card:hover {
   border-color: var(--gold);
 }
 
+/* Client Mode Toggle, Quick Presets, Siloed Quota Pool Matrix & Cross-Agent OSS Playbooks */
+.planner-preset-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mode-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mode-toggle-row .filter-btn {
+  flex: 1 1 200px;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.pool-advice-banner {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(229, 184, 92, 0.45);
+  background: linear-gradient(90deg, rgba(229, 184, 92, 0.14), rgba(110, 244, 255, 0.06));
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.48;
+}
+
+.pool-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+}
+
+.pool-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pool-pct-label {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--gold-bright);
+}
+
+.pool-card h3 {
+  font-size: 14.5px;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.pool-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.pool-meter-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(154, 179, 212, 0.16);
+  overflow: hidden;
+}
+
+.pool-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--cyan));
+  transition: width 0.18s ease;
+}
+
+.pool-meter-fill[data-level="low"] {
+  background: linear-gradient(90deg, var(--danger), var(--amber));
+}
+
+.pool-meter-fill[data-level="high"] {
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+}
+
+.pool-notes {
+  margin: 2px 0 4px 16px;
+  font-size: 11.8px;
+  color: var(--muted);
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+}
+
+.pool-notes code {
+  color: var(--cyan);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.oss-playbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.oss-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+}
+
+.oss-card h3 {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.oss-card h3 a {
+  color: var(--gold-bright);
+  overflow-wrap: anywhere;
+}
+
+.oss-desc {
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.48;
+  flex: 1 1 auto;
+}
+
+.oss-meta {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.eco-bounty-box {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.eco-bounty-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.eco-bounty-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+  color: var(--text);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.eco-bounty-pill:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.eco-bounty-pill b {
+  font-size: 13px;
+  color: var(--gold-bright);
+}
+
+.eco-bounty-pill span {
+  font-size: 11.8px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+html[data-theme="light"] .pool-card,
+html[data-theme="light"] .oss-card,
+html[data-theme="light"] .eco-bounty-pill {
+  background: var(--surface-hi);
+}
+
+html[data-theme="light"] .pool-advice-banner {
+  background: #fdf8ee;
+  border-color: var(--border-strong);
+}
+
 /* Footer */
 .footer {
   position: relative;
@@ -1692,8 +1904,13 @@ html[data-theme="light"] .atm-card:hover {
   .console-grid-2,
   .ledger-grid-2,
   .submit-grid-2,
-  .card-grid-3 {
+  .card-grid-3,
+  .oss-playbook-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .pool-matrix-grid,
+  .eco-bounty-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .diet-stats-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1843,7 +2060,9 @@ html[data-theme="light"] .atm-card:hover {
     font-size: 19px;
   }
 
-  .telemetry-strip {
+  .telemetry-strip,
+  .pool-matrix-grid,
+  .eco-bounty-strip {
     grid-template-columns: minmax(0, 1fr);
   }
 

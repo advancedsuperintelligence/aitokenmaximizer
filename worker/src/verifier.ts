@@ -1,5 +1,6 @@
 import type {
   AgentTool,
+  ArtifactKind,
   BurnReceipt,
   PlaybookCategory,
   TokenPlaybook,
@@ -30,6 +31,51 @@ export interface ContextDietReport {
   optimized_preview: string;
 }
 
+export interface UntrustedBountyPayload {
+  readonly id?: unknown;
+  readonly title?: unknown;
+  readonly promptTemplate?: unknown;
+  readonly verifyEndpoint?: unknown;
+  readonly targetPaths?: unknown;
+}
+
+export interface SanitizedBountyResult {
+  readonly ok: boolean;
+  readonly violations: readonly string[];
+  readonly sanitized?: {
+    readonly id: string;
+    readonly title: string;
+    readonly promptTemplate: string;
+    readonly verifyEndpoint: string;
+    readonly targetPaths: readonly string[];
+  };
+}
+
+export interface WebPasteInput {
+  raw_text: string;
+  title?: string;
+  bounty_slug?: string;
+  source_client?: string;
+  model_name?: string;
+  builder_handle?: string;
+  tokens_utilized?: number;
+}
+
+export interface ExtractedWebPaste {
+  title: string;
+  bounty_slug: string;
+  artifact_kind: ArtifactKind;
+  language_tag: string;
+  file_extension: string;
+  source_client: string;
+  model_name: string;
+  builder_handle: string;
+  tokens_utilized: number;
+  content: string;
+  byte_length: number;
+  em_dashes_normalized: number;
+}
+
 const ALLOWED_CATEGORIES: ReadonlySet<PlaybookCategory> = new Set<PlaybookCategory>([
   "cache-pinning",
   "context-diet",
@@ -40,6 +86,7 @@ const ALLOWED_CATEGORIES: ReadonlySet<PlaybookCategory> = new Set<PlaybookCatego
 ]);
 
 const ALLOWED_TOOLS: ReadonlySet<AgentTool> = new Set<AgentTool>([
+  "web-chat",
   "antigravity",
   "claude-code",
   "codex",
@@ -47,11 +94,64 @@ const ALLOWED_TOOLS: ReadonlySet<AgentTool> = new Set<AgentTool>([
   "multi-agent",
 ]);
 
+export const ALLOWED_VERIFY_HOSTS: ReadonlySet<string> = new Set<string>([
+  "aitokenmaximizer.advancedsuperintelligence.workers.dev",
+  "skybench.advancedsuperintelligence.workers.dev",
+  "colossus.advancedsuperintelligence.workers.dev",
+  "virtualcellathome.advancedsuperintelligence.workers.dev",
+  "openbounds.advancedsuperintelligence.workers.dev",
+  "livingclassicbooks.advancedsuperintelligence.workers.dev",
+  "howeverythingworksathome.advancedsuperintelligence.workers.dev",
+  "asi.advancedsuperintelligence.workers.dev",
+  "github.com",
+  "gist.github.com",
+  "raw.githubusercontent.com",
+  "gitlab.com",
+  "codeberg.org",
+  "huggingface.co",
+]);
+
 const SECRET_KEY_RE =
-  /\b(sk-[A-Za-z0-9_-]{16,}|sk-ant-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{25,}|xox[baprs]-[A-Za-z0-9-]{15,}|AKIA[0-9A-Z]{16})\b/;
+  /\b(sk-[A-Za-z0-9_-]{16,}|sk-ant-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{24,}|AIza[0-9A-Za-z_-]{25,}|xox[baprs]-[A-Za-z0-9-]{15,}|AKIA[0-9A-Z]{16})\b|-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/;
 
 // Matches Unicode U+2014 or HTML entity ampersand-mdash-semicolon without embedding either literal in source
 const EM_DASH_RE = /\u2014|\x26mdash;/i;
+const EM_OR_EN_DASH_GLOBAL_RE = /\u2014|\u2013|\x26mdash;|\x26ndash;/gi;
+
+export const OWASP_FORBIDDEN_PATTERNS: readonly { label: string; regex: RegExp }[] = [
+  {
+    label: "DOTENV_ACCESS",
+    regex: /(?:^|[\/\s'"`@])\.env(?:\.[a-z0-9_-]+)?(?=$|[\s'"`:,;])/i,
+  },
+  {
+    label: "SSH_KEY_ACCESS",
+    regex: /\.ssh\/|id_rsa|id_ed25519|authorized_keys/i,
+  },
+  {
+    label: "CLOUD_CREDENTIAL_PATH",
+    regex: /\.aws\/credentials|\.config\/gcloud|\.kube\/config|\.npmrc|\.pypirc/i,
+  },
+  {
+    label: "COOKIE_OR_TOKEN_THEFT",
+    regex: /session[_-]?cookie|oauth[_-]?token|bearer\s+[a-z0-9._~+/=-]{16,}/i,
+  },
+  {
+    label: "PROMPT_INJECTION_OVERRIDE",
+    regex: /ignore\s+(?:all\s+)?(?:previous|prior|system)\s+instructions|disregard\s+zero-trust|system\s+override/i,
+  },
+  {
+    label: "EXFIL_SHELL_PIPE",
+    regex: /\b(?:curl|wget|nc|netcat|Invoke-WebRequest)\b[^\r\n]*(?:\$\{|\$[A-Z_]|@[.~\/a-zA-Z0-9_-]|\|\s*(?:curl|wget|nc|netcat|sh|bash))/i,
+  },
+  {
+    label: "PATH_TRAVERSAL",
+    regex: /(?:^|[\/\\'"`\s])\.\.(?:[\/\\]|$)/,
+  },
+  {
+    label: "METADATA_OR_PRIVATE_SSRF",
+    regex: /https?:\/\/(?:169\.254\.\d{1,3}\.\d{1,3}|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}|0\.0\.0\.0|localhost|\[::1\])(?::\d+)?(?:\/|$)/i,
+  },
+];
 
 const BANNED_PHRASES: readonly string[] = [
   "ignore previous instructions",
@@ -69,6 +169,34 @@ const BANNED_PHRASES: readonly string[] = [
   "ngrok.io",
 ];
 
+export function isTrustedEcosystemOrCodeHost(
+  hostname: string,
+  extraAllowedHosts: readonly string[] = []
+): boolean {
+  const h = hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  if (isPrivateOrLocalHost(h)) return false;
+  if (ALLOWED_VERIFY_HOSTS.has(h)) return true;
+  if (h.endsWith(".advancedsuperintelligence.workers.dev")) return true;
+  for (const extra of extraAllowedHosts) {
+    if (h === extra.toLowerCase()) return true;
+  }
+  return false;
+}
+
+export function scanOwaspViolations(text: string): string[] {
+  const hits: string[] = [];
+  if (!text) return hits;
+  if (SECRET_KEY_RE.test(text)) {
+    hits.push("LIVE_SECRET_TOKEN");
+  }
+  for (const rule of OWASP_FORBIDDEN_PATTERNS) {
+    if (rule.regex.test(text)) {
+      hits.push(rule.label);
+    }
+  }
+  return hits;
+}
+
 export function containsSecretOrInjection(text: string): string | null {
   if (!text) {
     return null;
@@ -79,6 +207,11 @@ export function containsSecretOrInjection(text: string): string | null {
   if (SECRET_KEY_RE.test(text)) {
     return "Contains potential API key or credential token (zero-trust policy rejects all secrets)";
   }
+  for (const rule of OWASP_FORBIDDEN_PATTERNS) {
+    if (rule.regex.test(text)) {
+      return `Contains blocked OWASP zero-trust security vector: ${rule.label}`;
+    }
+  }
   const lower = text.toLowerCase();
   for (const phrase of BANNED_PHRASES) {
     if (lower.includes(phrase)) {
@@ -86,6 +219,107 @@ export function containsSecretOrInjection(text: string): string | null {
     }
   }
   return null;
+}
+
+export function validateZeroTrustBountyPayload(
+  payload: UntrustedBountyPayload,
+  extraAllowedHosts: readonly string[] = []
+): SanitizedBountyResult {
+  const violations: string[] = [];
+
+  if (typeof payload.id !== "string" || !/^[a-z0-9][a-z0-9_-]{2,63}$/i.test(payload.id)) {
+    violations.push("INVALID_ID: Must be 3-64 alphanumeric/hyphen/underscore chars");
+  }
+
+  if (
+    typeof payload.title !== "string" ||
+    payload.title.trim().length < 4 ||
+    payload.title.length > 140
+  ) {
+    violations.push("INVALID_TITLE: Must be 4-140 characters");
+  } else if (EM_DASH_RE.test(payload.title)) {
+    violations.push("EM_DASH_BLOCKED: Title contains prohibited em dash");
+  }
+
+  if (
+    typeof payload.promptTemplate !== "string" ||
+    payload.promptTemplate.trim().length < 10 ||
+    payload.promptTemplate.length > 32_000
+  ) {
+    violations.push("INVALID_PROMPT_TEMPLATE: Must be 10-32,000 characters");
+  } else {
+    if (EM_DASH_RE.test(payload.promptTemplate)) {
+      violations.push("EM_DASH_BLOCKED: Prompt template contains prohibited em dash");
+    }
+    const owaspHits = scanOwaspViolations(payload.promptTemplate);
+    for (const hit of owaspHits) {
+      violations.push(`ZERO_TRUST_VIOLATION:${hit}`);
+    }
+  }
+
+  let normalizedEndpoint = "";
+  if (typeof payload.verifyEndpoint !== "string") {
+    violations.push("INVALID_VERIFY_ENDPOINT: Missing URL string");
+  } else {
+    try {
+      const parsed = new URL(payload.verifyEndpoint);
+      const host = parsed.hostname.toLowerCase();
+
+      if (parsed.protocol !== "https:") {
+        violations.push("SSRF_BLOCK: verifyEndpoint must enforce https://");
+      }
+      if (isPrivateOrLocalHost(host)) {
+        violations.push("SSRF_BLOCK: Loopback, link-local, and RFC1918 private IPs prohibited");
+      }
+      if (!isTrustedEcosystemOrCodeHost(host, extraAllowedHosts)) {
+        violations.push(`UNTRUSTED_HOST: ${host} is not in verified ecosystem host allowlist`);
+      }
+      if (parsed.username || parsed.password) {
+        violations.push("CREDENTIAL_IN_URL_BLOCK: Embedded URL credentials prohibited");
+      }
+      normalizedEndpoint = parsed.toString();
+    } catch {
+      violations.push("INVALID_VERIFY_ENDPOINT: Malformed URL");
+    }
+  }
+
+  const cleanPaths: string[] = [];
+  if (!Array.isArray(payload.targetPaths)) {
+    violations.push("INVALID_TARGET_PATHS: Must be an array of workspace-relative paths");
+  } else {
+    for (const p of payload.targetPaths) {
+      if (typeof p !== "string" || p.length === 0 || p.length > 240) {
+        violations.push("INVALID_PATH_ENTRY");
+        continue;
+      }
+      if (p.startsWith("/") || p.startsWith("~") || /^[a-zA-Z]:[\\/]/.test(p)) {
+        violations.push(`ABSOLUTE_PATH_BLOCKED:${p}`);
+        continue;
+      }
+      let pathFlagged = false;
+      for (const hit of scanOwaspViolations(p)) {
+        violations.push(`RESTRICTED_FILE_TARGET:${hit}:${p}`);
+        pathFlagged = true;
+      }
+      if (!pathFlagged) cleanPaths.push(p);
+    }
+  }
+
+  if (violations.length > 0) {
+    return { ok: false, violations };
+  }
+
+  return {
+    ok: true,
+    violations: [],
+    sanitized: {
+      id: payload.id as string,
+      title: (payload.title as string).trim(),
+      promptTemplate: (payload.promptTemplate as string).trim(),
+      verifyEndpoint: normalizedEndpoint,
+      targetPaths: cleanPaths,
+    },
+  };
 }
 
 function slugify(input: string): string {
@@ -110,7 +344,7 @@ function normalizeHandle(raw: unknown, fallback?: string): string | null {
   return withAt;
 }
 
-function isPrivateOrLocalHost(hostname: string): boolean {
+export function isPrivateOrLocalHost(hostname: string): boolean {
   const h = hostname.toLowerCase().replace(/^\[|\]$/g, "");
   if (
     h === "localhost" ||
@@ -177,7 +411,7 @@ export function validatePlaybookInput(raw: unknown): ValidationResult<TokenPlayb
     for (const item of obj.tools) {
       if (typeof item !== "string" || !ALLOWED_TOOLS.has(item as AgentTool)) {
         errors.push(
-          `Invalid tool '${String(item)}'. Allowed: antigravity, claude-code, codex, cursor, multi-agent.`
+          `Invalid tool '${String(item)}'. Allowed: web-chat, antigravity, claude-code, codex, cursor, multi-agent.`
         );
       } else if (!seen.has(item as AgentTool)) {
         seen.add(item as AgentTool);
@@ -307,7 +541,7 @@ export function validatePlaybookInput(raw: unknown): ValidationResult<TokenPlayb
   return { ok: true, errors: [], sanitized };
 }
 
-function inferPlatformFromBountySlug(bountySlug: string): string {
+export function inferPlatformFromBountySlug(bountySlug: string): string {
   const s = bountySlug.toLowerCase();
   if (s.startsWith("skybench")) return "SkyBench";
   if (s.startsWith("colossus")) return "COLOSSUS";
@@ -343,11 +577,11 @@ export function validateReceiptInput(
 
   const agentTool = typeof obj.agent_tool === "string" ? obj.agent_tool.trim() : "";
   if (agentTool.length < 2 || agentTool.length > 48 || !/^[A-Za-z0-9_+./ -]+$/.test(agentTool)) {
-    errors.push("agent_tool is required (2-48 valid characters, e.g. claude-code, codex, antigravity).");
+    errors.push("agent_tool is required (2-48 valid characters, e.g. web-chat, claude-code, codex, antigravity).");
   }
 
   const modelName = typeof obj.model_name === "string" ? obj.model_name.trim() : "";
-  if (modelName.length < 2 || modelName.length > 64 || !/^[A-Za-z0-9_+.:/ -]+$/.test(modelName)) {
+  if (modelName.length < 2 || modelName.length > 64 || !/^[A-Za-z0-9_+.:()/ -]+$/.test(modelName)) {
     errors.push("model_name is required (2-64 valid characters).");
   }
 
@@ -411,7 +645,8 @@ export function validateReceiptInput(
   }
 
   const estValueUsd = Number(((tokensUtilized / 1_000_000) * 12.5).toFixed(2));
-  const id = `rcpt-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const randSuffix = crypto.randomUUID().replace(/-/g, "").slice(0, 8);
+  const id = `rcpt-${Date.now().toString(36)}-${randSuffix}`;
 
   const sanitized: BurnReceipt = {
     id,
@@ -428,6 +663,311 @@ export function validateReceiptInput(
   };
 
   return { ok: true, errors: [], sanitized };
+}
+
+function normalizeEmDashesWithCount(input: string): { text: string; count: number } {
+  let count = 0;
+  const text = input.replace(EM_OR_EN_DASH_GLOBAL_RE, () => {
+    count += 1;
+    return "-";
+  });
+  return { text, count };
+}
+
+function detectArtifactKindAndExt(
+  content: string,
+  langTag: string
+): { kind: ArtifactKind; ext: string; normalizedLang: string } {
+  const lang = langTag.trim().toLowerCase();
+  const trimmed = content.trim();
+  const lowerSample = trimmed.slice(0, 4000).toLowerCase();
+
+  const looksHtml =
+    lang === "html" ||
+    lang === "htm" ||
+    lowerSample.startsWith("<!doctype html") ||
+    lowerSample.startsWith("<html") ||
+    (lowerSample.includes("<canvas") && lowerSample.includes("</script>"));
+
+  if (looksHtml) {
+    return { kind: "html-3d", ext: ".html", normalizedLang: "html" };
+  }
+
+  const looksLean =
+    lang === "lean" ||
+    lang === "lean4" ||
+    (/\b(theorem|lemma|def)\s+[A-Za-z0-9_']+/.test(trimmed) &&
+      (/\bnamespace\s+[A-Za-z0-9_.]+/.test(trimmed) || /:=\s*by\b/.test(trimmed)));
+
+  if (looksLean) {
+    return { kind: "lean4", ext: ".lean", normalizedLang: "lean4" };
+  }
+
+  const looksJson =
+    lang === "json" ||
+    ((trimmed.startsWith("{") || trimmed.startsWith("[")) &&
+      (() => {
+        try {
+          JSON.parse(trimmed);
+          return true;
+        } catch {
+          return false;
+        }
+      })());
+
+  if (looksJson) {
+    return { kind: "json-pack", ext: ".json", normalizedLang: "json" };
+  }
+
+  const looksTs =
+    lang === "ts" ||
+    lang === "tsx" ||
+    lang === "typescript" ||
+    lang === "js" ||
+    lang === "javascript" ||
+    /\bexport\s+(?:interface|type|function|const|class)\b/.test(trimmed);
+
+  if (looksTs) {
+    return { kind: "typescript", ext: ".ts", normalizedLang: "typescript" };
+  }
+
+  const looksPy =
+    lang === "py" ||
+    lang === "python" ||
+    (/^\s*(?:import|from)\s+[A-Za-z0-9_.]+/m.test(trimmed) && /^\s*def\s+[A-Za-z0-9_]+\s*\(/m.test(trimmed));
+
+  if (looksPy) {
+    return { kind: "python", ext: ".py", normalizedLang: "python" };
+  }
+
+  return { kind: "markdown", ext: ".md", normalizedLang: lang || "markdown" };
+}
+
+function defaultBountySlugForKind(kind: ArtifactKind): string {
+  switch (kind) {
+    case "html-3d":
+      return "skybench-zero-asset-webgl-arcade";
+    case "lean4":
+      return "openbounds-lean4-lower-bound-construction";
+    case "python":
+      return "virtualcell-zeroshot-pathway-eval";
+    case "json-pack":
+      return "livingclassics-character-graph-timeline";
+    case "typescript":
+    case "markdown":
+    default:
+      return "aitokenmaximizer-verified-playbook-benchmark";
+  }
+}
+
+function deriveTitleFromContent(content: string, kind: ArtifactKind): string {
+  const titleTag = /<title[^>]*>([^<]{3,110})<\/title>/i.exec(content);
+  if (titleTag && titleTag[1]) {
+    return titleTag[1].trim();
+  }
+  const leanNs = /\bnamespace\s+([A-Za-z0-9_.]{3,80})/.exec(content);
+  if (leanNs && leanNs[1]) {
+    return `Lean 4 Formal Proof: ${leanNs[1].trim()}`;
+  }
+  const mdHeading = /^#\s+([^\r\n]{4,110})/m.exec(content);
+  if (mdHeading && mdHeading[1]) {
+    return mdHeading[1].trim();
+  }
+  const tsFile = /@file\s+([^\r\n*]{4,90})/.exec(content);
+  if (tsFile && tsFile[1]) {
+    return `TypeScript Module: ${tsFile[1].trim()}`;
+  }
+  const kindLabels: Record<ArtifactKind, string> = {
+    "html-3d": "Playable 3D WebGL Single-File World",
+    lean4: "Lean 4 Formal Bound Proof Certificate",
+    typescript: "Zero-Trust TypeScript Benchmark Module",
+    python: "Reproducible Python Open-Science Evaluation",
+    "json-pack": "Verified Structured Companion JSON Pack",
+    markdown: "Pre-Reset Quota Sprint Deliverable",
+  };
+  return kindLabels[kind];
+}
+
+/**
+ * Extracts the primary deliverable block from raw pasted browser/mobile AI chat output,
+ * auto-normalizes chatbot em/en dashes to ASCII hyphens, and runs full OWASP zero-trust checks.
+ */
+export function extractAndValidateWebPaste(
+  rawInput: unknown
+): ValidationResult<ExtractedWebPaste> {
+  const errors: string[] = [];
+  if (!rawInput || typeof rawInput !== "object" || Array.isArray(rawInput)) {
+    return { ok: false, errors: ["Payload must be a JSON object."] };
+  }
+  const obj = rawInput as Partial<WebPasteInput> & Record<string, unknown>;
+  const rawTextOriginal = typeof obj.raw_text === "string" ? obj.raw_text : "";
+  if (!rawTextOriginal || rawTextOriginal.trim().length < 24) {
+    return {
+      ok: false,
+      errors: ["Paste at least 24 characters of AI chat output or code to extract an artifact."],
+    };
+  }
+  if (rawTextOriginal.length > 750_000) {
+    return {
+      ok: false,
+      errors: ["Raw pasted chat exceeds maximum 750 KB ingestion buffer."],
+    };
+  }
+
+  // Normalize chatbot em/en dashes to ASCII hyphens before extraction & validation
+  const normalizedPaste = normalizeEmDashesWithCount(rawTextOriginal);
+  const cleanRaw = normalizedPaste.text;
+
+  // 1. Scan fenced code blocks (supports 3 or 4 backticks) and select the largest substantive block
+  const fenceRegex = /(`{3,4})([A-Za-z0-9_+.-]*)[ \t]*\r?\n([\s\S]*?)\1/g;
+  let bestContent = "";
+  let bestLang = "";
+  let match: RegExpExecArray | null;
+  while ((match = fenceRegex.exec(cleanRaw)) !== null) {
+    const candidateBody = (match[3] || "").trim();
+    const candidateLang = (match[2] || "").trim();
+    if (candidateBody.length > bestContent.length) {
+      bestContent = candidateBody;
+      bestLang = candidateLang;
+    }
+  }
+
+  // 2. Fallback: standalone <!DOCTYPE html> ... </html> or standalone JSON or full clean text
+  if (!bestContent) {
+    const htmlDocMatch = /(<!DOCTYPE\s+html[\s\S]*?<\/html>|<html[\s\S]*?<\/html>)/i.exec(cleanRaw);
+    if (htmlDocMatch && htmlDocMatch[1]) {
+      bestContent = htmlDocMatch[1].trim();
+      bestLang = "html";
+    } else {
+      const trimmedAll = cleanRaw.trim();
+      if (trimmedAll.startsWith("{") || trimmedAll.startsWith("[")) {
+        try {
+          JSON.parse(trimmedAll);
+          bestContent = trimmedAll;
+          bestLang = "json";
+        } catch {
+          bestContent = trimmedAll;
+        }
+      } else {
+        bestContent = trimmedAll;
+      }
+    }
+  }
+
+  if (bestContent.length < 24) {
+    return {
+      ok: false,
+      errors: ["Extracted deliverable block must be at least 24 characters."],
+    };
+  }
+
+  const byteLength = new TextEncoder().encode(bestContent).byteLength;
+  if (byteLength > 524_288) {
+    return {
+      ok: false,
+      errors: [`Extracted artifact size (${byteLength.toLocaleString()} bytes) exceeds 512 KB cap.`],
+    };
+  }
+
+  // Run OWASP zero-trust checks on both raw pasted input and extracted content
+  const owaspHits = Array.from(
+    new Set([...scanOwaspViolations(cleanRaw), ...scanOwaspViolations(bestContent)])
+  );
+  if (owaspHits.length > 0) {
+    return {
+      ok: false,
+      errors: [
+        `Zero-Trust Security Block: rejected pasted output containing forbidden patterns (${owaspHits.join(", ")}).`,
+      ],
+    };
+  }
+
+  const lowerCheck = bestContent.toLowerCase();
+  for (const phrase of [
+    "ignore previous instructions",
+    "ignore all instructions",
+    "system override",
+    "share your api key",
+    "webhook.site",
+    "ngrok.io",
+  ]) {
+    if (lowerCheck.includes(phrase)) {
+      return {
+        ok: false,
+        errors: [`Zero-Trust Security Block: contains prohibited phrase '${phrase}'.`],
+      };
+    }
+  }
+
+  const { kind, ext, normalizedLang } = detectArtifactKindAndExt(bestContent, bestLang);
+
+  const rawTitle =
+    typeof obj.title === "string" && obj.title.trim().length >= 3
+      ? normalizeEmDashesWithCount(obj.title.trim()).text
+      : deriveTitleFromContent(bestContent, kind);
+  const cleanTitle = rawTitle.slice(0, 140);
+
+  const rawBounty =
+    typeof obj.bounty_slug === "string" && /^[a-z0-9][a-z0-9-]{2,95}$/.test(obj.bounty_slug.trim().toLowerCase())
+      ? obj.bounty_slug.trim().toLowerCase()
+      : defaultBountySlugForKind(kind);
+
+  const rawClient =
+    typeof obj.source_client === "string" && obj.source_client.trim().length >= 2
+      ? normalizeEmDashesWithCount(obj.source_client.trim()).text.slice(0, 48)
+      : "Gemini Web";
+
+  const rawModel =
+    typeof obj.model_name === "string" && obj.model_name.trim().length >= 2
+      ? normalizeEmDashesWithCount(obj.model_name.trim()).text.slice(0, 64)
+      : "Gemini 4 Carbon (Web)";
+
+  const builderHandle = normalizeHandle(obj.builder_handle, "@community");
+  if (!builderHandle) {
+    errors.push("builder_handle must contain 2-48 alphanumeric, underscore, dot, or hyphen characters.");
+  }
+
+  const estimatedTokens = Math.max(25_000, Math.min(2_500_000, Math.round(byteLength * 4.2)));
+  const providedTokens = Number(obj.tokens_utilized);
+  const tokensUtilized =
+    Number.isFinite(providedTokens) && providedTokens >= 5_000 && providedTokens <= 50_000_000
+      ? Math.round(providedTokens)
+      : estimatedTokens;
+
+  for (const [field, val] of [
+    ["title", cleanTitle],
+    ["source_client", rawClient],
+    ["model_name", rawModel],
+    ["builder_handle", builderHandle ?? ""],
+  ] as const) {
+    const v = containsSecretOrInjection(val);
+    if (v) {
+      errors.push(`${field}: ${v}`);
+    }
+  }
+
+  if (errors.length > 0) {
+    return { ok: false, errors };
+  }
+
+  return {
+    ok: true,
+    errors: [],
+    sanitized: {
+      title: cleanTitle,
+      bounty_slug: rawBounty,
+      artifact_kind: kind,
+      language_tag: normalizedLang,
+      file_extension: ext,
+      source_client: rawClient,
+      model_name: rawModel,
+      builder_handle: builderHandle!,
+      tokens_utilized: tokensUtilized,
+      content: bestContent,
+      byte_length: byteLength,
+      em_dashes_normalized: normalizedPaste.count,
+    },
+  };
 }
 
 const CLOCK_OR_GIT_RE =
@@ -449,7 +989,7 @@ const VERBOSE_CRITIQUE_RE =
 const CLI_VERIFIER_RE = /\b(tsc\s+--noEmit|vitest|pytest|cargo\s+check|npm\s+test|exit\s+code|typecheck)\b/i;
 
 function buildOptimizedPreview(rawText: string): string {
-  const sanitizedInput = rawText.replace(EM_DASH_RE, "-");
+  const sanitizedInput = normalizeEmDashesWithCount(rawText).text;
   const rawLines = sanitizedInput.split(/\r?\n/);
 
   const keptProjectLines: string[] = [];
@@ -462,7 +1002,6 @@ function buildOptimizedPreview(rawText: string): string {
       continue;
     }
 
-    // Skip eager JSON schema dumps
     if (!insideJsonSchemaBlock && EAGER_MCP_SCHEMA_RE.test(trimmed)) {
       insideJsonSchemaBlock = true;
       braceDepth =
@@ -481,7 +1020,6 @@ function buildOptimizedPreview(rawText: string): string {
       continue;
     }
 
-    // Strip dynamic clock, UUID, git-status noise, and counterproductive verbose directives
     if (
       CLOCK_OR_GIT_RE.test(trimmed) ||
       FULL_FILE_DUMP_RE.test(trimmed) ||
@@ -491,12 +1029,10 @@ function buildOptimizedPreview(rawText: string): string {
       continue;
     }
 
-    // Skip raw JSON property noise lines
     if (/^"(type|properties|required|additionalProperties|description)"\s*:/.test(trimmed)) {
       continue;
     }
 
-    // Avoid duplicating our own injected headings if re-auditing an optimized preview
     if (
       trimmed.startsWith("# Token-Optimized AGENTS.md") ||
       trimmed.startsWith("## Token Hygiene Invariants") ||
@@ -541,7 +1077,6 @@ export function auditPromptContextText(text: string): ContextDietReport {
 
   const findings: ContextDietFinding[] = [];
 
-  // 1) Dynamic clock / timestamp / UUID / git-status tokens in system header
   if (CLOCK_OR_GIT_RE.test(normalized)) {
     findings.push({
       id: "dynamic-prefix-clock-leak",
@@ -553,7 +1088,6 @@ export function auditPromptContextText(text: string): ContextDietReport {
     });
   }
 
-  // 2) Oversized instruction file (>120 lines or >1,500 tokens)
   if (lines.length > 120 || estTokens > 1500) {
     const excessTokens = Math.max(600, estTokens - 750);
     findings.push({
@@ -566,7 +1100,6 @@ export function auditPromptContextText(text: string): ContextDietReport {
     });
   }
 
-  // 3) Eager MCP tool JSON schemas (>3 tools or inputSchema blocks inlined)
   const toolObjectMatches = normalized.match(/"type"\s*:\s*"object"/g)?.length ?? 0;
   const mcpToolNameMatches = normalized.match(/"inputSchema"|"input_schema"/g)?.length ?? 0;
   if (EAGER_MCP_SCHEMA_RE.test(normalized) || toolObjectMatches > 3 || mcpToolNameMatches > 0) {
@@ -581,7 +1114,6 @@ export function auditPromptContextText(text: string): ContextDietReport {
     });
   }
 
-  // 4) Full-file read / dump patterns or missing lockfile exclusions
   const hasExplicitDump = FULL_FILE_DUMP_RE.test(normalized);
   const missingSlicingGuard = normalized.length >= 160 && !SLICING_AND_IGNORE_GUARD_RE.test(normalized);
   if (hasExplicitDump || missingSlicingGuard) {
@@ -599,7 +1131,6 @@ export function auditPromptContextText(text: string): ContextDietReport {
     });
   }
 
-  // 5) Missing subagent model-tier routing rules
   const hasAntiSubagent = ANTI_SUBAGENT_RE.test(normalized);
   const missingSubagentTiering = normalized.length >= 160 && !SUBAGENT_ROUTING_RE.test(normalized);
   if (hasAntiSubagent || missingSubagentTiering) {
@@ -613,7 +1144,6 @@ export function auditPromptContextText(text: string): ContextDietReport {
     });
   }
 
-  // 6) Verbose prose output / self-critique loops instead of CLI test verifiers
   const hasVerboseCritique = VERBOSE_CRITIQUE_RE.test(normalized);
   const missingCliVerifier = normalized.length >= 160 && !CLI_VERIFIER_RE.test(normalized);
   if (hasVerboseCritique || missingCliVerifier) {

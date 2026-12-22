@@ -8,8 +8,8 @@
 
   var EM_DASH_CHAR = String.fromCharCode(8212);
   var VALID_TABS = ['overview', 'save', 'burn', 'breakage', 'submit'];
-  var VALID_TOOLS = ['antigravity', 'claude-code', 'codex', 'cursor', 'multi-agent'];
-  var VALID_WINDOWS = ['today-24h', 'lt-2h', '2-3d', 'mid-week'];
+  var VALID_TOOLS = ['web-chat', 'antigravity', 'claude-code', 'codex', 'cursor', 'multi-agent'];
+  var VALID_WINDOWS = ['lt-15m', 'today-24h', 'lt-2h', '2-3d', 'mid-week'];
   var VALID_FOCUSES = ['balanced', 'personal-repos', 'public-good-bounties', 'save-runway'];
 
   var TAB_PATHS = {
@@ -30,6 +30,7 @@
   };
 
   var TOOL_LABELS = {
+    'web-chat': 'Web / Phone Chat AI',
     antigravity: 'Antigravity',
     'claude-code': 'Claude Code',
     codex: 'Codex',
@@ -216,7 +217,11 @@
       platform: 'all',
       tier: 'all'
     },
+    plannerClientMode: 'cli',
     plannerTool: 'antigravity',
+    lastCliTool: 'antigravity',
+    plannerParallelTabs: 3,
+    plannerWebDeliverable: 'skybench-3d-html',
     lastDietReport: null,
     toastTimer: null,
     auditDebounceTimer: null,
@@ -481,7 +486,7 @@
     if (tab === 'submit') {
       return 'Submit Playbook & MCP Agent Integration | AITokenMaximizer';
     }
-    return 'AITokenMaximizer // Slash Daily Token Burn 60% & Route Expiring 24h Quota';
+    return 'AITokenMaximizer | Reduce AI Token Usage & Maximize Subscription Limits';
   }
 
   function setActiveTab(nextTab, opts) {
@@ -657,8 +662,141 @@
   /* ------------------------------------------------------------------
    * 2. 24-Hour Reset Burn Planner (#sec-burn-planner)
    * ------------------------------------------------------------------ */
-  function buildToolProfile(tool, mode, cleanOrigin) {
+  function buildWebDeliverableSpec(target, parallelTabs) {
+    var count = Math.max(1, Math.min(4, Number(parallelTabs) || 3));
+    if (target === 'colossus-chamber-html') {
+      return {
+        title: 'COLOSSUS Traversable Clockwork Gear & Escapement Chamber (Single-File 3D HTML)',
+        fenceLang: 'html',
+        bountySlug: 'colossus-clockwork-limb-chamber',
+        requirements: [
+          'Emit a single complete, self-contained <!DOCTYPE html> file (<120 KB) rendering a 60 FPS interactive 3D mechanical puzzle chamber using pure WebGL2 or CDN Three.js (https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js) with zero external images, audio files, or binary GLBs.',
+          'Model interlocking spur and planetary brass/steel gears obeying exact angular velocity kinematics (omega_out = -omega_in * N_in / N_out), movable clutch levers, and reciprocating counterweight pistons.',
+          'Include mouse/touch orbit camera controls, clickable/keyboard lever toggles (keys 1-4 + on-screen touch buttons for mobile), live RPM/torque telemetry HUD, and a deterministic solve-state banner when all 3 lock rings align.',
+          'Synthesize mechanical ratchet clicks and steam release sound effects purely via Web Audio API oscillators and filtered noise buffers.'
+        ],
+        tabVariants: [
+          'Tab 1: Planetary Gyroscope Core Chamber (3-ring brass gimbal alignment puzzle)',
+          'Tab 2: Hydraulic Forearm Counterweight & Cam Catwalk Chamber',
+          'Tab 3: Escapement Pendulum & Ratchet Differential Vault',
+          'Tab 4: Steam Manifold Pressure-Routing & Drive-Clutch Chamber'
+        ].slice(0, count)
+      };
+    }
+    if (target === 'openbounds-math') {
+      return {
+        title: 'OpenBounds Machine-Verified Extremal Combinatorics Proof / Witness Certificate (Lean 4)',
+        fenceLang: 'lean',
+        bountySlug: 'openbounds-lean4-lower-bound-construction',
+        requirements: [
+          'Emit a single complete, self-contained Lean 4 formal proof module using pure core Lean 4 (Int / Nat / List + omega / induction tactics, zero external Mathlib download required so it compiles in <2 seconds).',
+          'Contain ZERO `sorry` axioms, ZERO `admit` placeholders, and ZERO unproven postulates.',
+          'Define a crisp extremal combinatorics predicate (Sidon B_2 sequences, Golomb ruler difference distinctness, sum-free Schur partitions, or modular affine difference sets) and prove at least 4 structural and counting bound theorems end-to-end.',
+          'Include clear doc-comments stating the exact verification command (`lean ModuleName.lean`) and mathematical significance.'
+        ],
+        tabVariants: [
+          'Tab 1: Sidon B_2 Set Difference Injectivity, Affine Pullback & Elementary Quadratic Bound',
+          'Tab 2: Modular Golomb Ruler Difference Distinctness & Reflection Symmetry Invariance',
+          'Tab 3: Sum-Free Set Partition (Schur Number) Dilation & Pigeonhole Obstruction Lemmas',
+          'Tab 4: Constant-Weight Binary Code Hamming Distance & Johnson Bound Core Inequalities'
+        ].slice(0, count)
+      };
+    }
+    if (target === 'playbook-json') {
+      return {
+        title: 'AITokenMaximizer Benchmarked 50-Turn Token-Compression Playbook Pack (JSON)',
+        fenceLang: 'json',
+        bountySlug: 'aitokenmaximizer-verified-playbook-benchmark',
+        requirements: [
+          'Emit a single valid JSON object containing a `playbooks` array of 3 deeply engineered, distinct 50-turn coding-agent token compression playbooks.',
+          'Each playbook MUST include: `title`, `tagline`, `category`, `tools`, `before_tokens_50t`, `after_tokens_50t`, `reduction_pct` (exact integer matching round((1 - after/before)*100)), `cache_hit_gain_pct`, `mechanism`, `rule_snippet` (>=120 chars), `verification_note`, and `author_handle`.',
+          'Use strictly ASCII hyphens (-) rather than em dashes, and guarantee 100% mathematical consistency.'
+        ],
+        tabVariants: [
+          'Tab 1: KV Prefix-Cache Pinning & Volatile Header Isolation Playbooks',
+          'Tab 2: Subagent Model-Tier Routing & Zero-Prose JSON Return Contracts',
+          'Tab 3: Lazy Tool Schema Discovery & Local Script Offloading (>20KB Data)',
+          'Tab 4: Parallel Browser Tab / Worktree Pre-Reset Quota Sweep Automation'
+        ].slice(0, count)
+      };
+    }
+    if (target === 'livingclassics-json') {
+      return {
+        title: 'LivingClassicBooks Spoiler-Gated Character Graph & Chronology Companion Pack (JSON)',
+        fenceLang: 'json',
+        bountySlug: 'livingclassics-character-graph-timeline',
+        requirements: [
+          'Emit a single valid CC0-1.0 JSON object enriching a major public-domain Project Gutenberg classic (Frankenstein, Pride and Prejudice, Moby-Dick, or Twenty Thousand Leagues Under the Seas).',
+          'Include top-level keys: `book_slug`, `title`, `author`, `gutenberg_id`, `chapter_count`, `characters` (>=12 characters gated by `first_chapter`), `timeline` (>=15 chapter-gated events), and `socratic_study_questions` (8 questions).',
+          'Enforce strict spoiler monotonicity: no entry gated at chapter N may reveal twists from chapters > N.'
+        ],
+        tabVariants: [
+          'Tab 1: Frankenstein (Mary Shelley) - Frame-Narrative Chronology & Character Graph',
+          'Tab 2: Twenty Thousand Leagues Under the Seas (Jules Verne) - Route & Specimen Ledger',
+          'Tab 3: Pride and Prejudice (Jane Austen) - Estate Social Graph & Epistolary Timeline',
+          'Tab 4: The Time Machine (H.G. Wells) - Epoch Chronology & Socratic Study Guide'
+        ].slice(0, count)
+      };
+    }
+    if (target === 'media-burst') {
+      return {
+        title: 'Separate Daily Media Quota Burst: SkyBench & COLOSSUS PBR Concept Plates + Video Camera Scripts',
+        fenceLang: 'json',
+        bountySlug: 'skybench-featherweight-shader-diorama',
+        requirements: [
+          'Paid browser/mobile AI plans include SEPARATE daily media pools (image generation: 50 to 1,000 images/day; video generation: 3 to 5 clips/day) that reset independently of text quota.',
+          'First, if image generation is available in this chat turn, generate 1 flagship 16:9 golden-hour industrial sci-fi concept plate of a brass-and-titanium clockwork reactor harbor right now.',
+          'Second, emit a single structured JSON production pack containing 8 copy-pasteable ultra-detailed prompts (6 seamless PBR material / diorama plates + 2 physically plausible 5-second camera move scripts) ready to fire across your remaining daily media allowance.'
+        ],
+        tabVariants: [
+          'Tab 1: Golden-Hour Titan Compute Foundry & Clockwork Reactor Exterior Plates',
+          'Tab 2: COLOSSUS Interior Brass Planetary Gear & Steam Gyroscope Cutaways',
+          'Tab 3: SkyBench Floating Low-Poly Canyon Glider & Bioluminescent Reef Biomes',
+          'Tab 4: Seamless Tileable Brushed Titanium, Anisotropic Brass & Slate PBR Maps'
+        ].slice(0, count)
+      };
+    }
+    return {
+      title: 'SkyBench Playable Zero-Asset 3D WebGL Arcade World (Single-File HTML)',
+      fenceLang: 'html',
+      bountySlug: 'skybench-zero-asset-webgl-arcade',
+      requirements: [
+        'Emit a single complete, self-contained <!DOCTYPE html> playable 3D WebGL2 / Three.js game (<120 KB) using pure procedural geometry and Web Audio synthesis (zero external image, audio, or 3D model URLs; inline WebGL2 or https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js).',
+        'Build a complete playable spatial challenge (canyon ring-glider, orbital grapple course, or kinetic pinball arena) with deterministic seeded PRNG generation, 60 FPS delta-time physics, collision detection, score + FPS telemetry HUD, and 1-click restart.',
+        'Support both desktop keyboard/mouse AND mobile touch controls (0px horizontal overflow on 360px mobile and 1440px desktop viewports).',
+        'Synthesize thruster hum, wind, collision impacts, and checkpoint chimes via Web Audio API oscillators unlocked on first user tap/key.'
+      ],
+      tabVariants: [
+        'Tab 1: Canyon Thermal Ring-Glider 3D (Seeded Procedural Arches + Wind Updrafts)',
+        'Tab 2: Orbital Tether & Zero-G Asteroid Grapple Time-Trial 3D',
+        'Tab 3: Titan Harbor Kinetic Bumper & Multiball Reactor Arena 3D',
+        'Tab 4: Procedural Voxel Lighthouse & Storm-Wave Buoyancy Navigator 3D'
+      ].slice(0, count)
+    };
+  }
+
+  function buildToolProfile(tool, mode, cleanOrigin, parallelTabs, webDeliverable) {
     var mcpUrl = cleanOrigin + '/mcp';
+    if (tool === 'web-chat') {
+      var spec = buildWebDeliverableSpec(webDeliverable, parallelTabs);
+      var tabs = Math.max(1, Math.min(4, Number(parallelTabs) || 3));
+      return {
+        toolLabel: 'Web / Phone Chat AI (Gemini Web, ChatGPT, Claude.ai)',
+        localCommands: [
+          '1. Check Siloed Web Meter: Gemini Web -> https://gemini.google.com/usage | Claude Web -> https://claude.ai/settings/usage',
+          '2. Multi-Tab Multiplier: Open ' + tabs + ' parallel browser tabs (or phone chat threads) and paste this 1-shot mega-prompt into each (appending TAB 2..' + tabs + ').',
+          '3. Anti-Throttle Guard: Keep streaming tabs visible or pinned until generation finishes so mobile/Chrome background throttling never drops an in-flight stream.',
+          '4. Separate Daily Media Pool: Spend unused daily image & video generation quotas before their independent daily reset.'
+        ],
+        inspectionDirective: 'Self-contained browser/mobile chat synthesis targeting ' + spec.title + '.',
+        executionMechanics: '1-Shot immediate Turn-1 full-file synthesis across ' + tabs + ' parallel browser tabs with zero local terminal or unindexed URL dependencies.',
+        autopilotRecipe:
+          'Web & Phone Pre-Reset Playbook: (1) Check gemini.google.com/usage or claude.ai/settings/usage 15-20 minutes before reset; ' +
+          '(2) Spawn ' + tabs + ' parallel tabs and paste the 1-Shot Full-Throttle mega-prompt (no 2-turn menu delay!); ' +
+          '(3) Spend separate daily image/video media pools on PBR textures or concept plates; ' +
+          '(4) Log your verified artifact URL in the Burn Ledger at ' + cleanOrigin + '/burn.'
+      };
+    }
     if (tool === 'claude-code') {
       return {
         toolLabel: 'Claude Code CLI',
@@ -779,9 +917,14 @@
     var remainingPct = clampNum(input.remainingPct, 5, 100, 42);
     var planTierUsd = clampNum(input.tierUsd, 5, 5000, 200);
     var focusMode = VALID_FOCUSES.indexOf(input.focus) !== -1 ? input.focus : 'balanced';
+    var parallelTabs = clampNum(input.parallelTabs, 1, 4, 3);
+    var webDeliverable = input.webDeliverable || 'skybench-3d-html';
 
     var mode;
-    if ((resetWindow === 'lt-2h' || resetWindow === 'today-24h') && remainingPct >= 20) {
+    if (
+      (resetWindow === 'lt-15m' && remainingPct >= 10) ||
+      ((resetWindow === 'lt-2h' || resetWindow === 'today-24h') && remainingPct >= 20)
+    ) {
       mode = 'BURN_NOW';
     } else if (
       remainingPct < 20 ||
@@ -802,22 +945,35 @@
     var urgencyBadge;
 
     if (mode === 'BURN_NOW') {
-      var deployableFrac = Math.max(0.08, (remainingPct - 8) / 100);
+      var reserveFloor = tool === 'web-chat' && resetWindow === 'lt-15m' ? 0 : 8;
+      var deployableFrac = Math.max(0.08, (remainingPct - reserveFloor) / 100);
       estRecoverableTokens = Math.round(weeklyBudgetTokens * deployableFrac);
       estRecoverableUsd = Number((weeklySliceUsd * deployableFrac).toFixed(2));
-      urgencyBadge =
-        resetWindow === 'lt-2h'
-          ? 'BURN_NOW // CRITICAL <2H SPRINT'
-          : 'BURN_NOW // 24H PRE-RESET';
+      if (resetWindow === 'lt-15m') {
+        urgencyBadge = '1-SHOT EMERGENCY // <15M TO RESET';
+      } else if (resetWindow === 'lt-2h') {
+        urgencyBadge = 'BURN_NOW // CRITICAL <2H SPRINT';
+      } else {
+        urgencyBadge = 'BURN_NOW // 24H PRE-RESET';
+      }
       headline =
-        remainingPct +
-        '% of your $' +
-        planTierUsd +
-        '/mo quota expires soon: convert ~' +
-        formatCompactTokens(estRecoverableTokens) +
-        ' tokens ($' +
-        estRecoverableUsd.toFixed(2) +
-        '/wk) into verified commits and public-good artifacts before reset (keeping an 8% reserve).';
+        tool === 'web-chat'
+          ? remainingPct +
+            '% of your siloed Web/Phone quota resets soon: fire ' +
+            parallelTabs +
+            ' parallel 1-shot tabs now (~' +
+            formatCompactTokens(estRecoverableTokens) +
+            ' tok / $' +
+            estRecoverableUsd.toFixed(2) +
+            '/wk) with zero local CLI required.'
+          : remainingPct +
+            '% of your $' +
+            planTierUsd +
+            '/mo quota expires soon: convert ~' +
+            formatCompactTokens(estRecoverableTokens) +
+            ' tokens ($' +
+            estRecoverableUsd.toFixed(2) +
+            '/wk) into verified commits and public-good artifacts before reset (keeping an 8% reserve).';
     } else if (mode === 'SAVE_RUNWAY') {
       var compressionFrac = Math.max(0.14, Math.min(0.55, (remainingPct / 100) * 0.45 + 0.16));
       estRecoverableTokens = Math.round(weeklyBudgetTokens * compressionFrac);
@@ -860,65 +1016,119 @@
         ? ['self-upgrade', 'tech-tree', 'formal-math']
         : ['self-upgrade', 'open-biology', '3d-worlds', 'tech-tree'];
 
-    var profile = buildToolProfile(tool, mode, state.origin);
+    var profile = buildToolProfile(tool, mode, state.origin, parallelTabs, webDeliverable);
     var windowLabels = {
+      'lt-15m': 'under 15 minutes until hard quota reset (1-Shot Immediate Execution)',
       'lt-2h': 'under 2 hours until hard quota reset',
       'today-24h': 'within 24 hours of hard quota reset',
       '2-3d': '2 to 3 days until quota reset',
       'mid-week': 'mid-week cycle (4+ days until reset)'
     };
 
-    var opt1Tokens = formatInt(Math.max(45000, Math.round(estRecoverableTokens * 0.38)));
-    var opt2Tokens = formatInt(Math.max(60000, Math.round(estRecoverableTokens * 0.32)));
-    var opt3Tokens = formatInt(Math.max(50000, Math.round(estRecoverableTokens * 0.45)));
-    var opt4Tokens = formatInt(Math.max(75000, Math.round(estRecoverableTokens * 0.85)));
+    var promptLines;
+    if (tool === 'web-chat') {
+      var spec = buildWebDeliverableSpec(webDeliverable, parallelTabs);
+      var reqLines = spec.requirements.map(function (r, idx) {
+        return idx + 1 + '. ' + r;
+      });
+      var tabLines = spec.tabVariants.map(function (v) {
+        return '- ' + v;
+      });
+      promptLines = [
+        '# 1-SHOT FULL-THROTTLE CLOUD SANDBOX BUILD (' + profile.toolLabel + ' | Mode: ' + mode + ')',
+        'ENVIRONMENT: Browser / Mobile Chat Sandbox (Zero local filesystem, zero terminal commands, zero unindexed external URL fetches required. Everything needed is inline below.)',
+        'Quota Window: ' + windowLabels[resetWindow] + ' | Remaining Siloed Web Pool: ' + remainingPct + '% | Plan Tier: $' + planTierUsd + '/mo | Parallel Tabs Active: ' + parallelTabs,
+        '',
+        'ZERO-TRUST SANDBOX & EXECUTION RULES (MANDATORY):',
+        '- Do NOT attempt to read local PC folders, run local terminal commands, or browse unindexed external websites. Everything required is self-contained in this prompt.',
+        '- Do NOT ask clarifying questions, do NOT present a menu, and do NOT wait for a second turn. Execute the complete deliverable AT MAXIMUM DEPTH right now in Turn 1.',
+        '- Emit ZERO placeholders, ZERO "// TODO" or "// rest of code" stubs, and ZERO external secrets or credentials. Use clean ASCII hyphens (-) instead of em dashes.',
+        '',
+        '## TARGET DELIVERABLE: ' + spec.title + ' (Bounty: ' + spec.bountySlug + ')'
+      ]
+        .concat(reqLines)
+        .concat([
+          '',
+          '## PARALLEL MULTI-TAB VARIANT SELECTOR (' + parallelTabs + ' Concurrent Browser Tabs Supported)',
+          'Default to Tab 1 below unless I append "TAB 2", "TAB 3", or "TAB 4" at the bottom of this message:'
+        ])
+        .concat(tabLines)
+        .concat([
+          '',
+          '## OUTPUT CONTRACT (SELF-CONTAINED TURN-1 DELIVERY)',
+          '1. Wrap the ENTIRE finished artifact inside ONE clean ```' + spec.fenceLang + ' ... ``` fenced code block ready to save or run immediately.',
+          '2. After the closing code fence, print a compact 3-line verification checklist confirming completeness, zero omitted stubs, and self-contained execution.',
+          'BEGIN FULL-DEPTH TURN-1 GENERATION IMMEDIATELY:'
+        ]);
+    } else if (resetWindow === 'lt-15m') {
+      promptLines = [
+        '# 1-SHOT <15-MINUTE PRE-RESET EMERGENCY SPRINT (' + profile.toolLabel + ' | Mode: ' + mode + ')',
+        'Context: Subscription tier $' + planTierUsd + '/mo | Remaining quota: ' + remainingPct + '% | Reset clock: ' + windowLabels[resetWindow] + '.',
+        '',
+        'STRICT ZERO-TRUST & 1-SHOT EXECUTION BOUNDARY (MANDATORY):',
+        '- Under 15 minutes remain before hard quota reset: do NOT stop to ask for confirmation or present a multi-turn menu. Execute immediately in Turn 1!',
+        '- Operate 100% locally inside my authenticated workspace on a clean branch (`chore/pre-reset-15m-sprint`). Do NOT read, echo, upload, or touch .env files, API keys, OAuth tokens, SSH keys, or browser/session cookies.',
+        '- Keep an 8% quota safety reserve for urgent hotfixes.',
+        '',
+        '## IMMEDIATE TURN-1 EXECUTION PIPELINE',
+        '1. ' + profile.inspectionDirective,
+        '2. Pick the highest-ROI deterministic deliverable that finishes and passes verification in <12 minutes: either (A) ship edge-case unit tests + OWASP input/overflow hardening on active modules, OR (B) synthesize a complete verified public-good artifact matching ' + state.origin + '/llms.txt (top categories: ' + categories.slice(0, 3).join(', ') + ').',
+        '3. ' + profile.executionMechanics,
+        '4. Run deterministic verification (`tsc --noEmit` / unit test suite exit code 0), revert any failing hunk, and write `HANDOFF_PRE_RESET.md` with exact verification output before the reset bell hits.'
+      ];
+    } else {
+      var opt1Tokens = formatInt(Math.max(45000, Math.round(estRecoverableTokens * 0.38)));
+      var opt2Tokens = formatInt(Math.max(60000, Math.round(estRecoverableTokens * 0.32)));
+      var opt3Tokens = formatInt(Math.max(50000, Math.round(estRecoverableTokens * 0.45)));
+      var opt4Tokens = formatInt(Math.max(75000, Math.round(estRecoverableTokens * 0.85)));
 
-    var promptLines = [
-      '# ZERO-TRUST LOCAL QUOTA AUDIT & HIGH-ROI ALLOCATION (' + profile.toolLabel + ' | Mode: ' + mode + ')',
-      'Context: Subscription tier $' +
-        planTierUsd +
-        '/mo | Remaining quota: ' +
-        remainingPct +
-        '% | Reset clock: ' +
-        windowLabels[resetWindow] +
-        ' | Focus: ' +
-        focusMode +
-        '.',
-      '',
-      'STRICT ZERO-TRUST & PRIVACY BOUNDARY (MANDATORY):',
-      '- Operate 100% locally inside my authenticated workspace. Do NOT read, echo, upload, or touch .env files, API keys, OAuth tokens, SSH keys, or browser/session cookies.',
-      '- Never scrape web billing dashboards or share credentials. Keep an 8% quota safety reserve for urgent hotfixes.',
-      '',
-      '## STEP 1: Local Zero-Trust Inspection (0 secrets / 0 network keys)',
-      '1. ' + profile.inspectionDirective,
-      '2. Inspect open git workspaces, uncommitted branches, stashes, failing or missing unit/E2E tests, and high-leverage TODO/FIXME hotspots.',
-      '3. Check context-hygiene files (.gitignore, .claudeignore, .cursorignore, large lockfiles, unpinned dynamic timestamps in agent instructions) and report estimated per-turn token waste.',
-      '4. Summarize findings in a compact 6-line readiness scorecard showing repo health, context-diet quick wins, and deployable budget before the 8% safety reserve.',
-      '',
-      '## STEP 2: Present a 4-Choice Ranked High-ROI Token Allocation Menu',
-      'Rank the following 4 execution tracks for my exact workspace state, showing concrete target files, estimated token burn, expected duration, and deterministic pass/fail verification criteria:',
-      '',
-      '[1] Ship highest-leverage unfinished feature/refactor in local repo with full unit/E2E verification',
-      '    - Est. burn: ~' + opt1Tokens + ' tokens | Gate: zero type errors, clean diff on feature branch, 100% deterministic unit/E2E test pass.',
-      '[2] Deep parallel hardening sweep (security audit, edge-case tests, mobile overflow & Lighthouse perf pass)',
-      '    - Est. burn: ~' + opt2Tokens + ' tokens | Gate: OWASP input/XSS check, regression tests added for top 3 fragile paths, zero horizontal overflow at 375px/768px/1440px, and performance budget verification.',
-      '[3] Claim a verified Public-Good Ecosystem Bounty via ' +
-        state.origin +
-        '/llms.txt (SkyBench 3D worlds, COLOSSUS mech chambers, VirtualCellAtHome biology evals, OpenBounds math bounds, LivingClassicBooks editions, HowEverythingWorksAtHome mechanisms, or AITokenMaximizer benchmarks)',
-      '    - Est. burn: ~' +
-        opt3Tokens +
-        ' tokens (tier: ' +
-        recommendedTier +
-        '; top categories: ' +
-        categories.slice(0, 3).join(', ') +
-        ') | Gate: pass the target platform verify_endpoint check and log a CC0-1.0 burn receipt.',
-      '[4] Arm a bounded Pre-Reset Autopilot loop that executes items sequentially until tests pass or quota hits 8% safety reserve, writing a clean handoff artifact',
-      '    - Est. burn: up to ~' + opt4Tokens + ' tokens | Mechanics: ' + profile.executionMechanics + ' Write HANDOFF_PRE_RESET.md summarizing commits, test evidence, and remaining reserve.',
-      '',
-      '## STEP 3: Await Single-Keystroke Dispatch',
-      'End your audit report with this exact prompt and wait (or execute immediately if I already appended AUTO):',
-      'Reply 1, 2, 3, 4, or AUTO to execute immediately.'
-    ];
+      promptLines = [
+        '# ZERO-TRUST LOCAL QUOTA AUDIT & HIGH-ROI ALLOCATION (' + profile.toolLabel + ' | Mode: ' + mode + ')',
+        'Context: Subscription tier $' +
+          planTierUsd +
+          '/mo | Remaining quota: ' +
+          remainingPct +
+          '% | Reset clock: ' +
+          windowLabels[resetWindow] +
+          ' | Focus: ' +
+          focusMode +
+          '.',
+        '',
+        'STRICT ZERO-TRUST & PRIVACY BOUNDARY (MANDATORY):',
+        '- Operate 100% locally inside my authenticated workspace. Do NOT read, echo, upload, or touch .env files, API keys, OAuth tokens, SSH keys, or browser/session cookies.',
+        '- Never scrape web billing dashboards or share credentials. Keep an 8% quota safety reserve for urgent hotfixes.',
+        '',
+        '## STEP 1: Local Zero-Trust Inspection (0 secrets / 0 network keys)',
+        '1. ' + profile.inspectionDirective,
+        '2. Inspect open git workspaces, uncommitted branches, stashes, failing or missing unit/E2E tests, and high-leverage TODO/FIXME hotspots.',
+        '3. Check context-hygiene files (.gitignore, .claudeignore, .cursorignore, large lockfiles, unpinned dynamic timestamps in agent instructions) and report estimated per-turn token waste.',
+        '4. Summarize findings in a compact 6-line readiness scorecard showing repo health, context-diet quick wins, and deployable budget before the 8% safety reserve.',
+        '',
+        '## STEP 2: Present a 4-Choice Ranked High-ROI Token Allocation Menu',
+        'Rank the following 4 execution tracks for my exact workspace state, showing concrete target files, estimated token burn, expected duration, and deterministic pass/fail verification criteria:',
+        '',
+        '[1] Ship highest-leverage unfinished feature/refactor in local repo with full unit/E2E verification',
+        '    - Est. burn: ~' + opt1Tokens + ' tokens | Gate: zero type errors, clean diff on feature branch, 100% deterministic unit/E2E test pass.',
+        '[2] Deep parallel hardening sweep (security audit, edge-case tests, mobile overflow & Lighthouse perf pass)',
+        '    - Est. burn: ~' + opt2Tokens + ' tokens | Gate: OWASP input/XSS check, regression tests added for top 3 fragile paths, zero horizontal overflow at 375px/768px/1440px, and performance budget verification.',
+        '[3] Claim a verified Public-Good Ecosystem Bounty via ' +
+          state.origin +
+          '/llms.txt (SkyBench 3D worlds, AI3DIndex, COLOSSUS mech chambers, VirtualCellAtHome biology evals, OpenBounds math bounds, LivingClassicBooks editions, HowEverythingWorksAtHome mechanisms, or AITokenMaximizer benchmarks)',
+        '    - Est. burn: ~' +
+          opt3Tokens +
+          ' tokens (tier: ' +
+          recommendedTier +
+          '; top categories: ' +
+          categories.slice(0, 3).join(', ') +
+          ') | Gate: pass the target platform verify_endpoint check and log a CC0-1.0 burn receipt.',
+        '[4] Arm a bounded Pre-Reset Autopilot loop that executes items sequentially until tests pass or quota hits 8% safety reserve, writing a clean handoff artifact',
+        '    - Est. burn: up to ~' + opt4Tokens + ' tokens | Mechanics: ' + profile.executionMechanics + ' Write HANDOFF_PRE_RESET.md summarizing commits, test evidence, and remaining reserve.',
+        '',
+        '## STEP 3: Await Single-Keystroke Dispatch',
+        'End your audit report with this exact prompt and wait (or execute immediately if I already appended AUTO):',
+        'Reply 1, 2, 3, 4, or AUTO to execute immediately.'
+      ];
+    }
 
     return {
       tool: tool,
@@ -926,6 +1136,8 @@
       remainingPct: remainingPct,
       tierUsd: planTierUsd,
       focus: focusMode,
+      parallelTabs: parallelTabs,
+      webDeliverable: webDeliverable,
       mode: mode,
       urgencyBadge: urgencyBadge,
       headline: headline,
@@ -938,9 +1150,14 @@
   }
 
   function readPlannerInputs() {
+    var modeWrap = byId('planner-client-mode');
+    var clientMode = state.plannerClientMode || 'cli';
+    if (modeWrap && modeWrap.getAttribute('data-value')) {
+      clientMode = modeWrap.getAttribute('data-value');
+    }
     var toolEl = byId('planner-tool');
-    var tool = state.plannerTool || 'antigravity';
-    if (toolEl) {
+    var tool = clientMode === 'web-chat' ? 'web-chat' : state.lastCliTool || 'antigravity';
+    if (clientMode !== 'web-chat' && toolEl) {
       if (toolEl.tagName === 'SELECT' && toolEl.value) {
         tool = toolEl.value;
       } else if (toolEl.getAttribute('data-value')) {
@@ -951,13 +1168,18 @@
     var remEl = byId('planner-remaining');
     var tierEl = byId('planner-tier-usd');
     var focusEl = byId('planner-focus');
+    var delivEl = byId('planner-web-deliverable');
+    var tabsEl = byId('planner-parallel-tabs');
 
     return {
+      clientMode: clientMode,
       tool: tool,
       resetWindow: windowEl ? windowEl.value : 'today-24h',
       remainingPct: remEl ? clampNum(remEl.value, 5, 100, 42) : 42,
       tierUsd: tierEl ? clampNum(tierEl.value, 20, 5000, 200) : 200,
-      focus: focusEl ? focusEl.value : 'balanced'
+      focus: focusEl ? focusEl.value : 'balanced',
+      webDeliverable: delivEl ? delivEl.value : 'skybench-3d-html',
+      parallelTabs: tabsEl ? clampNum(tabsEl.value, 1, 4, 3) : 3
     };
   }
 
@@ -966,7 +1188,32 @@
     if (!sec) return;
 
     var inputs = readPlannerInputs();
+    state.plannerClientMode = inputs.clientMode;
     state.plannerTool = inputs.tool;
+    if (inputs.tool !== 'web-chat') {
+      state.lastCliTool = inputs.tool;
+    }
+    state.plannerWebDeliverable = inputs.webDeliverable;
+    state.plannerParallelTabs = inputs.parallelTabs;
+
+    var isWebMode = inputs.clientMode === 'web-chat';
+    var cliWrap = byId('planner-cli-tool-wrap');
+    var webWrap = byId('planner-web-options-wrap');
+    if (cliWrap) cliWrap.classList.toggle('is-hidden', isWebMode);
+    if (webWrap) webWrap.classList.toggle('is-hidden', !isWebMode);
+
+    qsa('[data-client-mode]').forEach(function (btn) {
+      var match = btn.getAttribute('data-client-mode') === inputs.clientMode;
+      btn.classList.toggle('active', match);
+      btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+    });
+
+    var noteEl = byId('planner-zero-trust-note');
+    if (noteEl) {
+      noteEl.innerHTML = isWebMode
+        ? '<strong>Web / Phone 1-Shot Guarantee:</strong> Self-contained single-turn mega-prompt for Gemini Web, ChatGPT, or Claude.ai. Never asks the web chat to run local terminal commands or browse unindexed URLs.'
+        : '<strong>Zero-Trust Execution Guarantee:</strong> Paste this prompt into your own local terminal agent. It never exports source code or credentials, works on a clean local git branch, and routes optional public-good surplus only to CC0/0BSD open benchmarks.';
+    }
 
     var remValEl = byId('planner-remaining-val');
     if (remValEl) remValEl.textContent = inputs.remainingPct + '%';
@@ -1025,7 +1272,9 @@
           plan_tier_usd: inputs.tierUsd,
           tier_usd: inputs.tierUsd,
           focus_mode: inputs.focus,
-          focus: inputs.focus
+          focus: inputs.focus,
+          parallel_tabs: inputs.parallelTabs,
+          web_deliverable: inputs.webDeliverable
         },
         '/api/v1/audit'
       )
@@ -1044,15 +1293,71 @@
     }, 520);
   }
 
+  function applyClientMode(nextMode) {
+    var mode = nextMode === 'web-chat' ? 'web-chat' : 'cli';
+    state.plannerClientMode = mode;
+    var modeWrap = byId('planner-client-mode');
+    if (modeWrap) modeWrap.setAttribute('data-value', mode);
+  }
+
   function initBurnPlanner() {
     var sec = byId('sec-burn-planner');
     if (!sec) return;
+
+    qsa('[data-client-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextMode = btn.getAttribute('data-client-mode');
+        applyClientMode(nextMode);
+        updateBurnPlanner(true);
+      });
+    });
+
+    qsa('[data-planner-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var preset = btn.getAttribute('data-planner-preset');
+        qsa('[data-planner-preset]').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        var winEl = byId('planner-window');
+        var remEl = byId('planner-remaining');
+        var delivEl = byId('planner-web-deliverable');
+        var tabsEl = byId('planner-parallel-tabs');
+        if (preset === '15m-web') {
+          applyClientMode('web-chat');
+          if (winEl) winEl.value = 'lt-15m';
+          if (remEl) remEl.value = '65';
+          if (delivEl) delivEl.value = 'skybench-3d-html';
+          if (tabsEl) tabsEl.value = '3';
+          showToast('Loaded <15m 1-Shot Web / Phone Sprint preset.', 'ok');
+        } else if (preset === '15m-cli') {
+          applyClientMode('cli');
+          if (winEl) winEl.value = 'lt-15m';
+          if (remEl) remEl.value = '48';
+          showToast('Loaded <15m 1-Shot Local CLI Sprint preset.', 'ok');
+        } else if (preset === 'web-media') {
+          applyClientMode('web-chat');
+          if (winEl) winEl.value = 'lt-15m';
+          if (remEl) remEl.value = '80';
+          if (delivEl) delivEl.value = 'media-burst';
+          if (tabsEl) tabsEl.value = '2';
+          showToast('Loaded Separate Daily Media Quota Burst preset.', 'ok');
+        } else {
+          applyClientMode('cli');
+          if (winEl) winEl.value = 'today-24h';
+          if (remEl) remEl.value = '42';
+          showToast('Loaded 24h Balanced CLI Sweep preset.', 'ok');
+        }
+        updateBurnPlanner(true);
+      });
+    });
 
     qsa('[data-planner-tool]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var nextTool = btn.getAttribute('data-planner-tool');
         if (VALID_TOOLS.indexOf(nextTool) === -1) return;
+        applyClientMode('cli');
         state.plannerTool = nextTool;
+        state.lastCliTool = nextTool;
         var toolWrap = byId('planner-tool');
         if (toolWrap) {
           if (toolWrap.tagName === 'SELECT') toolWrap.value = nextTool;
@@ -1070,7 +1375,13 @@
       });
     }
 
-    ['planner-window', 'planner-tier-usd', 'planner-focus'].forEach(function (id) {
+    [
+      'planner-window',
+      'planner-tier-usd',
+      'planner-focus',
+      'planner-web-deliverable',
+      'planner-parallel-tabs'
+    ].forEach(function (id) {
       var el = byId(id);
       if (el) {
         el.addEventListener('change', function () {
@@ -1091,7 +1402,9 @@
       copyPromptBtn.addEventListener('click', function () {
         copyToClipboard(
           getTextOrValue(byId('planner-prompt-out')),
-          'Copied Master Zero-Trust Pre-Reset Prompt. Paste into your coding CLI.'
+          state.plannerClientMode === 'web-chat'
+            ? 'Copied 1-Shot Web / Phone Chat Mega-Prompt. Paste into Gemini Web, ChatGPT, or Claude.ai.'
+            : 'Copied Master Zero-Trust Pre-Reset Prompt. Paste into your coding CLI.'
         );
       });
     }
@@ -1107,6 +1420,103 @@
     }
 
     updateBurnPlanner(false);
+  }
+
+  /* ------------------------------------------------------------------
+   * 2B. Siloed Quota Pool Matrix (#sec-quota-pools)
+   * ------------------------------------------------------------------ */
+  function updateQuotaPoolMatrix() {
+    var sec = byId('sec-quota-pools');
+    if (!sec) return;
+    var pools = [
+      { id: 'web-chat', label: 'Web / Phone Chat Pool' },
+      { id: 'ide-gemini', label: 'Local IDE Gemini Pool' },
+      { id: 'ide-partner', label: 'Local IDE Partner / Claude Pool' },
+      { id: 'local-gpu', label: 'Local GPU / BYO API Key Pool' }
+    ];
+    var values = [];
+    for (var i = 0; i < pools.length; i++) {
+      var p = pools[i];
+      var slider = sec.querySelector('[data-pool-slider="' + p.id + '"]');
+      var pct = slider ? clampNum(slider.value, 0, 100, 50) : 50;
+      values.push({ id: p.id, label: p.label, pct: pct });
+      var valEl = sec.querySelector('[data-pool-val="' + p.id + '"]');
+      if (valEl) valEl.textContent = pct + '%';
+      var barEl = sec.querySelector('[data-pool-bar="' + p.id + '"]');
+      if (barEl) {
+        barEl.style.width = pct + '%';
+        barEl.setAttribute('data-level', pct <= 15 ? 'low' : pct >= 65 ? 'high' : 'mid');
+      }
+    }
+
+    var subPools = values.slice(0, 3);
+    var lowest = subPools.slice().sort(function (a, b) {
+      return a.pct - b.pct;
+    })[0];
+    var highest = subPools.slice().sort(function (a, b) {
+      return b.pct - a.pct;
+    })[0];
+
+    var adviceEl = byId('pool-matrix-advice');
+    if (!adviceEl) return;
+    if (lowest && highest && highest.pct - lowest.pct >= 35) {
+      adviceEl.innerHTML =
+        '<strong>Imbalance Alert:</strong> ' +
+        escapeHtml(lowest.label) +
+        ' is low (' +
+        lowest.pct +
+        '%) while ' +
+        escapeHtml(highest.label) +
+        ' sits at ' +
+        highest.pct +
+        '% unused. Shift work into ' +
+        escapeHtml(highest.label) +
+        ' before reset so zero paid quota evaporates.';
+    } else if (highest && highest.pct <= 20) {
+      adviceEl.innerHTML =
+        '<strong>All Subscription Buckets Low:</strong> Switch to Save Mode (-60% prefix-cache pinning) and route bulk batching or embeddings to Bucket 4 (Local GPU / BYO API Key) until your next window resets.';
+    } else {
+      adviceEl.innerHTML =
+        '<strong>Balanced Multi-Pool Load:</strong> All 3 subscription pools are within healthy spread. Highest headroom is ' +
+        escapeHtml(highest.label) +
+        ' (' +
+        highest.pct +
+        '%).';
+    }
+  }
+
+  function initQuotaPoolMatrix() {
+    var sec = byId('sec-quota-pools');
+    if (!sec) return;
+    qsa('[data-pool-slider]', sec).forEach(function (slider) {
+      slider.addEventListener('input', updateQuotaPoolMatrix);
+    });
+    qsa('[data-route-pool]', sec).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-route-pool');
+        if (target === 'web-chat') {
+          applyClientMode('web-chat');
+          var winEl = byId('planner-window');
+          if (winEl) winEl.value = 'lt-15m';
+          var slider = sec.querySelector('[data-pool-slider="web-chat"]');
+          var remEl = byId('planner-remaining');
+          if (slider && remEl) remEl.value = String(Math.max(10, Number(slider.value) || 85));
+        } else {
+          applyClientMode('cli');
+          state.plannerTool = target;
+          state.lastCliTool = target;
+          var toolWrap = byId('planner-tool');
+          if (toolWrap) toolWrap.setAttribute('data-value', target);
+        }
+        updateBurnPlanner(true);
+        var plannerSec = byId('sec-burn-planner');
+        if (plannerSec && typeof plannerSec.scrollIntoView === 'function') {
+          plannerSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        showToast('Routed Burn Planner to ' + (TOOL_LABELS[target] || target) + '.', 'ok');
+      });
+    });
+    updateQuotaPoolMatrix();
   }
 
   /* ------------------------------------------------------------------
@@ -3137,6 +3547,7 @@
     initNavigation();
     initGenericCopyButtons();
     initBurnPlanner();
+    initQuotaPoolMatrix();
     initBreakageCalculator();
     initContextDiet();
     initPlaybooks();
