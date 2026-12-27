@@ -158,9 +158,9 @@ async function runSuite(): Promise<void> {
 
   let passedGroups = 0;
 
-  // GROUP 1: All 68 seed playbooks math & snippets
+  // GROUP 1: All 83 seed playbooks math & snippets
   {
-    assert(SEED_PLAYBOOKS.length === 68, `Expected 68 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
+    assert(SEED_PLAYBOOKS.length === 83, `Expected 83 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
     const seenSlugs = new Set<string>();
     for (const pb of SEED_PLAYBOOKS) {
       assert(!seenSlugs.has(pb.slug), `Duplicate playbook slug: ${pb.slug}`);
@@ -195,11 +195,26 @@ async function runSuite(): Promise<void> {
       "llm-watch-llamacpp-moe-kv-tui-monitor",
       "omlx-muse-glimmer-metal4-nax-tree-kernels",
       "vram-shift-cuda-single-gpu-oversubscription",
+      "nvlabs-nanolize-nano-coding-skill",
+      "inferrax-rust-metal41-apple-silicon-95b",
+      "vllm-v036-holiday-fp8-nvfp4-kv-rust-frontend",
+      "baremetal-llm-rust-kernel-qwen35-phone",
+      "llama-blood-metal-cuda-shared-prefix-agents",
+      "konyok-rust-apple-silicon-64way-batch",
+      "tundra-ampere-first-cuda-local-engine",
+      "weight-xray-http-range-dead-neuron-pruner",
+      "kvsim-cpp20-roofline-radix-eagle3-sim",
+      "gguf-guillotine-zero-loss-moe-pruner",
+      "glimmer-forge-rust-sm86-rtx3090-2m-kv",
+      "hako-pure-rust-3mb-on-device-llm",
+      "fastfwdai-quotaaccept-specinterp-speculative",
+      "photonic-apex-zero-pytorch-local-image-studio",
+      "fusespec-parallel-draft-verify-self-speculative",
     ]) {
       assert(seenSlugs.has(requiredSlug), `Missing required Dec 2026 playbook slug: ${requiredSlug}`);
     }
     passedGroups++;
-    console.log("PASS [01/12] All 68 seed playbooks math, snippets, and verifier compliance");
+    console.log("PASS [01/12] All 83 seed playbooks math, snippets, and verifier compliance");
   }
 
   // GROUP 2: All 18 seed bounties across all 7 platforms & 3 budget tiers

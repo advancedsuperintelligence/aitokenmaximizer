@@ -1736,6 +1736,390 @@ When reporting back to a parent coordinator or workflow stage:
     copies_count: 172,
     created_at: "2026-12-21T18:15:00Z",
   },
+  {
+    slug: "nvlabs-nanolize-nano-coding-skill",
+    title: "NVIDIA Nanolize & nano-skill: Lean Codebase Rewriting & Agent Token Diet (Apache-2.0)",
+    tagline:
+      "Install NVlabs/nanolize skills and CLI to keep repos compact and cut coding-agent session tokens (author-reported 51.4% smaller code, 68.7% fewer session tokens, 53.2% lower cost).",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 68,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 800000,
+    cache_hit_gain_pct: 32,
+    mechanism:
+      "Bloated abstractions, duplicated helpers, and sprawling file trees inflate every agent context read and drive up multi-turn session costs. NVlabs/nanolize (Apache-2.0) ships standalone coding-agent skills (nano-coding and nano-code2video) plus the nanolize CLI and plugin, which rewrites existing repositories in an isolated Git worktree while running differential tests to preserve chosen behaviors. Author-reported benchmarks: across 23 side-by-side Code2Video comparisons, runs averaged 51.4% smaller codebases, 68.7% fewer session tokens, and 53.2% lower cost; across 9 full-repo general rewrites (Python, C++, C, Rust, Go, JS, TS), runs averaged 45.3% fewer tokens.",
+    rule_snippet: `# Start Nano, Stay Nano (NVlabs/nanolize, Apache-2.0)
+1. Install standalone nano-coding skill for greenfield work:
+   cp nano-skill/SKILL.md ~/.claude/skills/nano-coding/ (or ~/.codex/skills/, ~/.gemini/antigravity/skills/, ~/.cursor/skills/)
+2. Install the nanolize CLI & plugin to simplify existing repos in an isolated worktree:
+   uv tool install --python 3.12 git+https://github.com/NVlabs/nanolize.git
+   nanolize doctor path/to/repo
+3. Run /nanolize:nanolize path/to/repo with differential verification enabled so dead abstractions shrink before future agent sessions read the tree.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/NVlabs/nanolize (4,042 stars, Apache-2.0 license, 2,207 files / 1,638 code files including nanolize/differential_testing.py, nanolize/execution.py, nano-skill/SKILL.md, and tests/). All 51.4% smaller code, 68.7% fewer session tokens, 53.2% lower cost, and 45.3% token-reduction metrics are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 96,
+    copies_count: 248,
+    created_at: "2026-12-27T18:01:00Z",
+  },
+  {
+    slug: "inferrax-rust-metal41-apple-silicon-95b",
+    title: "Inferrax: Native Rust + Metal 4.1 Engine Running 95B MoE in ~23 GiB Unified RAM (MIT)",
+    tagline:
+      "Serve 95B-A7B MoE models locally on Apple Silicon in ~23 GiB RAM with zero swap and no Python/MLX/llama.cpp dependency via OpenAI & Anthropic APIs (author-reported).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 62,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 988000,
+    cache_hit_gain_pct: 36,
+    mechanism:
+      "Running large frontier-class MoE coding models locally on 32-64 GiB Apple Silicon Macs keeps heavy iterative coding loops off paid cloud API quotas. erfanzar/inferrax (MIT) is an independent Rust + Metal 4.1 (NAX tensor_ops::matmul2d with Metal 4.0 and 3.2 fallbacks) inference engine and OpenAI/Anthropic-compatible server that loads MLX SafeTensors, pre-packed .rax checkpoints, and Hugging Face repos directly without Python, MLX runtime, or llama.cpp. Author-reported on Apple M5 Max/Pro (Metal 4.1): runs 95B-A7B MoE checkpoints in ~23 GiB Mach phys_footprint unified memory with zero macOS swap.",
+    rule_snippet: `# Apple Silicon Native Rust + Metal 4.1 Local Server (erfanzar/inferrax, MIT)
+1. Clone github.com/erfanzar/inferrax on macOS Apple Silicon (Metal 4.1 M5 Max/Pro or Metal 4.0/3.2 fallback) and build with cargo build --release.
+2. Serve MLX SafeTensors or pre-packed .rax 95B-A7B MoE checkpoints via Inferrax's OpenAI/Anthropic-compatible local HTTP server.
+3. Point Claude Code, Codex, or Antigravity bulk refactor and search turns at the local endpoint while reserving cloud frontier quota for final architecture reviews.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/erfanzar/inferrax (946 stars, MIT license, 143 files / 89 code files including native/ops.metal, native/attention.metal, native/prefill.metal, native/mistral5.metal, src/server.rs, and BENCHMARKS.md). The ~23 GiB RAM footprint and zero-swap figures are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 92,
+    copies_count: 224,
+    created_at: "2026-12-27T18:02:00Z",
+  },
+  {
+    slug: "vllm-v036-holiday-fp8-nvfp4-kv-rust-frontend",
+    title: "vLLM v0.36.0 Holiday Release: SM90 FP8-KV FA4, NVFP4 KV-Cache, Qwen4 MoE & Rust /v1/messages (Apache-2.0)",
+    tagline:
+      "Upgrade self-hosted vLLM clusters to v0.36.0 for Hopper FA4 FP8-KV, NVFP4 KV cache, Day-0 Qwen4 MoE, native Rust /v1/messages, and Humming WNA16 (author-reported 1.1-3.4x E2E).",
+    category: "parallel-batching",
+    tools: ["multi-agent", "claude-code", "codex", "antigravity", "cursor"],
+    reduction_pct: 64,
+    before_tokens_50t: 2800000,
+    after_tokens_50t: 1008000,
+    cache_hit_gain_pct: 44,
+    mechanism:
+      "Self-hosted multi-agent clusters hit memory-bandwidth and KV-capacity ceilings before GPU compute saturates. vllm-project/vllm v0.36.0 (Apache-2.0, Dec 25, 2026, 1,055 commits from 427 contributors) lands native FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139), NVFP4 KV cache for full attention paired with FP8 sliding-window layers (#69031), --attention-backend CAKE (#71023), Day-0 Qwen4 MoE across NVIDIA/ROCm/XPU, and a native Rust frontend supporting Anthropic /v1/messages with disaggregated prefill/decode forwarding (#64998, #71279). Author-reported NVIDIA throughput gains: Humming WNA16 linear delivers 1.1-3.4x E2E throughput (#69020), ~3x faster exact Triton top-k/top-p sampling (#66792), and +11.8-12.0% GLM-5.3-Flash Hopper decode (#70003).",
+    rule_snippet: `# vLLM v0.36.0 Self-Hosted Cluster Upgrade (vllm-project/vllm, Apache-2.0)
+1. Upgrade cluster containers to vLLM v0.36.0 (published Dec 25, 2026) on NVIDIA Hopper/Blackwell, AMD ROCm 10.1, or Intel XPU.
+2. Enable native FP8-KV attention via FlashAttention 4 on SM90 (#63139) or hybrid NVFP4 full-attention + FP8 sliding-window KV cache (#69031) to expand concurrent agent context capacity.
+3. Point Claude Code and Anthropic-protocol agents directly at vLLM's native Rust /v1/messages frontend with disaggregated P/D forwarding and Day-0 Qwen4 MoE recipes.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/vllm-project/vllm release tag v0.36.0 (Apache-2.0, published 2026-12-25T10:21:27Z, 99,707 stars). All 1.1-3.4x Humming WNA16, ~3x Triton sampler, and +11.8-12.0% decode speedup figures are author-reported in release notes.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 95,
+    copies_count: 238,
+    created_at: "2026-12-27T18:03:00Z",
+  },
+  {
+    slug: "baremetal-llm-rust-kernel-qwen35-phone",
+    title: "baremetal.llm: Bare-Metal Rust Kernel Booting Directly into Qwen3.5 Without an OS (Apache-2.0)",
+    tagline:
+      "Eliminate Android/Linux OS RAM overhead by booting a pure-Rust kernel straight into local Qwen3.5 inference on POCO F3 hardware, QEMU, desktop, or Android.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "web-chat"],
+    reduction_pct: 52,
+    before_tokens_50t: 1700000,
+    after_tokens_50t: 816000,
+    cache_hit_gain_pct: 18,
+    mechanism:
+      "Repurposed mobile phones and edge ARM64 devices normally lose gigabytes of RAM and background CPU cycles to Android or Linux userspace daemons, preventing larger local models from fitting in memory. quanliew28/baremetal.llm (Apache-2.0) replaces the operating system with a no-Linux, no-Android, no-libc Rust kernel and custom AArch64 NEON backend that boots a POCO F3 straight into local Qwen3.5 inference (while leaving Android intact on disk) and also builds for QEMU, desktop, and Android targets.",
+    rule_snippet: `# Zero-OS Edge LLM Offload (quanliew28/baremetal.llm, Apache-2.0)
+1. Clone github.com/quanliew28/baremetal.llm and test locally in QEMU first per docs/QUICKSTART.md before flashing a spare ARM64 handset (e.g., POCO F3).
+2. Dedicate 100% of device RAM to Qwen3.5 inference without Android/Linux background daemons or cloud API metering.
+3. Use the offline bare-metal node for private drafting, quick code explanations, and air-gapped Q&A instead of burning paid mobile chat quota.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/quanliew28/baremetal.llm (269 stars, Apache-2.0 license, 4,184 files / 1,320 code files including crates/inference-core/src/qwen35.rs, backends/aarch64/src/neon.rs, kernel/, and drivers/).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 179,
+    created_at: "2026-12-27T18:04:00Z",
+  },
+  {
+    slug: "llama-blood-metal-cuda-shared-prefix-agents",
+    title: "llama.blood: Blood 0.0.22 Metal/CUDA Engine for 64-Agent Shared-Prefix Workloads & 685 KB CLI (MIT)",
+    tagline:
+      "Run up to 64 agents on one shared prompt with zero-network 685 KB CLI and OpenAI/Anthropic server on Metal & CUDA (author-reported up to 3.92x faster shared-prefix agents).",
+    category: "cache-pinning",
+    tools: ["multi-agent", "claude-code", "antigravity", "codex", "cursor"],
+    reduction_pct: 66,
+    before_tokens_50t: 2700000,
+    after_tokens_50t: 918000,
+    cache_hit_gain_pct: 52,
+    mechanism:
+      "Multi-agent swarms sharing a common system prompt and repo context waste massive compute when every worker re-prefills or duplicates KV state. Heman10x-NGU/llama.blood (MIT) rebuilds LLM inference from scratch in Blood 0.0.22 with native Apple Metal and NVIDIA CUDA/PTX kernels (zero Python/PyTorch), reading GGUF and raw Inkling 2 Mini checkpoints. Its 685 KB CLI omits the Blood .Net capability at compile time (enforcing zero network code), while llama-blood-server serves OpenAI and Anthropic APIs for up to 64 agents sharing one prompt (author-reported up to 3.92x faster shared-prefix agent inference).",
+    rule_snippet: `# Shared-Prefix 64-Agent Local Server (Heman10x-NGU/llama.blood, MIT)
+1. Install Blood 0.0.22, clone github.com/Heman10x-NGU/llama.blood, and build:
+   blood pkg fetch
+   blood build bcpp.main --release -o blood_cpp
+   blood build llama_blood_server.main --release -o llama-blood-server
+2. Use the 685 KB zero-network blood_cpp CLI for air-gapped local prompts or start llama-blood-server for OpenAI/Anthropic API clients.
+3. Fan out parallel read-only subagents against a single shared static prefix so KV state is computed once and reused across up to 64 agents.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/Heman10x-NGU/llama.blood (226 stars, MIT license, 220 files / 142 code files including src/cuda_bridge.c, src/kernels/cuda/inkling/attn.cu, src/kernels/matmul_dec.metal, and src/ink_graph.blood). The 3.92x shared-prefix speedup and 685 KB CLI metrics are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 88,
+    copies_count: 194,
+    created_at: "2026-12-27T18:05:00Z",
+  },
+  {
+    slug: "konyok-rust-apple-silicon-64way-batch",
+    title: "konyok: Rust Apple Silicon GGUF Engine with Continuous Batching & MTP (Apache-2.0)",
+    tagline:
+      "Scale parallel local agent swarms on Apple Silicon Macs with continuous batching and MTP (author-reported >2x llama.cpp at 64 parallel requests: 1,036 vs 492 tok/s).",
+    category: "parallel-batching",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 62,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 988000,
+    cache_hit_gain_pct: 40,
+    mechanism:
+      "Concurrent subagent fan-out on Apple Silicon Macs degrades sharply when local servers serialize requests or lack continuous batching. oy-ai/konyok (Apache-2.0) is a native Rust local LLM inference engine for Apple Silicon featuring GGUF loading, continuous batching, Multi-Token Prediction (MTP), and an OpenAI-compatible HTTP server. Author-reported Mac Studio M5 Ultra benchmarks on Qwen4-35B-A3B (UD-Q4_K_XL): 1,036 tok/s vs 492 tok/s for llama.cpp 1.2.0 at 64 parallel requests (1,535 vs 624 tok/s generation-only) and 172 vs 118 tok/s at 1 request.",
+    rule_snippet: `# High-Concurrency Apple Silicon Local Server (oy-ai/konyok, Apache-2.0)
+1. Download the prebuilt konyok-macos-arm64 release from github.com/oy-ai/konyok/releases/latest (or build from source with Cargo).
+2. Start the OpenAI-compatible server with GGUF weights, continuous batching, and MTP enabled for your Apple Silicon Mac.
+3. Route 8-64 parallel scout/verifier subagents to konyok's local endpoint instead of paying metered cloud concurrency limits.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/oy-ai/konyok (155 stars, Apache-2.0 license, 3,824 files / 2,238 code files including crates/konyok-quant/, crates/konyok-attn/, and crates/konyok-ops/). All >2x speedup and 1,036 vs 492 tok/s figures are author-reported on M5 Ultra.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 87,
+    copies_count: 192,
+    created_at: "2026-12-27T18:06:00Z",
+  },
+  {
+    slug: "tundra-ampere-first-cuda-local-engine",
+    title: "Tundra: Ampere-First C++/CUDA 12.8 Local Inference Engine for RTX 30-Series & A100 (MIT)",
+    tagline:
+      "Unlock native sm_86/sm_80 GGUF serving across 1-4 NVIDIA Ampere GPUs on Linux and Windows (author-reported 420-455 tok/s on 1x RTX 3090 with zero register spills).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 60,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 1000000,
+    cache_hit_gain_pct: 34,
+    mechanism:
+      "Generic inference backends often optimize for Hopper/Blackwell and leave substantial throughput unused on widely owned NVIDIA Ampere cards (RTX 3090, RTX A6000, A100). alesha-pro/Tundra (MIT) is an Ampere-first C++/CUDA 12.8 inference engine supporting standard GGUF weights, DFlash-2 + n-gram tables, control vectors (--cvec), 1-to-4 GPU scaling, a built-in web UI, and an OpenAI-compatible server on Linux and Windows. Author-reported RTX 3090 (sm_86) benchmarks: 420-455 tok/s on Muse Glimmer with zero register spills across 353 profiled kernels.",
+    rule_snippet: `# Ampere-First Local GGUF Serving (alesha-pro/Tundra, MIT)
+1. Clone github.com/alesha-pro/Tundra on a Linux or Windows RTX 30-series / A6000 / A100 host (CUDA 12.8, Python 3.10+).
+2. Create a venv, install requirements.txt, and launch bin/tundra serve --config qwen4.json (or Muse Glimmer with DFlash-2 + n-gram draft tables).
+3. Point coding agents at Tundra's local OpenAI endpoint to keep high-speed local coding loops off paid cloud API tiers.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/alesha-pro/Tundra (128 stars, MIT license, 11,089 files / 6,315 code files including engine/src/program/generate.cpp, engine/src/dsv41/ds4_model.cu, and sm_86/sm_80 kernels). The 420-455 tok/s and zero-spill metrics are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 85,
+    copies_count: 184,
+    created_at: "2026-12-27T18:07:00Z",
+  },
+  {
+    slug: "weight-xray-http-range-dead-neuron-pruner",
+    title: "weight-xray: HTTP-Range Dead-Neuron Forensic Scanner, Lossless Pruner & Agent SKILL.md (MIT)",
+    tagline:
+      "Audit and losslessly prune dead neurons in open-weight LLMs before quantizing without downloading full shards (Python + numpy only, includes coding-agent SKILL.md).",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 54,
+    before_tokens_50t: 1900000,
+    after_tokens_50t: 874000,
+    cache_hit_gain_pct: 22,
+    mechanism:
+      "Downloading 100+ GB checkpoints blindly or quantizing models with broken/dead weights wastes local VRAM, bandwidth, and debugging tokens. aktor-lab/weight-xray (MIT, v0.5.0) runs a deterministic 7-scan forensic health suite over HTTP Range requests (zero full shard downloads, no GPU or PyTorch required; numpy + Python 3.10+ only), emits verifiable receipts, and losslessly prunes dead neurons on local BF16/F16/F32 checkpoints before quantization with streaming sharded output and weight-xray verify. Its bundled SKILL.md lets even a local Qwen4-35B-A3B coding agent audit models in 1-2 tool calls.",
+    rule_snippet: `# Zero-Download Weight Health Audit & Lossless Prune (aktor-lab/weight-xray, MIT)
+1. Audit any public Hugging Face checkpoint over HTTP Range without saving shards:
+   uvx --with pillow --from git+https://github.com/aktor-lab/weight-xray weight-xray audit <org/model> --out ./audit-out --mode quick --max-gb 0.3
+2. Prune dead neurons losslessly before quantizing local checkpoints and verify:
+   weight-xray prune ./model --out ./model-pruned --mode exact --layout uniform --max-shard-gb 5.0
+   weight-xray verify ./model ./model-pruned --samples 32
+3. Point your coding agent to SKILL.md in aktor-lab/weight-xray for automated 1-2 tool-call model vetting.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/aktor-lab/weight-xray (94 stars, MIT license, 46 files / 33 code files including weight_xray/health.py, weight_xray/pruner.py, weight_xray/scanner.py, SKILL.md, and tests/test_weight_xray.py).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 176,
+    created_at: "2026-12-27T18:08:00Z",
+  },
+  {
+    slug: "kvsim-cpp20-roofline-radix-eagle3-sim",
+    title: "kvsim: C++20 Roofline-Guided KV-Cache, RadixTree & EAGLE-3 Agent Workload Simulator (MIT)",
+    tagline:
+      "Simulate HBM/DRAM paged KV, RadixTree prefix reuse, PCIe DMA prefetch, and EAGLE-3 speculation for multi-turn coding agents before spending cluster GPU hours.",
+    category: "cache-pinning",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 56,
+    before_tokens_50t: 2100000,
+    after_tokens_50t: 924000,
+    cache_hit_gain_pct: 42,
+    mechanism:
+      "Guessing KV eviction policies, prefix-cache sizing, context-compaction thresholds, or speculative draft depth on live GPU clusters burns expensive compute and token budgets. dslthu/kvsim (MIT) is a zero-dependency C++20 discrete-event inference simulator tailored for multi-turn coding agents (Plan -> Edit -> Verify loops with 0.5s-25s tool pauses) and tree-structured GRPO RL rollouts. It models dual-tier HBM/DRAM paged KV allocation, compressed Arena RadixTree prefix sharing, full-duplex PCIe Gen4/Gen5 DMA prefetching, page-aligned compaction, and Roofline-guided dynamic EAGLE-3 speculative decoding with ASan+UBSan-verified invariants.",
+    rule_snippet: `# Offline Multi-Turn KV & Prefix-Cache Capacity Simulation (dslthu/kvsim, MIT)
+1. Clone github.com/dslthu/kvsim and build with CMake (C++20, zero external runtime dependencies).
+2. Configure your hardware roofline CSV, tool-pause distribution (0.5s-25s), RadixTree prefix-sharing rate, and EAGLE-3 draft settings.
+3. Run ablation sweeps and scripts/plot_ablations.py offline to lock in HBM/DRAM offload and compaction thresholds before deploying live agent clusters.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/dslthu/kvsim (28 stars, MIT license, 28 files / 19 code files including src/engine.cpp, src/radix_tree.cpp, src/roofline.cpp, tests/test_invariants.cpp, and scripts/plot_ablations.py).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 79,
+    copies_count: 158,
+    created_at: "2026-12-27T18:09:00Z",
+  },
+  {
+    slug: "gguf-guillotine-zero-loss-moe-pruner",
+    title: "GGUF Guillotine: Zero-Loss MoE Expert Pruning & Router Slicing Directly on GGUF v3 Files (MIT)",
+    tagline:
+      "Physically prune cold MoE experts directly inside GGUF v3 files using REAP calibration with 0% re-quantization loss (author-reported ~20-45s per cut).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 58,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 924000,
+    cache_hit_gain_pct: 26,
+    mechanism:
+      "Large MoE checkpoints often exceed single-GPU VRAM by a few gigabytes due to rarely activated experts, forcing slow CPU offload or paid cloud API fallback. disneyyensid6-cmyk/gguf-guillotine (MIT) pairs a universal MoE Brain MRI calibration patch for llama.cpp with a physical GGUF v3 expert and router slicer (gguf_guillotine.py) supporting Qwen 4, Qwen 3 MoE, DeepSeek V2/V3/R1/4.1, Mixtral, GLM-4.5, Llama 4, Kimi K2, GPT-OSS, and OLMoE. Because it slices packed tensor blocks in-place without dequantizing, it incurs 0% re-quantization loss (author-reported ~20-45 seconds per cut) and outputs native GGUF files compatible with llama.cpp, LM Studio, and Ollama.",
+    rule_snippet: `# Direct GGUF v3 MoE Expert Pruning (disneyyensid6-cmyk/gguf-guillotine, MIT)
+1. Clone github.com/disneyyensid6-cmyk/gguf-guillotine and apply scanner/llama_cpp_mri_patch/ to collect domain-specific expert activation stats via scanner/calibrate_moe.py.
+2. Slice low-utility experts directly in the GGUF v3 file with gguf_guillotine.py (0% re-quantization loss, no retraining).
+3. Load the trimmed GGUF into llama.cpp, LM Studio, or Ollama so the full active coding model fits cleanly in local VRAM.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/disneyyensid6-cmyk/gguf-guillotine (27 stars, MIT license, 12 files / 6 code files including gguf_guillotine.py, scanner/calibrate_moe.py, and scanner/llama_cpp_mri_patch/llama-moe-mri.cpp). The 0% re-quantization and ~20-45s cut speed are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 81,
+    copies_count: 164,
+    created_at: "2026-12-27T18:10:00Z",
+  },
+  {
+    slug: "glimmer-forge-rust-sm86-rtx3090-2m-kv",
+    title: "Glimmer Forge: Native Rust + sm_86 CUDA Engine for 30B Models & 1M/2M KV on 1x RTX 3090 (MIT)",
+    tagline:
+      "Run Muse Glimmer 1.5 30B with 1M/2M unified KV pools, DFlash-2, fused LoRA, and ViT-G/14 on one 24 GB RTX 3090 (author-reported 98 MiB P1 WDDM overhead, 109 CI tests).",
+    category: "parallel-batching",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 62,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 988000,
+    cache_hit_gain_pct: 44,
+    mechanism:
+      "Single-card 24 GB RTX 3090 workstations normally run out of VRAM long before 1M-2M token repository contexts or multi-adapter coding workflows fit locally. ApatheticMioz/glimmer-forge (MIT, v0.3.1, CI-attested with 109 passing tests) is a native Rust + sm_86 CUDA 12/13 engine for Meta Muse Glimmer 1.5 30B on 1x RTX 3090. It ships three single-binary GGUF profiles: 1M unified KV (Q4_K / UD-Q4_K_XL), 2M unified KV (IQ3_XXS), and runtime multi-adapter fused LoRA, paired with DFlash-2 speculative decoding, ViT-G/14 vision, selectable q8_0/q4_1 SWA KV (author-reported 2.20 GiB savings with q4_1), and author-reported 98 MiB P1 WDDM Windows footprint.",
+    rule_snippet: `# 1x RTX 3090 1M/2M KV Local Engine (ApatheticMioz/glimmer-forge, MIT)
+1. Download the CI-attested v0.3.1 release or build github.com/ApatheticMioz/glimmer-forge for CUDA 12/13 sm_86.
+2. Launch Profile 1 (1M Q4_K) or Profile 2 (2M MixedIq IQ3_XXS) with --draft dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf and --swa-kv-type q4_1 when maximizing slot count.
+3. Point local coding agents and long-context repo audits at the RTX 3090 endpoint instead of paying cloud 1M-context input surcharges.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/ApatheticMioz/glimmer-forge (22 stars, MIT license, 179 files / 150 code files including cuda/iq/iq_mma_batch.cu, cuda/attn/decode_global_i8_48k.cu, cuda/dflash/screen_head.cu, and src/). All 1M/2M KV, 2.20 GiB SWA savings, and 98 MiB WDDM figures are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 168,
+    created_at: "2026-12-27T18:11:00Z",
+  },
+  {
+    slug: "hako-pure-rust-3mb-on-device-llm",
+    title: "Hako (pocketrs): 3.17 MB Pure-Rust Zero-llama.cpp On-Device LLM Engine, TUI & Android APK (MIT)",
+    tagline:
+      "Run GGUF and 26.4B Looped MoE models locally on Android, Windows, macOS, and Linux in a 3.17 MB pure-Rust binary (author-reported 66x smaller APK and +2.7% faster than PocketPal).",
+    category: "model-routing",
+    tools: ["web-chat", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 52,
+    before_tokens_50t: 1700000,
+    after_tokens_50t: 816000,
+    cache_hit_gain_pct: 20,
+    mechanism:
+      "Heavy mobile and desktop LLM wrappers bundle hundreds of megabytes of C++/React Native bloat and push quick on-the-go prompts onto paid mobile chat subscriptions. varien199x/hako (MIT, v0.5.0) is a 100% pure-Rust, zero-llama.cpp, zero-candle inference engine with custom SIMD/ARMv9.2 i8mm kernels, a cross-platform TUI (pocket), and a dual-ABI (arm64 + x86_64) Android APK. Author-reported Google Pixel 10 Pro XL benchmarks (Qwen3-4B-Q4_K_M.gguf): 3.17 MB installed APK vs 209 MB for PocketPal AI v1.25.1 (66x smaller) and 8.9 tok/s vs 8.67 tok/s (+2.7% faster), plus native 26.4B Looped MoE Inkling 2 Mini with lossless DSpark at 7.07 tok/s code / 5.5 tok/s prose.",
+    rule_snippet: `# Lightweight Pure-Rust On-Device Offload (varien199x/hako, MIT)
+1. Install hako.apk (v0.5.0, 3.17 MB) on Android or build the cross-platform 'pocket' TUI from github.com/varien199x/hako via cargo build --release.
+2. Load Qwen3-4B-Q4_K_M.gguf or Inkling 2 Mini Looped MoE locally with zero cloud telemetry.
+3. Offload mobile Q&A, quick code reviews, and offline drafting to Hako instead of burning paid mobile/web subscription quota.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/varien199x/hako (10 stars, MIT license, 125 files / 44 code files including crates/pocket-engine/src/simd.rs, inkling2.rs, lfm3.rs, android-app/, and BENCHMARKS.md). All 3.17 MB / 66x smaller, 8.9 tok/s, and 7.07 tok/s figures are author-reported on Pixel 10 Pro XL.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 78,
+    copies_count: 152,
+    created_at: "2026-12-27T18:12:00Z",
+  },
+  {
+    slug: "fastfwdai-quotaaccept-specinterp-speculative",
+    title: "FastFwdAI QuotaAccept & SpecInterp: Optimal Multi-Candidate Verification & Training-Free Model Interpolation (MIT)",
+    tagline:
+      "Maximize lossless draft-tree acceptance with QuotaAccept or dial continuous speed-quality trade-offs on frozen draft-target pairs with SpecInterp.",
+    category: "model-routing",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 56,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 968000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Standard multi-candidate speculative decoding verifiers leave acceptance probability on the table, while fixed model sizes force an all-or-nothing jump between fast small drafts and slow large targets. FastFwdAI ships two MIT-licensed PyTorch verification libraries: (1) FastFwdAI/QuotaAccept implements a provably optimal exact lossless sequential verifier over multi-candidate draft trees with C/Python bounds, static KV caches, and CUDA graphs; (2) FastFwdAI/SpecInterp turns any frozen draft-target pair into a continuous speed-quality spectrum controlled by a single relaxation knob s via Triton verification kernels with zero retraining.",
+    rule_snippet: `# Optimal & Tunable Speculative Verification (FastFwdAI/QuotaAccept + SpecInterp, MIT)
+1. For strictly lossless multi-candidate tree decoding, install github.com/FastFwdAI/QuotaAccept and replace SpecInfer/K-SEQ verification with quotaaccept's optimal sequential rule.
+2. For tunable latency-vs-quality tiers across frozen checkpoints (e.g., draft scout vs frontier target), install github.com/FastFwdAI/SpecInterp and sweep relaxation knob s.
+3. Benchmark mean accepted tokens per round on your target coding distribution before enabling in self-hosted serving.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/FastFwdAI/QuotaAccept (10 stars, MIT license, 32 files / 22 code files including quotaaccept/engine.py, bounds.c, fast.py, tests/test_rule.py) and github.com/FastFwdAI/SpecInterp (10 stars, MIT license, 64 files / 51 code files including src/k2fast/k1_triton.py, src/verifiers_gpu.py, src/kv/flexar_kv.py). Optimality and lossless/training-free properties are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 77,
+    copies_count: 148,
+    created_at: "2026-12-27T18:13:00Z",
+  },
+  {
+    slug: "photonic-apex-zero-pytorch-local-image-studio",
+    title: "Photonic Apex: Zero-PyTorch, Zero-Pickle Local 1K/2K/Sparse-4K Image Studio & Agent Skill (MIT)",
+    tagline:
+      "Offload paid cloud image generation and 4K upscaling to a local stable-diffusion.cpp + Burt-Adelson/SPA-v3 studio with 0 MB Python VRAM, SHA-256 receipts, and SKILL.md.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 55,
+    before_tokens_50t: 1800000,
+    after_tokens_50t: 810000,
+    cache_hit_gain_pct: 16,
+    mechanism:
+      "Generating UI mockups, textures, and high-res assets via metered cloud image APIs drains multimodal credits quickly. jacksonjp0311-gif/photonic-apex (MIT) is a standalone zero-PyTorch, zero-pickle local image orchestration and optical signal engine (numpy + Pillow strictly on CPU for 0.0 MB Python VRAM, rejecting .ckpt/.pkl/.pt/.pth/.bin files in security.py). It wraps native Vulkan/CUDA/Metal stable-diffusion.cpp binaries (sd-server / sd-cli) with spectral-deficit sparse 4K tiling, Burt-Adelson bandpass zero-seam fusion, Structure-Tensor SPA-v3 coherence sharpening, SHA-256 provenance receipts, and an agent-ready skills/photonic-apex/SKILL.md.",
+    rule_snippet: `# Local Zero-PyTorch Visual Asset Offload (jacksonjp0311-gif/photonic-apex, MIT)
+1. Clone github.com/jacksonjp0311-gif/photonic-apex, pair with native stable-diffusion.cpp binaries (sd-server / sd-cli) and .safetensors/.gguf weights only.
+2. Expose skills/photonic-apex/SKILL.md to your coding agent so local 1K/2K/Sparse-4K image synthesis and upscaling run via the local HTTP API instead of paid cloud image APIs.
+3. Verify zero-pickle enforcement and SHA-256 output receipts in docs/CLAIMS_AND_SCOPE.md before batch asset runs.`,
+    verification_note:
+      "Verified Dec 27, 2026 via GitHub API: github.com/jacksonjp0311-gif/photonic-apex (0 stars, MIT license, 43 files / 21 code files / 557 KB code including src/photonic_apex/pipeline.py, web/studio.js, arbiter.py, canvasdrift.py, optics.py, security.py, docs/CLAIMS_AND_SCOPE.md, and skills/photonic-apex/SKILL.md). Zero-PyTorch/0.0 MB Python VRAM and sparse 4K fusion metrics are author-reported; GPU diffusion requires upstream stable-diffusion.cpp binaries.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 74,
+    copies_count: 136,
+    created_at: "2026-12-27T18:14:00Z",
+  },
+  {
+    slug: "fusespec-parallel-draft-verify-self-speculative",
+    title: "FuseSpec (arXiv:2612.37709): Single-Pass Parallel Draft-and-Verify Self-Speculative Decoding",
+    tagline:
+      "Research architecture: equip a frozen target LLM with a LoRA adapter to draft next-round tokens and verify current proposals in one forward pass (author-reported 30-51% faster; 46-79% at 16K).",
+    category: "model-routing",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 48,
+    before_tokens_50t: 2000000,
+    after_tokens_50t: 1040000,
+    cache_hit_gain_pct: 24,
+    mechanism:
+      "Conventional speculative decoding either maintains a separate low-capacity draft model (hurting acceptance on hard coding prompts) or pays sequential draft-then-verify latency. FuseSpec (Arriola et al., arXiv:2612.37709, Dec 22, 2026) repurposes the frozen target LLM itself via a lightweight LoRA drafting adapter so a single forward pass verifies the active token proposal while simultaneously drafting next-round candidates, guided by a lightweight micro-verifier for selective multi-prefix drafting. Author-reported SPEED-Bench results (8B-27B targets): 30-51% faster decoding on average vs DSpark baselines, scaling to 46-79% faster at 16K context with far fewer extra parameters.",
+    rule_snippet: `# Unified Self-Speculative Decoding Reference (FuseSpec, arXiv:2612.37709)
+1. When designing or evaluating self-hosted speculative decoding stacks at 16K+ coding contexts, avoid maintaining oversized separate draft models that compete for KV VRAM.
+2. Track FuseSpec's single-pass frozen-target + LoRA parallel draft-and-verify pattern and selective multi-prefix micro-verifier from https://arxiv.org/abs/2612.37709.
+3. Paper-only as of Dec 27, 2026: verify an official open-source code/adapter release and benchmark acceptance length on your workload before production deployment.`,
+    verification_note:
+      "Verified Dec 27, 2026 via HTTP 200 on https://arxiv.org/abs/2612.37709 (published Dec 22, 2026; title: 'FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding'). Paper-only at verification time (no official public GitHub repo indexed yet); all 30-51% and 46-79% SPEED-Bench speedup figures are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 75,
+    copies_count: 140,
+    created_at: "2026-12-27T18:15:00Z",
+  },
 ];
 
 export const SEED_BOUNTIES: EcosystemBounty[] = [
