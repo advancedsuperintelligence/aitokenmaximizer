@@ -2120,6 +2120,406 @@ When reporting back to a parent coordinator or workflow stage:
     copies_count: 140,
     created_at: "2026-12-27T18:15:00Z",
   },
+  {
+    slug: "gputaskman-cross-platform-gpu-kv-monitor",
+    title: "gputaskman: Cross-Platform GPU Task Manager with Live LLM & KV-Cache VRAM Insights (MIT)",
+    tagline:
+      "Monitor per-process VRAM, GPU activity, and live LLM KV-cache occupancy across NVIDIA, AMD, Intel, and Ascend GPUs on Windows, Linux, and WSL.",
+    category: "cache-pinning",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 42,
+    before_tokens_50t: 1900000,
+    after_tokens_50t: 1102000,
+    cache_hit_gain_pct: 34,
+    mechanism:
+      "Silent KV-cache evictions and orphaned GPU processes force local inference servers to re-prefill long prompts or fall back to metered cloud APIs. shanselman/gputaskman (MIT, Python) provides a cross-platform GPU task manager for Windows, Linux, and WSL covering NVIDIA, AMD, Intel, and Linux Huawei Ascend devices with per-process VRAM attribution, GPU utilization, and live LLM model/KV-cache visibility so operators catch VRAM contention before prefix caches thrash.",
+    rule_snippet: `# Live GPU & KV-Cache Contention Guard (shanselman/gputaskman, MIT)
+1. Install and run github.com/shanselman/gputaskman on Windows, Linux, or WSL before launching concurrent local coding-agent sessions.
+2. Inspect per-process VRAM and active LLM KV-cache allocation to evict stray background GPU processes before they trigger silent KV eviction.
+3. Keep KV-cache headroom above 15% on local servers so multi-turn prefix reuse stays hot instead of spilling back to paid cloud tokens.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/shanselman/gputaskman (4,230 stars, MIT license, Python; cross-platform Windows/Linux/WSL GPU task manager with per-process VRAM and LLM model/KV-cache insights for NVIDIA, AMD, Intel, and Ascend).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 97,
+    copies_count: 256,
+    created_at: "2026-12-29T17:01:00Z",
+  },
+  {
+    slug: "covex-neuron-trainium-vllm-nki-stack",
+    title: "covex-neuron: Production vLLM + NKI Inference Stack for AWS Trainium (Apache-2.0)",
+    tagline:
+      "Route high-volume self-hosted agent fleets onto AWS Trainium using Covex-Code/covex-neuron's performance-engineered vLLM + NKI kernel stack.",
+    category: "parallel-batching",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 58,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 1092000,
+    cache_hit_gain_pct: 36,
+    mechanism:
+      "Teams running large parallel coding-agent swarms often pay steep GPU scarcity premiums or per-token cloud API rates when H100/B200 capacity is tight. Covex-Code/covex-neuron (Apache-2.0, Python) builds a production LLM inference engine and custom NKI kernel stack on top of vLLM specifically tuned for AWS Trainium accelerators, enabling high-throughput batched agent serving on lower-cost Trainium instances.",
+    rule_snippet: `# AWS Trainium vLLM + NKI Agent Serving (Covex-Code/covex-neuron, Apache-2.0)
+1. Deploy github.com/Covex-Code/covex-neuron on AWS Trainium instances using its vLLM + NKI kernel stack.
+2. Route high-concurrency subagent verification, test-generation, and repo-indexing traffic to the self-hosted Trainium OpenAI-compatible endpoint.
+3. Reserve metered frontier API quotas strictly for final architecture review and hard multi-file synthesis.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/Covex-Code/covex-neuron (3,426 stars, Apache-2.0 license, Python; production LLM inference engine and NKI kernel stack for AWS Trainium built on vLLM).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 95,
+    copies_count: 234,
+    created_at: "2026-12-29T17:02:00Z",
+  },
+  {
+    slug: "mirabase-token-budgeted-cited-context-compiler",
+    title: "Mirabase: Token-Budgeted Cited Memory & Context Compiler for AI Agents (Apache-2.0)",
+    tagline:
+      "Compile versioned files and long-term memory into one cited, token-budgeted context pack shared across Claude Code, Codex, Cursor, and MCP clients.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "cursor", "antigravity", "multi-agent"],
+    reduction_pct: 64,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 900000,
+    cache_hit_gain_pct: 42,
+    mechanism:
+      "Repeatedly re-reading raw repo docs, design notes, and scattered memory files across Claude Code, Codex, and Cursor burns hundreds of thousands of redundant input tokens per session. mirabase/mirabase (Apache-2.0, TypeScript) turns versioned files, searchable knowledge, and long-term memory into a single cited, strictly token-budgeted context pack per task inside one shared Space accessible to any MCP client.",
+    rule_snippet: `# Cited Token-Budgeted Context Packs (mirabase/mirabase, Apache-2.0)
+1. Connect github.com/mirabase/mirabase as a shared Space across Claude Code, Codex, Cursor, and Antigravity via MCP.
+2. Compile one cited, token-budgeted context pack per task instead of dumping raw Markdown trees into each new agent session.
+3. Enforce a hard per-task token ceiling in Mirabase so only high-signal, source-cited snippets enter the model window.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/mirabase/mirabase (2,036 stars, Apache-2.0 license, TypeScript; open-source memory and context system compiling versioned files and memory into cited, token-budgeted context packs for MCP clients).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 93,
+    copies_count: 222,
+    created_at: "2026-12-29T17:03:00Z",
+  },
+  {
+    slug: "flyx-zero-dep-80mb-local-llm-speculative",
+    title: "FLYX: Zero-Dependency ~80 MB Local LLM Engine with Native Long Context & Speculative Decoding (Apache-2.0)",
+    tagline:
+      "Drop in a single ~80 MB zero-dependency C++ binary with per-GPU tuning, native long context, built-in speculative decoding, and a web dashboard.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 56,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 968000,
+    cache_hit_gain_pct: 32,
+    mechanism:
+      "Heavy Python/CUDA container stacks slow down local model adoption on developer workstations, pushing routine coding turns onto paid API quotas. enwove/flyx (Apache-2.0, C++) packages a zero-dependency ~80 MB local inference binary with per-GPU kernel tuning, native long-context handling, built-in speculative decoding, and an integrated web dashboard for fast local offload.",
+    rule_snippet: `# Zero-Dep Single-Binary Local Offload (enwove/flyx, Apache-2.0)
+1. Download or build the ~80 MB FLYX binary from github.com/enwove/flyx with zero Python or container dependencies.
+2. Enable built-in speculative decoding and native long-context serving for local repository exploration, boilerplate edits, and test triage.
+3. Monitor throughput in FLYX's built-in web dashboard and route routine turns locally while reserving cloud quota for hard reasoning.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/enwove/flyx (465 stars, Apache-2.0 license, C++; zero-dependency ~80 MB binary local LLM engine with native long context, per-GPU tuning, built-in speculative decoding, and web dashboard).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 88,
+    copies_count: 194,
+    created_at: "2026-12-29T17:04:00Z",
+  },
+  {
+    slug: "extensa-cpp-35b-model-8gb-vram",
+    title: "Extensa: C++ Local Inference Engine Running 35B Models on 8+ GB VRAM GPUs (Apache-2.0)",
+    tagline:
+      "Run 35B-class local models on mainstream 8+ GB VRAM GPUs to absorb coding-agent overflow without upgrading hardware or paying cloud API rates.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "web-chat"],
+    reduction_pct: 54,
+    before_tokens_50t: 2000000,
+    after_tokens_50t: 920000,
+    cache_hit_gain_pct: 22,
+    mechanism:
+      "Most developer laptops and desktop GPUs ship with 8-12 GB VRAM, locking them out of 35B-class open-weight models and forcing heavier cloud API spend. dialectmaterial/extensa (Apache-2.0, C++) is engineered to run 35B parameter models on 8+ GB VRAM GPUs, unlocking stronger local code synthesis, refactoring, and doc summarization on modest consumer hardware.",
+    rule_snippet: `# 35B Local Offload on 8+ GB GPUs (dialectmaterial/extensa, Apache-2.0)
+1. Build github.com/dialectmaterial/extensa on an 8+ GB VRAM workstation GPU.
+2. Serve a 35B-class local checkpoint through Extensa for draft refactors, log triage, and unit-test generation.
+3. Escalate to paid frontier cloud models only when local 35B verification fails or deep cross-module planning is needed.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/dialectmaterial/extensa (416 stars, Apache-2.0 license, C++; local inference engine designed to run 35B models on 8+ GB VRAM GPUs).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 184,
+    created_at: "2026-12-29T17:05:00Z",
+  },
+  {
+    slug: "claudus-open-source-claude-code-diff-gui",
+    title: "Claudus: Open-Source Cross-Platform GUI for Claude Code Diff Verification & Parallel Agents (MIT)",
+    tagline:
+      "Inspect every step and diff across multiple parallel Claude Code agents on Mac, Windows, and Linux to stop bad edits before they trigger expensive repair loops.",
+    category: "parallel-batching",
+    tools: ["claude-code", "multi-agent"],
+    reduction_pct: 46,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 1188000,
+    cache_hit_gain_pct: 26,
+    mechanism:
+      "Unmonitored parallel CLI agents silently drift, overwrite neighboring edits, and burn 5-10 extra recovery turns unwinding broken diffs. HHAKOBIAN/claudus (MIT, TypeScript) provides a free, open-source cross-platform GUI and code editor for Claude Code on macOS, Windows, and Linux that lets developers inspect every agent step, verify every diff before acceptance, and coordinate several agents concurrently.",
+    rule_snippet: `# Step-Level Diff Gate for Parallel Agents (HHAKOBIAN/claudus, MIT)
+1. Run parallel Claude Code sessions inside github.com/HHAKOBIAN/claudus (Mac, Windows, or Linux).
+2. Review each step and file diff interactively as soon as a worker completes a milestone instead of letting broken edits compound across turns.
+3. Reject or redirect off-track diffs immediately so repair loops do not multiply input-context token burn.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/HHAKOBIAN/claudus (302 stars, MIT license, TypeScript; open-source cross-platform code editor and GUI for Claude Code step inspection, diff checks, and parallel agents).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 176,
+    created_at: "2026-12-29T17:06:00Z",
+  },
+  {
+    slug: "qwengine-nvfp4-qwen4-35b-dflash2-dmtp",
+    title: "qwengine 2.1: C++20/CUDA NVFP4 Engine for Qwen4-35B-A3B with DFlash2 & DMTP (Apache-2.0)",
+    tagline:
+      "Run Qwen4-35B-A3B NVFP4 locally on RTX 3090/4090/5090 & DGX Spark with DFlash2 speculative decoding, DMTP, and vision (author-reported 32K pp/s, 1,618 tok/s).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 66,
+    before_tokens_50t: 2700000,
+    after_tokens_50t: 918000,
+    cache_hit_gain_pct: 40,
+    mechanism:
+      "Fast local MoE decode with high prompt-processing throughput eliminates the latency excuse for routing iterative coding loops to metered cloud APIs. satellitedown/qwengine (Apache-2.0, C++20/CUDA) targets Qwen4-35B-A3B in NVFP4 on RTX 3090/4090/5090 and DGX Spark with DFlash2 speculative decoding, DMTP, and vision support. Author-reported performance: up to 32K prompt-processing tok/s and 1,618 decode tok/s with DFlash2.",
+    rule_snippet: `# High-Speed Local Qwen4-35B-A3B NVFP4 Offload (satellitedown/qwengine, Apache-2.0)
+1. Build github.com/satellitedown/qwengine on RTX 3090/4090/5090 or NVIDIA DGX Spark with CUDA.
+2. Enable NVFP4 weights with DFlash2 speculative decoding and DMTP for rapid local prefill and code generation (including vision turns).
+3. Route bulk codebase Q&A, test writing, and iterative edits to local qwengine while preserving paid cloud tokens for frontier planning.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/satellitedown/qwengine (295 stars, Apache-2.0 license, C++; qwengine 2.1 C++20/CUDA NVFP4 engine for Qwen4-35B-A3B on RTX 3090/4090/5090 & DGX Spark with DFlash2, DMTP, and Vision). 32K pp/s and 1,618 tok/s DFlash2 figures are author-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 89,
+    copies_count: 198,
+    created_at: "2026-12-29T17:07:00Z",
+  },
+  {
+    slug: "xe-serve-intel-arc-exl3-xebit-level-zero",
+    title: "xe-serve: Standalone C++20 Intel Level-Zero Engine with Native EXL3 & XeBit Quantization (Apache-2.0)",
+    tagline:
+      "Turn Intel Arc Battlemage Xe2 GPUs (B570/B580/Pro B50-B70) into zero-API-cost local coding servers with native EXL3 and XeBit quantization.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 55,
+    before_tokens_50t: 2100000,
+    after_tokens_50t: 945000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Workstations equipped with Intel Arc Battlemage Xe2 GPUs (B570, B580, Pro B50/B60/B65/B65 Super/B70) often suffer from generic backend overhead or missing low-bit quant kernels. SergiioB/xe-serve (Apache-2.0, C++20) talks directly to Intel Level-Zero with native EXL3 and XeBit quantization support, unlocking high-density local coding inference on budget Intel Arc hardware instead of burning cloud API tokens.",
+    rule_snippet: `# Intel Arc Battlemage Native Local Offload (SergiioB/xe-serve, Apache-2.0)
+1. Build github.com/SergiioB/xe-serve on Intel Arc Battlemage Xe2 GPUs (B570/B580/Pro B50-B70) using Intel Level-Zero.
+2. Load EXL3 or XeBit quantized checkpoints to maximize context length and KV headroom inside Arc VRAM.
+3. Point local agent helper turns (search summaries, lint fixes, boilerplate) to xe-serve instead of paid cloud endpoints.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/SergiioB/xe-serve (186 stars, Apache-2.0 license, C++; standalone C++20 Intel Level-Zero LLM inference engine with native EXL3 & XeBit support for Intel Arc Battlemage Xe2 GPUs).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 164,
+    created_at: "2026-12-29T17:08:00Z",
+  },
+  {
+    slug: "caldera-amd-rdna-hip-rocm-local-engine",
+    title: "Caldera: Native HIP/ROCm Local LLM Engine for AMD RDNA 2-4 GPUs (MIT)",
+    tagline:
+      "Serve local LLMs natively via HIP/ROCm on AMD Radeon RDNA 2, RDNA 3, RDNA 3.5, and RDNA 4 GPUs (ported from Basalt) to cut cloud token spend.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 56,
+    before_tokens_50t: 2100000,
+    after_tokens_50t: 924000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "AMD consumer Radeon GPUs (RDNA 2 through RDNA 4) frequently lose throughput through translation layers or unoptimized generic backends. yassinsolim/caldera (MIT, C++), ported from Basalt to native HIP/ROCm, unlocks fast local inference across RDNA 2, RDNA 3, RDNA 3.5, and RDNA 4 cards so AMD workstations can absorb routine coding-agent workloads locally.",
+    rule_snippet: `# Native AMD RDNA 2-4 HIP/ROCm Offload (yassinsolim/caldera, MIT)
+1. Clone and build github.com/yassinsolim/caldera with native HIP/ROCm targeting your AMD RDNA 2, 3, 3.5, or 4 GPU.
+2. Serve local coding checkpoints through Caldera for fast draft edits, test generation, and file summarization.
+3. Reserve metered cloud subscriptions for complex multi-file synthesis and final review.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/yassinsolim/caldera (159 stars, MIT license, C++; native HIP/ROCm local LLM inference engine for AMD Radeon RDNA 2/3/3.5/4 ported from Basalt).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 81,
+    copies_count: 158,
+    created_at: "2026-12-29T17:09:00Z",
+  },
+  {
+    slug: "ruby-gfx906-amd-mi50-mi60-mtp-engine",
+    title: "ruby-gfx906: Native HIP/ROCm Engine for AMD MI50/MI60/Radeon VII with MTP & OpenAI/Anthropic APIs (MIT)",
+    tagline:
+      "Repurpose low-cost 16-32 GB HBM2 AMD gfx906 GPUs to serve Qwen4-35B-A3B, Qwen3.8-27B, and Muse Glimmer via one Docker image (author-reported 139 tok/s; 257 with MTP).",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 60,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 960000,
+    cache_hit_gain_pct: 32,
+    mechanism:
+      "Secondary-market AMD Instinct MI50/MI60 and Radeon VII (gfx906) cards offer high HBM2 memory bandwidth per dollar, but upstream ROCm drops first-class support for gfx906. G0ldd1/ruby-gfx906 (MIT, C++) ships a single-Docker-image native gfx906 inference engine with multi-token prediction (MTP), concurrent chats, image/video support, and both OpenAI and Anthropic APIs. Author-reported on one MI50: Qwen4-35B-A3B at 139 tok/s (257 tok/s with MTP).",
+    rule_snippet: `# Budget HBM2 gfx906 Local Agent Server (G0ldd1/ruby-gfx906, MIT)
+1. Deploy the single Docker image from github.com/G0ldd1/ruby-gfx906 on AMD MI50, MI60, Radeon VII, or Radeon Pro VII (gfx906).
+2. Enable MTP decoding for Qwen4-35B-A3B (or load Qwen3.8-27B / Muse Glimmer / Inkling GGUFs) and expose its OpenAI and Anthropic endpoints.
+3. Route Claude Code and Codex routine turns directly to the local Anthropic/OpenAI API to slash paid quota burn.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/G0ldd1/ruby-gfx906 (105 stars, MIT license, C++; gfx906 engine for MI50/MI60/Radeon VII with OpenAI/Anthropic APIs and single Docker image). Author-reported MI50 Qwen4-35B-A3B throughput: 139 tok/s, 257 tok/s with MTP.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 152,
+    created_at: "2026-12-29T17:10:00Z",
+  },
+  {
+    slug: "oktin-pure-rust-headless-safetensors-engine",
+    title: "Oktin: Pure-Rust Headless AI Inference Engine with Direct SafeTensors Loading (Apache-2.0)",
+    tagline:
+      "Skip GGUF conversion pipelines and heavy Python runtimes by loading SafeTensors directly in an ultra-lightweight pure-Rust headless GPU engine.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 52,
+    before_tokens_50t: 1900000,
+    after_tokens_50t: 912000,
+    cache_hit_gain_pct: 24,
+    mechanism:
+      "Converting checkpoints and maintaining multi-gigabyte Python inference environments creates friction that keeps sidecar tasks on paid cloud APIs. oktin-labs/oktin (Apache-2.0, Rust) is an ultra-lightweight, private-by-default headless inference engine with native GPU kernels and zero-conversion direct SafeTensors loading, making local daemon deployment fast and reproducible.",
+    rule_snippet: `# Zero-Conversion Headless Rust Offload (oktin-labs/oktin, Apache-2.0)
+1. Build github.com/oktin-labs/oktin (pure Rust) and point it directly at local SafeTensors weights with zero format conversion.
+2. Run Oktin headlessly as a private local daemon for deterministic classification, summarization, and code-review sidecar calls.
+3. Offload sensitive or repetitive agent turns locally so private context never touches metered cloud APIs.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/oktin-labs/oktin (109 stars, Apache-2.0 license, Rust; ultra-lightweight pure-Rust headless AI inference engine with native GPU kernels and direct SafeTensors loading).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 79,
+    copies_count: 148,
+    created_at: "2026-12-29T17:11:00Z",
+  },
+  {
+    slug: "tokenpulse-tray-killswitch-cost-tracker",
+    title: "TokenPulse: System-Tray Kill-Switch & Real-Time Token/Cost Tracker for Runaway Agent Loops (MIT)",
+    tagline:
+      "Catch runaway retry loops in real time from the system tray and kill rogue agent scripts before they drain your API budget or weekly quota.",
+    category: "reset-automation",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 48,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 1300000,
+    cache_hit_gain_pct: 16,
+    mechanism:
+      "A single unattended coding agent stuck in a compile-fail retry loop can silently burn $20-$100 of API credits or an entire 5-hour subscription window in minutes. elsyegvirre/TokenPulse (MIT) runs in the desktop system tray as a real-time token and cost tracker paired with an instant kill-switch for AI APIs and local agents, halting runaway loops before budget damage compounds.",
+    rule_snippet: `# Runaway Loop Circuit-Breaker (elsyegvirre/TokenPulse, MIT)
+1. Install github.com/elsyegvirre/TokenPulse in your desktop system tray before kicking off unattended agent loops or autonomous test runners.
+2. Configure hard spend/token alerts per session so sudden retry spikes surface immediately in the tray.
+3. Trigger the kill-switch on any agent repeating the same failing tool call >3 times, then fix the root constraint manually.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/elsyegvirre/TokenPulse (105 stars, MIT license; system tray kill-switch and real-time cost tracker for AI APIs and local agents to stop runaway scripts).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 85,
+    copies_count: 186,
+    created_at: "2026-12-29T17:12:00Z",
+  },
+  {
+    slug: "agent-offload-brain-kv-cache-cli-mcp",
+    title: "agent-offload: Zero-Dep MCP Server Keeping Flagship Brain KV-Cache Unbroken via Local CLI Offload (MIT)",
+    tagline:
+      "Preserve one flagship Brain's KV cache by offloading noisy file reads, reviews, and scoped edits to cheap local agent CLIs behind mechanical guardrails.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 68,
+    before_tokens_50t: 2800000,
+    after_tokens_50t: 896000,
+    cache_hit_gain_pct: 52,
+    mechanism:
+      "Every raw file dump, grep flood, or exploratory edit injected into a flagship reasoning session inflates context length and triggers early compaction that wipes prompt-cache reuse. JazzuLu/agent-offload (MIT, Python) is a zero-dependency MCP server and CLI that keeps a single flagship Brain's KV cache clean and unbroken while delegating noisy reads, code reviews, and mechanically guarded scoped edits to cheaper local agent CLIs.",
+    rule_snippet: `# Unbroken Brain KV-Cache Pattern (JazzuLu/agent-offload, MIT)
+1. Register github.com/JazzuLu/agent-offload as a zero-dependency MCP server in your flagship Claude Code, Codex, or Antigravity session.
+2. Offload bulk file reads, initial diff reviews, and mechanically scoped edits to cheap local agent CLIs so raw logs never pollute the Brain's context window.
+3. Return only compact verified summaries to the Brain so its prompt-cache prefix stays unbroken across long multi-turn sessions.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/JazzuLu/agent-offload (96 stars, MIT license, Python; zero-dependency MCP server and CLI keeping one flagship Brain KV cache unbroken while offloading reads, reviews, and scoped edits to cheap local CLIs).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 91,
+    copies_count: 214,
+    created_at: "2026-12-29T17:13:00Z",
+  },
+  {
+    slug: "elemental-agent-skills-closed-loop-coding",
+    title: "elemental-agent-skills: Three Closed-Loop Coding-Agent Skills for Claude Code & Codex (MIT)",
+    tagline:
+      "Install design-principles, project-goals, and empirical-research skills so autonomous agents converge cleanly without aimless trial-and-error token burn.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor"],
+    reduction_pct: 45,
+    before_tokens_50t: 2000000,
+    after_tokens_50t: 1100000,
+    cache_hit_gain_pct: 22,
+    mechanism:
+      "Autonomous coding agents waste huge token budgets oscillating between conflicting design guesses when goals and empirical verification criteria are implicit. frankchu91/elemental-agent-skills (MIT, Python) packages three compact, closed-loop skills (design-principles, project-goals, empirical-research) compatible with Claude Code and Codex so agents anchor decisions to explicit project goals and empirical checks before editing.",
+    rule_snippet: `# Closed-Loop Agent Discipline (frankchu91/elemental-agent-skills, MIT)
+1. Install the 3 skills (design-principles, project-goals, empirical-research) from github.com/frankchu91/elemental-agent-skills into your Claude Code or Codex skills folder.
+2. Require empirical-research verification before large refactors so agents stop guessing APIs and burning speculative retry turns.
+3. Keep project-goals concise and pinned so every sub-task aligns with acceptance criteria on the first pass.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/frankchu91/elemental-agent-skills (79 stars, MIT license, Python; 3 elemental closed-loop coding-agent skills: design-principles, project-goals, empirical-research for Claude Code / Codex).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 78,
+    copies_count: 144,
+    created_at: "2026-12-29T17:14:00Z",
+  },
+  {
+    slug: "inclusionai-aspec-speculative-draft-trainer",
+    title: "ASpec: High-Throughput Training Framework for Speculative Decoding Draft Models (Apache-2.0)",
+    tagline:
+      "Train domain-matched speculative decoding draft models at high throughput to boost local token-acceptance rates on your own codebase distribution.",
+    category: "parallel-batching",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 50,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 1100000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Off-the-shelf speculative decoding draft models often suffer low acceptance rates on specialized codebases, limiting real-world decode speedup on self-hosted clusters. inclusionAI/ASpec (Apache-2.0, Python) provides a high-throughput training framework dedicated to speculative decoding draft models, letting teams distill compact, domain-aligned drafters that keep self-hosted inference fast and cheap.",
+    rule_snippet: `# Domain-Aligned Speculative Draft Training (inclusionAI/ASpec, Apache-2.0)
+1. Use github.com/inclusionAI/ASpec to train a compact speculative decoding draft model aligned to your team's primary languages and repository patterns.
+2. Pair the trained draft model with your self-hosted vLLM, SGLang, or llama.cpp target server to raise mean accepted tokens per step.
+3. Re-benchmark tokens/sec per GPU watt so more coding-agent traffic stays on self-hosted hardware instead of metered APIs.`,
+    verification_note:
+      "Verified Dec 29, 2026 via GitHub API: github.com/inclusionAI/ASpec (61 stars, Apache-2.0 license, Python; high-throughput training framework for speculative decoding models).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 77,
+    copies_count: 138,
+    created_at: "2026-12-29T17:15:00Z",
+  },
+  {
+    slug: "opengame-gcd-gui-zero-auth-asset-mcp",
+    title: "OpenGame GCD & GUI: Free Zero-Auth MCP/CLI/API for 2,300+ Rigged 3D Characters & 15,000+ Game UI Refs",
+    tagline:
+      "Stop burning tens of thousands of output tokens hand-coding rigged 3D characters and game HUD layouts from scratch by querying opengame.io/gcd and opengame.io/gui via zero-auth MCP/CLI/API.",
+    category: "mcp-hygiene",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "web-chat"],
+    reduction_pct: 72,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 700000,
+    cache_hit_gain_pct: 25,
+    mechanism:
+      "Game-dev and WebGL coding agents burn massive output-token budgets trying to procedurally author humanoid rigs, animation skeletons, and complex HUD layouts from scratch, then iterating through visual repair loops. OpenGame exposes free, zero-auth MCP, CLI, and API catalogs for 2,300+ rigged 3D characters and animations (opengame.io/gcd) alongside 15,000+ game UI design references (opengame.io/gui), letting agents fetch ready-made assets and layout references in one compact tool call.",
+    rule_snippet: `# Zero-Auth 3D Character & Game UI Asset Offload (opengame.io/gcd & opengame.io/gui)
+1. Before asking a coding agent to synthesize rigged 3D characters, animations, or game HUD screens from scratch, query https://opengame.io/gcd (2,300+ rigged 3D characters) or https://opengame.io/gui (15,000+ game UI refs) via its free zero-auth MCP/CLI/API.
+2. Fetch exact asset metadata or layout references on demand instead of pasting bloated inline mesh arrays or multi-turn CSS/UI guesswork into context.
+3. Combine with lazy MCP schema loading so asset-catalog tools only enter context during 3D or game-UI tasks.`,
+    verification_note:
+      "Verified Dec 29, 2026 via HTTP 200 on https://opengame.io/gcd ('Game Character Database: free 3D characters and animations') and https://opengame.io/gui ('Game UI Database for AI game development'). Catalog counts (2,300+ rigged 3D characters, 15,000+ game UI refs) are site-reported.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 83,
+    copies_count: 172,
+    created_at: "2026-12-29T17:16:00Z",
+  },
 ];
 
 export const SEED_BOUNTIES: EcosystemBounty[] = [

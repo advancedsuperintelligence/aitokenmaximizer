@@ -158,9 +158,9 @@ async function runSuite(): Promise<void> {
 
   let passedGroups = 0;
 
-  // GROUP 1: All 83 seed playbooks math & snippets
+  // GROUP 1: All 99 seed playbooks math & snippets
   {
-    assert(SEED_PLAYBOOKS.length === 83, `Expected 83 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
+    assert(SEED_PLAYBOOKS.length === 99, `Expected 99 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
     const seenSlugs = new Set<string>();
     for (const pb of SEED_PLAYBOOKS) {
       assert(!seenSlugs.has(pb.slug), `Duplicate playbook slug: ${pb.slug}`);
@@ -210,11 +210,27 @@ async function runSuite(): Promise<void> {
       "fastfwdai-quotaaccept-specinterp-speculative",
       "photonic-apex-zero-pytorch-local-image-studio",
       "fusespec-parallel-draft-verify-self-speculative",
+      "gputaskman-cross-platform-gpu-kv-monitor",
+      "covex-neuron-trainium-vllm-nki-stack",
+      "mirabase-token-budgeted-cited-context-compiler",
+      "flyx-zero-dep-80mb-local-llm-speculative",
+      "extensa-cpp-35b-model-8gb-vram",
+      "claudus-open-source-claude-code-diff-gui",
+      "qwengine-nvfp4-qwen4-35b-dflash2-dmtp",
+      "xe-serve-intel-arc-exl3-xebit-level-zero",
+      "caldera-amd-rdna-hip-rocm-local-engine",
+      "ruby-gfx906-amd-mi50-mi60-mtp-engine",
+      "oktin-pure-rust-headless-safetensors-engine",
+      "tokenpulse-tray-killswitch-cost-tracker",
+      "agent-offload-brain-kv-cache-cli-mcp",
+      "elemental-agent-skills-closed-loop-coding",
+      "inclusionai-aspec-speculative-draft-trainer",
+      "opengame-gcd-gui-zero-auth-asset-mcp",
     ]) {
       assert(seenSlugs.has(requiredSlug), `Missing required Dec 2026 playbook slug: ${requiredSlug}`);
     }
     passedGroups++;
-    console.log("PASS [01/12] All 83 seed playbooks math, snippets, and verifier compliance");
+    console.log("PASS [01/12] All 99 seed playbooks math, snippets, and verifier compliance");
   }
 
   // GROUP 2: All 18 seed bounties across all 7 platforms & 3 budget tiers
