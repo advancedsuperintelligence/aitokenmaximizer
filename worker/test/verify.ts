@@ -158,9 +158,9 @@ async function runSuite(): Promise<void> {
 
   let passedGroups = 0;
 
-  // GROUP 1: All 99 seed playbooks math & snippets
+  // GROUP 1: All 122 seed playbooks math & snippets
   {
-    assert(SEED_PLAYBOOKS.length === 99, `Expected 99 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
+    assert(SEED_PLAYBOOKS.length === 122, `Expected 122 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
     const seenSlugs = new Set<string>();
     for (const pb of SEED_PLAYBOOKS) {
       assert(!seenSlugs.has(pb.slug), `Duplicate playbook slug: ${pb.slug}`);
@@ -226,11 +226,34 @@ async function runSuite(): Promise<void> {
       "elemental-agent-skills-closed-loop-coding",
       "inclusionai-aspec-speculative-draft-trainer",
       "opengame-gcd-gui-zero-auth-asset-mcp",
+      "caveman-terse-skill-lossless-output-proxy",
+      "claude-mem-cross-session-compressed-memory",
+      "codegraph-local-auto-sync-knowledge-graph",
+      "omniroute-541-provider-quota-fallback-router",
+      "claude-hud-realtime-context-subagent-monitor",
+      "codeburn-37-agent-local-token-cost-cli",
+      "token-monitor-59-tool-multi-device-tracker",
+      "lean-ctx-rust-context-gateway-mcp-proxy",
+      "sglang-specforge-speculative-draft-trainer",
+      "vllm-speculators-unified-speculative-library",
+      "greeg-token-budgeted-indexed-code-search",
+      "tokensave-cli-rust-code-graph-mcp",
+      "swiftlm-mlx-swift-ssd-streaming-turboquant",
+      "smg-rust-kv-cache-aware-llm-gateway",
+      "xolotl-single-pc-moe-exl3-xq-1m-context",
+      "token-optimizer-mcp-tool-compressor-pacing",
+      "cache-tax-claude-prompt-cache-warmer",
+      "antigravity-agy-dart-cache-session-rescue",
+      "gguflash-lossless-gguf-speculative-nvidia",
+      "quota-warmup-5h-window-early-ping",
+      "unbloat-5min-cache-aware-context-folding",
+      "minicpm-o-55-35b-3b-omni-moe-local-coding",
+      "temporary-chat-history-isolation-heavy-reasoning",
     ]) {
       assert(seenSlugs.has(requiredSlug), `Missing required Dec 2026 playbook slug: ${requiredSlug}`);
     }
     passedGroups++;
-    console.log("PASS [01/12] All 99 seed playbooks math, snippets, and verifier compliance");
+    console.log("PASS [01/12] All 122 seed playbooks math, snippets, and verifier compliance");
   }
 
   // GROUP 2: All 18 seed bounties across all 7 platforms & 3 budget tiers

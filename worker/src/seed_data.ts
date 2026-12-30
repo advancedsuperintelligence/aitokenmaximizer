@@ -2520,6 +2520,581 @@ When reporting back to a parent coordinator or workflow stage:
     copies_count: 172,
     created_at: "2026-12-29T17:16:00Z",
   },
+  {
+    slug: "caveman-terse-skill-lossless-output-proxy",
+    title: "Caveman: Terse Answer Skill & Local Proxy for Compressed Tool Outputs with Lossless Recovery (Apache-2.0)",
+    tagline:
+      "Cut verbose assistant prose and bloated tool payloads via a lightweight agent skill plus local proxy that preserves lossless recovery on demand.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "web-chat"],
+    reduction_pct: 64,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 900000,
+    cache_hit_gain_pct: 26,
+    mechanism:
+      "Default coding-agent replies burn expensive output tokens on filler transitions while raw tool logs bloat every subsequent input turn. JuliusBrussee/caveman (Apache-2.0) pairs a terse-response skill with a local proxy that compresses noisy tool outputs while keeping lossless recovery available whenever full raw detail is actually needed.",
+    rule_snippet: `# Terse Output + Lossless Tool-Output Proxy (JuliusBrussee/caveman, Apache-2.0)
+1. Install github.com/JuliusBrussee/caveman as an agent skill and enable its local proxy for high-volume CLI/tool sessions.
+2. Enforce terse answer mode for routine edits, diagnostics, and status updates while keeping exact code blocks and file paths intact.
+3. Expand compressed tool outputs through lossless recovery only when a failing stack trace or edge-case diff requires full raw text.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/JuliusBrussee/caveman (129.5k stars, Apache-2.0 license; skill plus local proxy for terse answers and compressed tool outputs with lossless recovery).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 96,
+    copies_count: 312,
+    created_at: "2026-12-30T19:01:00Z",
+  },
+  {
+    slug: "claude-mem-cross-session-compressed-memory",
+    title: "claude-mem: Persistent Cross-Session Compressed Memory for Multi-Agent Coding CLIs (Apache-2.0)",
+    tagline:
+      "Stop re-explaining repository architecture every session by sharing compressed persistent memory across Claude Code, Codex, Gemini, Copilot, and OpenCode.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 64,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 864000,
+    cache_hit_gain_pct: 32,
+    mechanism:
+      "Fresh coding sessions routinely re-read dozens of files and re-derive prior design decisions before making a single edit, multiplying input token spend across daily restarts. thedotmack/claude-mem (Apache-2.0) maintains persistent, compressed cross-session memory across Claude Code, Codex, Gemini, Copilot, and OpenCode so agents resume with distilled facts instead of raw transcript replay.",
+    rule_snippet: `# Cross-Session Compressed Memory (thedotmack/claude-mem, Apache-2.0)
+1. Configure github.com/thedotmack/claude-mem across your active coding CLIs (Claude Code, Codex, Gemini, Copilot, OpenCode).
+2. Let completed sessions distill verified invariants, file locations, and root-cause findings into compact memory entries.
+3. Start new tasks from retrieved compressed memory instead of pasting long prior chat logs or re-scanning unchanged directories.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/thedotmack/claude-mem (124.6k stars, Apache-2.0 license; persistent cross-session compressed memory for Claude Code, Codex, Gemini, Copilot, and OpenCode).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 95,
+    copies_count: 298,
+    created_at: "2026-12-30T19:02:00Z",
+  },
+  {
+    slug: "codegraph-local-auto-sync-knowledge-graph",
+    title: "codegraph: Local Auto-Syncing Code Knowledge Graph for Coding Agents (MIT)",
+    tagline:
+      "Replace brute-force grep loops with a local auto-syncing symbol and dependency graph shared across Claude Code, Codex, Gemini, Cursor, and Antigravity.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 65,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 910000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Multi-file refactors burn tens of thousands of tokens when agents repeatedly grep call sites and read entire modules to trace symbol relationships. colbymchenry/codegraph (MIT) maintains a local auto-syncing code knowledge graph for Claude Code, Codex, Gemini, Cursor, and Antigravity so agents query exact callers, definitions, and impact edges in one compact lookup.",
+    rule_snippet: `# Local Code Knowledge Graph First (colbymchenry/codegraph, MIT)
+1. Index your repository with github.com/colbymchenry/codegraph and keep local auto-sync active as files change.
+2. Query callers, callees, and symbol definitions from the graph before running broad regex searches or reading full source files.
+3. Open only the exact line ranges returned by the graph to keep context lean during multi-module refactors.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/colbymchenry/codegraph (81.5k stars, MIT license; local auto-syncing code knowledge graph for Claude Code, Codex, Gemini, Cursor, and Antigravity).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 93,
+    copies_count: 274,
+    created_at: "2026-12-30T19:03:00Z",
+  },
+  {
+    slug: "omniroute-541-provider-quota-fallback-router",
+    title: "OmniRoute: OpenAI-Compatible Router Across 541 Providers & 78 Free Tiers with Quota Fallback (MIT)",
+    tagline:
+      "Route coding-agent traffic across 541 providers and 78 free-tier endpoints with automatic quota-aware fallback and built-in token compression.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 70,
+    before_tokens_50t: 3000000,
+    after_tokens_50t: 900000,
+    cache_hit_gain_pct: 24,
+    mechanism:
+      "Pinning every coding turn to one paid frontier endpoint wastes money on routine tasks and stalls workflows when rate limits hit. cheaper-inference/OmniRoute (MIT) acts as an OpenAI-compatible router across 541 providers (including 78 free-tier providers) with quota-aware fallback and token compression so low-complexity turns drain free or low-cost capacity automatically.",
+    rule_snippet: `# Quota-Aware Multi-Provider Routing (cheaper-inference/OmniRoute, MIT)
+1. Deploy github.com/cheaper-inference/OmniRoute locally as your OpenAI-compatible base URL for coding agents and batch scripts.
+2. Tier free-tier and low-cost providers ahead of paid frontier APIs for lint fixes, summaries, and scaffolding, with automatic quota-aware fallback.
+3. Enable OmniRoute token compression on high-chatter subagent lanes while reserving direct frontier routes for final architecture review.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/cheaper-inference/OmniRoute (98k stars, MIT license; OpenAI-compatible router across 541 providers and 78 free-tier providers with quota-aware fallback and token compression).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 94,
+    copies_count: 286,
+    created_at: "2026-12-30T19:04:00Z",
+  },
+  {
+    slug: "claude-hud-realtime-context-subagent-monitor",
+    title: "claude-hud: Real-Time Claude Code HUD for Context Usage, Active Tools & Subagents (MIT)",
+    tagline:
+      "Surface live context-window fill, active tool calls, and subagent progress in a compact HUD so you compact or intervene before bloat compounds.",
+    category: "reset-automation",
+    tools: ["claude-code", "multi-agent"],
+    reduction_pct: 42,
+    before_tokens_50t: 2000000,
+    after_tokens_50t: 1160000,
+    cache_hit_gain_pct: 18,
+    mechanism:
+      "Developers routinely miss silent context creep and stalled subagent fan-outs until an unexpected compaction or rate-limit hit wipes session momentum. jarrodwatts/claude-hud (MIT) renders a real-time Claude Code HUD showing exact context usage, active tools, subagents, and task progress so operators compact at clean milestones and halt noisy tool loops early.",
+    rule_snippet: `# Real-Time Context & Subagent Visibility (jarrodwatts/claude-hud, MIT)
+1. Enable github.com/jarrodwatts/claude-hud alongside your active Claude Code terminal sessions.
+2. Watch the live context-fill indicator and trigger clean handoff/compaction around 45-50% fill instead of waiting for emergency auto-compact.
+3. Monitor active tools and subagents in the HUD to spot runaway retries or redundant file reads immediately.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/jarrodwatts/claude-hud (29.4k stars, MIT license; real-time Claude Code HUD surfacing context usage, active tools, subagents, and progress).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 91,
+    copies_count: 238,
+    created_at: "2026-12-30T19:05:00Z",
+  },
+  {
+    slug: "codeburn-37-agent-local-token-cost-cli",
+    title: "codeburn: Local CLI Tracking Token Usage & Cost Across 37 Coding Agents (MIT)",
+    tagline:
+      "Audit exact token burn and dollar spend across 37 coding agents broken down by model, project, and task without sending telemetry to external clouds.",
+    category: "reset-automation",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 38,
+    before_tokens_50t: 2000000,
+    after_tokens_50t: 1240000,
+    cache_hit_gain_pct: 12,
+    mechanism:
+      "Without per-project and per-task token accounting, expensive habits like oversized system prompts or misrouted frontier calls hide inside aggregate monthly bills. getagentseal/codeburn (MIT) is a local CLI that tracks token usage and cost across 37 coding agents by model, project, and task, pinpointing exactly which workflows need routing or context-diet fixes.",
+    rule_snippet: `# Per-Task Token & Spend Audits (getagentseal/codeburn, MIT)
+1. Install github.com/getagentseal/codeburn and run daily or weekly local summaries across all active coding agents.
+2. Inspect cost-by-model, cost-by-project, and cost-by-task reports to find the top 20% of tasks driving 80% of token burn.
+3. Downgrade high-burn repetitive tasks to cheaper models or local engines and re-verify savings in codeburn.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/getagentseal/codeburn (12.2k stars, MIT license; local CLI tracking token usage and cost across 37 coding agents by model, project, and task).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 88,
+    copies_count: 204,
+    created_at: "2026-12-30T19:06:00Z",
+  },
+  {
+    slug: "token-monitor-59-tool-multi-device-tracker",
+    title: "token-monitor: Local-First Multi-Device Desktop App Tracking Burn Across 59+ Coding Tools (MIT)",
+    tagline:
+      "Track token burn and rolling subscription limits across 59+ coding tools including Antigravity from one local-first multi-device desktop dashboard.",
+    category: "reset-automation",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 40,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 1320000,
+    cache_hit_gain_pct: 14,
+    mechanism:
+      "Engineers running multiple laptops, workstations, and agent subscriptions routinely leave expiring quota unused on one tool while hitting hard lockouts on another. Javis603/token-monitor (MIT) is a local-first multi-device desktop app that tracks token burn and quota limits across 59+ coding tools including Antigravity so you balance workloads before windows reset.",
+    rule_snippet: `# Multi-Device Quota Balancing (Javis603/token-monitor, MIT)
+1. Install github.com/Javis603/token-monitor across your development machines to aggregate usage across 59+ coding tools (including Antigravity).
+2. Check remaining rolling-window headroom before launching large refactors or parallel subagent runs.
+3. Shift queued work to under-utilized subscriptions ahead of reset windows instead of overflowing into metered API overage.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/Javis603/token-monitor (5.1k stars, MIT license; local-first multi-device desktop app tracking token burn and limits across 59+ coding tools including Antigravity).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 192,
+    created_at: "2026-12-30T19:07:00Z",
+  },
+  {
+    slug: "lean-ctx-rust-context-gateway-mcp-proxy",
+    title: "lean-ctx: Rust Context Gateway CLI, MCP, Hooks & Proxy with Recorded Evidence (Apache-2.0)",
+    tagline:
+      "Filter repo context through a fast Rust gateway (CLI/MCP/hooks/proxy) that delivers only task-relevant slices backed by recorded evidence.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 68,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 832000,
+    cache_hit_gain_pct: 30,
+    mechanism:
+      "Injecting uncurated files, logs, and MCP tool dumps into every prompt bloats input tokens and degrades attention precision. yvgude/lean-ctx (Apache-2.0, Rust) operates as a Context Gateway via CLI, MCP server, hooks, or proxy, selecting strictly task-relevant context slices with recorded evidence so agents stay grounded without carrying dead weight.",
+    rule_snippet: `# Evidence-Backed Context Gateway (yvgude/lean-ctx, Apache-2.0)
+1. Wire github.com/yvgude/lean-ctx into your agent workflow via its Rust CLI, MCP server, hooks, or local proxy mode.
+2. Route repository lookups and tool outputs through lean-ctx so only task-relevant context with recorded evidence enters the prompt.
+3. Audit recorded evidence logs when tuning retrieval budgets instead of reverting to full-file dumps.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/yvgude/lean-ctx (4.1k stars, Apache-2.0 license, Rust; Context Gateway CLI/MCP/hooks/proxy selecting task-relevant context with recorded evidence).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 89,
+    copies_count: 215,
+    created_at: "2026-12-30T19:08:00Z",
+  },
+  {
+    slug: "sglang-specforge-speculative-draft-trainer",
+    title: "SpecForge: Official SGLang Speculative-Decoding Draft Trainer with Serving Export (MIT)",
+    tagline:
+      "Train custom speculative-decoding draft models directly for SGLang and export serving-ready artifacts to cut self-hosted latency and GPU cost.",
+    category: "parallel-batching",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 52,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 1152000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Self-hosted frontier models lose throughput when generic draft models mismatch your organization's code style or tool-call grammar. sgl-project/SpecForge (MIT) is the official SGLang speculative-decoding draft trainer with end-to-end serving export, letting teams build domain-matched drafters that accelerate local serving and keep agent loops off metered APIs.",
+    rule_snippet: `# SGLang Speculative Draft Training & Export (sgl-project/SpecForge, MIT)
+1. Use github.com/sgl-project/SpecForge to train a compact draft model aligned to your coding-agent prompt and tool-call distribution.
+2. Export the trained drafter directly into SGLang serving format with zero manual checkpoint surgery.
+3. Benchmark tokens/sec and acceptance length on real repo tasks so more agent turns stay on self-hosted GPUs.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/sgl-project/SpecForge (1.3k stars, MIT license; official SGLang speculative-decoding draft trainer with serving export).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 85,
+    copies_count: 178,
+    created_at: "2026-12-30T19:09:00Z",
+  },
+  {
+    slug: "vllm-speculators-unified-speculative-library",
+    title: "speculators: Official vLLM Unified Library for Speculative Decoding Algorithms (Apache-2.0)",
+    tagline:
+      "Standardize speculative-decoding draft training and algorithm integration inside vLLM to boost self-hosted agent decode speed.",
+    category: "parallel-batching",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 50,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 1200000,
+    cache_hit_gain_pct: 26,
+    mechanism:
+      "Fragmented speculative-decoding repos break across vLLM upgrades and complicate deploying fast local coding endpoints. vllm-project/speculators (Apache-2.0) is the official vLLM unified library for speculative decoding algorithms, giving self-hosters a maintained path to combine high-acceptance drafters with vLLM prefix caching for cheaper multi-agent throughput.",
+    rule_snippet: `# Unified vLLM Speculative Decoding (vllm-project/speculators, Apache-2.0)
+1. Adopt github.com/vllm-project/speculators as the standard speculative-decoding library for your self-hosted vLLM cluster.
+2. Pair trained speculator checkpoints with vLLM automatic prefix caching for multi-turn coding agents.
+3. Track acceptance rate and tokens/sec per GPU so interactive coding stays fast without paid cloud fallback.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/vllm-project/speculators (1k stars, Apache-2.0 license; official vLLM unified library for speculative decoding algorithms).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 170,
+    created_at: "2026-12-30T19:10:00Z",
+  },
+  {
+    slug: "greeg-token-budgeted-indexed-code-search",
+    title: "greeg: Ripgrep-Compatible Indexed Code Search Fitted to Strict Token Budgets (MIT)",
+    tagline:
+      "Drop in a ripgrep-compatible indexed search CLI that ranks symbol definitions first and trims matches to an exact token budget.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 66,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 748000,
+    cache_hit_gain_pct: 22,
+    mechanism:
+      "Raw ripgrep searches in large repos frequently flood agent context with hundreds of test fixtures, vendored strings, and comment hits before showing the actual symbol definition. thiagodmont/greeg (MIT) provides ripgrep-compatible indexed code search that returns definitions-first results fitted to strict token budgets, preventing search-output blowups.",
+    rule_snippet: `# Token-Budgeted Definitions-First Search (thiagodmont/greeg, MIT)
+1. Install github.com/thiagodmont/greeg and index your primary code repositories.
+2. Configure coding-agent search rules to invoke greeg with an explicit token budget instead of unbounded recursive grep.
+3. Read definitions-first hits before expanding secondary call sites so irrelevant matches never enter the prompt.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/thiagodmont/greeg (966 stars, MIT license; ripgrep-compatible indexed code search returning definitions-first results fitted to strict token budgets).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 182,
+    created_at: "2026-12-30T19:11:00Z",
+  },
+  {
+    slug: "tokensave-cli-rust-code-graph-mcp",
+    title: "tokensave-cli: Rust CLI Indexing Repositories into a Code Graph Served Over MCP (MIT)",
+    tagline:
+      "Index local repos in Rust into a compact code graph served over MCP so agents navigate symbols without reading entire source trees.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 64,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 864000,
+    cache_hit_gain_pct: 25,
+    mechanism:
+      "Agents exploring unfamiliar codebases burn massive input budgets opening file after file just to map imports and symbol ownership. tokensave-dev/tokensave-cli (MIT, Rust) indexes repositories into a structured code graph served directly over MCP, letting agents fetch exact structural slices in minimal tool calls.",
+    rule_snippet: `# Rust Code-Graph MCP Offload (tokensave-dev/tokensave-cli, MIT)
+1. Index your repository locally with github.com/tokensave-dev/tokensave-cli and register its MCP server in your agent profile.
+2. Query the code graph over MCP for symbol dependencies and module boundaries before opening raw files.
+3. Re-index incrementally after large merges so the graph stays fresh with near-zero Rust CLI overhead.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/tokensave-dev/tokensave-cli (824 stars, MIT license, Rust; Rust CLI indexing repositories into a code graph served over MCP).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 83,
+    copies_count: 168,
+    created_at: "2026-12-30T19:12:00Z",
+  },
+  {
+    slug: "swiftlm-mlx-swift-ssd-streaming-turboquant",
+    title: "SwiftLM: Native MLX Swift Server for Apple Silicon with 100B+ MoE SSD Streaming & TurboQuant KV (MIT)",
+    tagline:
+      "Run 100B+ MoE models locally on Apple Silicon using native MLX Swift with SSD weight streaming and TurboQuant KV-cache compression.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 72,
+    before_tokens_50t: 3000000,
+    after_tokens_50t: 840000,
+    cache_hit_gain_pct: 36,
+    mechanism:
+      "Large MoE models normally exceed unified memory on consumer Macs, forcing developers back onto metered cloud APIs for long-context coding sessions. SharpAI/SwiftLM (MIT) is a native MLX Swift server for Apple Silicon combining SSD streaming for 100B+ MoE models with TurboQuant KV compression, keeping heavy local coding and review loops off paid API bills.",
+    rule_snippet: `# Apple Silicon 100B+ MoE Local Server (SharpAI/SwiftLM, MIT)
+1. Build and run github.com/SharpAI/SwiftLM on Apple Silicon to serve local 100B+ MoE models via its native MLX Swift backend.
+2. Enable SSD streaming for models larger than unified RAM and activate TurboQuant KV compression for long coding contexts.
+3. Route routine repo reviews, test generation, and doc drafts to the local SwiftLM endpoint instead of metered frontier APIs.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/SharpAI/SwiftLM (817 stars, MIT license; native MLX Swift server for Apple Silicon with SSD streaming for 100B+ MoE models and TurboQuant KV compression).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 87,
+    copies_count: 196,
+    created_at: "2026-12-30T19:13:00Z",
+  },
+  {
+    slug: "smg-rust-kv-cache-aware-llm-gateway",
+    title: "smg: Engine-Agnostic Rust LLM Gateway with KV-Cache-Aware Routing, Tokenization Cache & MCP (Apache-2.0)",
+    tagline:
+      "Route multi-agent traffic through a Rust gateway that pins sessions to warm KV-cache replicas, caches tokenization, and bridges MCP.",
+    category: "cache-pinning",
+    tools: ["multi-agent", "antigravity", "claude-code", "codex", "cursor"],
+    reduction_pct: 64,
+    before_tokens_50t: 2800000,
+    after_tokens_50t: 1008000,
+    cache_hit_gain_pct: 58,
+    mechanism:
+      "Round-robin load balancing across multiple self-hosted inference workers destroys prefix KV-cache locality, forcing full prefill recomputation on every turn. smg-project/smg (Apache-2.0, Rust) is an engine-agnostic LLM gateway with KV-cache-aware routing, tokenization caching, and MCP support so multi-turn agent streams consistently land on warm prefix replicas.",
+    rule_snippet: `# KV-Cache-Aware Multi-Replica Routing (smg-project/smg, Apache-2.0)
+1. Place github.com/smg-project/smg in front of your vLLM, SGLang, or heterogeneous inference backends.
+2. Enable KV-cache-aware routing and tokenization caching so repeated agent prefixes hit warm worker replicas instead of cold round-robin nodes.
+3. Expose shared MCP capabilities through the gateway layer to avoid duplicating heavy tool bridges per worker.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/smg-project/smg (800 stars, Apache-2.0 license, Rust; engine-agnostic Rust LLM gateway with KV-cache-aware routing, tokenization caching, and MCP).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 184,
+    created_at: "2026-12-30T19:14:00Z",
+  },
+  {
+    slug: "xolotl-single-pc-moe-exl3-xq-1m-context",
+    title: "Xolotl: Single-PC Frontier MoE Inference Engine with EXL3 + XQ Quants & 512K-1M Context (MIT)",
+    tagline:
+      "Serve frontier MoE models locally on a single PC with EXL3 and XQ quantization plus 512K-1M context windows to replace paid cloud tokens.",
+    category: "model-routing",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 73,
+    before_tokens_50t: 3000000,
+    after_tokens_50t: 810000,
+    cache_hit_gain_pct: 34,
+    mechanism:
+      "Long-context repo analysis (512K-1M tokens) is prohibitively expensive on metered cloud APIs and often fails to fit on single-PC workstations with naive FP16 or standard GGUF setups. Indras-Mirror/Xolotl (MIT) is a single-PC frontier MoE inference engine supporting EXL3 and XQ quantization with 512K-1M context windows, shifting massive local context reads to zero marginal API cost.",
+    rule_snippet: `# Single-PC 512K-1M Context MoE Offload (Indras-Mirror/Xolotl, MIT)
+1. Deploy github.com/Indras-Mirror/Xolotl on your local workstation using EXL3 or XQ quantized frontier MoE weights.
+2. Route long-context codebase audits, log forensics, and multi-file synthesis (up to 512K-1M context) to your local Xolotl server.
+3. Reserve paid cloud frontier models strictly for final architectural verification or edge-case reasoning.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/Indras-Mirror/Xolotl (647 stars, MIT license; single-PC frontier MoE inference engine with EXL3 + XQ quantization and 512K-1M context).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 85,
+    copies_count: 180,
+    created_at: "2026-12-30T19:15:00Z",
+  },
+  {
+    slug: "token-optimizer-mcp-tool-compressor-pacing",
+    title: "token-optimizer-mcp: Local MCP Tool-Output Compressor, Cross-Session Memory & Quota Pacing (MIT)",
+    tagline:
+      "Bundle local MCP tool-output compression, cross-session memory, and quota pacing in one drop-in MCP server for coding agents.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 65,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 840000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Wiring separate ad-hoc scripts for tool-output trimming, cross-session recall, and quota pacing adds setup friction and inconsistent context hygiene. ooples/token-optimizer-mcp (MIT) packages a local MCP tool-output compressor together with cross-session memory and quota pacing so agents automatically shrink verbose tool payloads and stay inside rolling quota limits.",
+    rule_snippet: `# All-in-One MCP Output Compression & Pacing (ooples/token-optimizer-mcp, MIT)
+1. Register github.com/ooples/token-optimizer-mcp as a local MCP server in your coding-agent configuration.
+2. Route verbose tool outputs through its compressor so raw stdout and JSON floods never bloat the active conversation.
+3. Use its cross-session memory and quota pacing controls to keep multi-day projects smooth inside 5-hour subscription limits.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/ooples/token-optimizer-mcp (619 stars, MIT license; local MCP tool-output compressor plus cross-session memory and quota pacing).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 176,
+    created_at: "2026-12-30T19:16:00Z",
+  },
+  {
+    slug: "cache-tax-claude-prompt-cache-warmer",
+    title: "cache-tax: Keep Claude Code Prompt Cache Warm Across Breaks & Preview Cold-Send Cost (MIT)",
+    tagline:
+      "Avoid paying full cold-cache re-prefill taxes after short coffee breaks and preview exact cold-send cost before firing a prompt.",
+    category: "cache-pinning",
+    tools: ["claude-code"],
+    reduction_pct: 62,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 950000,
+    cache_hit_gain_pct: 64,
+    mechanism:
+      "Stepping away from a deep Claude Code session for 6-10 minutes expires the prompt cache TTL, turning the next turn into an expensive full-context cold write across 80k-150k tokens. karanb192/cache-tax (MIT) keeps the Claude Code prompt cache warm across short breaks and previews the exact cold-send cost before firing so you never eat surprise cache-miss bills.",
+    rule_snippet: `# Prevent Silent Prompt-Cache Expiry (karanb192/cache-tax, MIT)
+1. Install github.com/karanb192/cache-tax for long-running Claude Code sessions with large active contexts.
+2. Keep the prompt cache warm during brief interruptions when you plan to resume the same context within minutes.
+3. Check the cold-send cost preview before resuming an expired thread; if cold cost is high, compact or start a clean handoff instead.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/karanb192/cache-tax (539 stars, MIT license; keeps Claude Code prompt cache warm across breaks and previews cold-send cost before firing).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 88,
+    copies_count: 210,
+    created_at: "2026-12-30T19:17:00Z",
+  },
+  {
+    slug: "antigravity-agy-dart-cache-session-rescue",
+    title: "Antigravity-agy-dart: Zero-Dep Context, Prompt-Cache & Session-Rescue Harness (MIT)",
+    tagline:
+      "Protect prompt-cache locality and rescue stalled or overflowing sessions across Antigravity, Codex, Claude Code, and DeepSeek with zero dependencies.",
+    category: "cache-pinning",
+    tools: ["antigravity", "codex", "claude-code", "multi-agent"],
+    reduction_pct: 64,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 936000,
+    cache_hit_gain_pct: 48,
+    mechanism:
+      "Long agentic sessions across Antigravity, Codex, Claude Code, and DeepSeek lose both prompt-cache warmth and task continuity when context overflows or sessions stall mid-task. zou172866/Antigravity-agy-dart (MIT) is a zero-dependency context, prompt-cache, and session-rescue harness that stabilizes prefixes and extracts clean recovery state without restarting from scratch.",
+    rule_snippet: `# Zero-Dep Cache & Session Rescue (zou172866/Antigravity-agy-dart, MIT)
+1. Clone github.com/zou172866/Antigravity-agy-dart (zero dependencies) into your Antigravity, Codex, Claude Code, or DeepSeek workflow.
+2. Use its context and prompt-cache guards to keep prefix structure stable across multi-hour engineering tasks.
+3. Invoke its session-rescue flow before a bloated thread crashes or forces a blind reset, preserving verified state cleanly.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/zou172866/Antigravity-agy-dart (452 stars, MIT license; zero-dependency context, prompt-cache, and session-rescue harness for Antigravity, Codex, Claude Code, and DeepSeek).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 87,
+    copies_count: 198,
+    created_at: "2026-12-30T19:18:00Z",
+  },
+  {
+    slug: "gguflash-lossless-gguf-speculative-nvidia",
+    title: "gguflash: Lossless Speculative Decoding Directly on GGUF Files for NVIDIA GPUs (Apache-2.0)",
+    tagline:
+      "Accelerate local GGUF inference on NVIDIA GPUs with lossless speculative decoding and zero model-format conversion.",
+    category: "parallel-batching",
+    tools: ["antigravity", "claude-code", "codex", "cursor", "multi-agent"],
+    reduction_pct: 53,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 1128000,
+    cache_hit_gain_pct: 20,
+    mechanism:
+      "Local GGUF models on single NVIDIA GPUs often feel too sluggish for interactive coding-agent loops, tempting developers back to metered cloud APIs. chi2liu/gguflash (Apache-2.0) runs lossless speculative decoding directly on GGUF files for NVIDIA GPUs, preserving exact target-model output distribution while speeding up local token generation.",
+    rule_snippet: `# Direct GGUF Speculative Decode on NVIDIA (chi2liu/gguflash, Apache-2.0)
+1. Build github.com/chi2liu/gguflash on your NVIDIA workstation and point it directly at your existing local GGUF checkpoints.
+2. Enable lossless speculative decoding so generated code tokens match target-model quality at higher tokens/sec.
+3. Route interactive local completions, unit tests, and boilerplate edits through gguflash to save cloud quota.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/chi2liu/gguflash (89 stars, Apache-2.0 license; lossless speculative decoding directly on GGUF files for NVIDIA GPUs).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 146,
+    created_at: "2026-12-30T19:19:00Z",
+  },
+  {
+    slug: "quota-warmup-5h-window-early-ping",
+    title: "quota-warmup: Minimal-Token Pre-Warming Pings to Start 5-Hour Quota Windows Early (MIT)",
+    tagline:
+      "Trigger your 5-hour rolling quota clock early with a minimal-token ping so your first reset arrives mid-workday instead of after hours.",
+    category: "reset-automation",
+    tools: ["antigravity", "claude-code", "codex"],
+    reduction_pct: 35,
+    before_tokens_50t: 2000000,
+    after_tokens_50t: 1300000,
+    cache_hit_gain_pct: 10,
+    mechanism:
+      "Rolling 5-hour subscription windows only start counting from your first request, meaning an 11:00 AM first prompt wastes the entire morning reset cycle and compresses deep work into one window. Aaaaq-as/quota-warmup (MIT) sends minimal-token pre-warming pings for Antigravity, Claude Code, and Codex so the 5-hour window starts early and resets right when afternoon sprints peak.",
+    rule_snippet: `# Early 5-Hour Rolling Window Alignment (Aaaaq-as/quota-warmup, MIT)
+1. Configure github.com/Aaaaq-as/quota-warmup with your preferred morning start time for Antigravity, Claude Code, or Codex.
+2. Send a single minimal-token warmup ping early so your 5-hour rolling reset lands cleanly before peak afternoon coding.
+3. Combine with pre-reset burn scheduling so neither the early window nor the refreshed afternoon window goes unused.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/Aaaaq-as/quota-warmup (91 stars, MIT license; minimal-token pre-warming pings to start 5-hour quota windows early for Antigravity, Claude Code, and Codex).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 164,
+    created_at: "2026-12-30T19:20:00Z",
+  },
+  {
+    slug: "unbloat-5min-cache-aware-context-folding",
+    title: "unbloat: 5-Minute Prompt-Cache-Aware Context Folding as Universal Skill, MCP & CLI (MIT)",
+    tagline:
+      "Fold stale middle-of-session turns in sync with 5-minute prompt-cache TTL boundaries via a universal Agent Skill, MCP server, and CLI.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 63,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 925000,
+    cache_hit_gain_pct: 54,
+    mechanism:
+      "Naive context compaction fired mid-burst invalidates warm 5-minute prompt caches and triggers unnecessary cache-write charges, while never folding lets dead turns bloat every future prompt. GaryChen21/unbloat (MIT) aligns context folding with 5-minute prompt-cache boundaries across a universal Agent Skill, MCP server, and CLI so you trim bloat without thrashing active cache hits.",
+    rule_snippet: `# Cache-TTL-Aligned Context Folding (GaryChen21/unbloat, MIT)
+1. Install github.com/GaryChen21/unbloat as an Agent Skill, MCP server, or CLI in your coding environment.
+2. Defer non-urgent context folding until a natural 5-minute cache-TTL boundary rather than rewriting the prefix mid-sprint.
+3. Fold resolved tool traces and superseded diffs into compact summaries while keeping active working files intact.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/GaryChen21/unbloat (18 stars, MIT license; 5-minute prompt-cache-aware context folding packaged as universal Agent Skill, MCP, and CLI).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 79,
+    copies_count: 142,
+    created_at: "2026-12-30T19:21:00Z",
+  },
+  {
+    slug: "minicpm-o-55-35b-3b-omni-moe-local-coding",
+    title: "MiniCPM-o 5.5 (35B/3B-Active Omni MoE): 82% Local Memory Cut (42.4 GB -> 7.58 GB) & Agent Tool Calling (Apache-2.0)",
+    tagline:
+      "Run an omni multimodal 35B/3B-active MoE locally in 7.58 GB memory with Codex and Claude Code tool calling to slash cloud multimodal spend.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 72,
+    before_tokens_50t: 3000000,
+    after_tokens_50t: 840000,
+    cache_hit_gain_pct: 30,
+    mechanism:
+      "Multimodal screenshot verification, audio transcription, and routine tool-calling loops drain paid frontier APIs rapidly. OpenBMB/MiniCPM-o (Apache-2.0) ships MiniCPM-o 5.5, a 35B-total / 3B-active omni MoE achieving an 82% local memory reduction (42.4 GB down to 7.58 GB) with Codex and Claude Code tool-calling support so consumer GPUs and laptops handle routine multimodal agent turns locally.",
+    rule_snippet: `# Local 7.58 GB Omni MoE Tool-Calling Offload (OpenBMB/MiniCPM-o, Apache-2.0)
+1. Deploy MiniCPM-o 5.5 (35B total / 3B active) from github.com/OpenBMB/MiniCPM-o using its 7.58 GB low-memory profile (down from 42.4 GB).
+2. Wire its Codex and Claude Code compatible tool-calling endpoint for local UI screenshot checks, audio notes, and routine helper turns.
+3. Escalate to paid cloud frontier models only when deep multi-file architectural reasoning is required.`,
+    verification_note:
+      "Verified Dec 30, 2026 via GitHub: github.com/OpenBMB/MiniCPM-o (Apache-2.0 license; MiniCPM-o 5.5 35B/3B-active omni MoE with author-reported 82% local memory reduction from 42.4 GB to 7.58 GB and Codex/Claude Code tool calling).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 89,
+    copies_count: 218,
+    created_at: "2026-12-30T19:22:00Z",
+  },
+  {
+    slug: "temporary-chat-history-isolation-heavy-reasoning",
+    title: "Disable Chat History / Use Temporary Chat for Heavy Reasoning Sessions",
+    tagline:
+      "Isolate heavy math, proofs, and complex coding in clean Temporary Chat sessions so cross-chat history injection does not shift or degrade reasoning.",
+    category: "context-diet",
+    tools: ["web-chat", "antigravity", "claude-code", "codex"],
+    reduction_pct: 34,
+    before_tokens_50t: 1800000,
+    after_tokens_50t: 1188000,
+    cache_hit_gain_pct: 15,
+    mechanism:
+      "Cross-chat memory and personalization history silently inject unrelated prior-conversation cues into your reasoning context, which can shift problem-solving behavior, trigger avoidable mistakes, and force expensive multi-turn correction loops. Following Tim Sweeney's Dec 30, 2026 report of a GPT-6.3 Astra Extra High math regression and OpenAI's confirmation that cross-chat history shifts reasoning behavior, isolating heavy math and coding in Temporary Chat (or disabling chat history) keeps reasoning clean and cuts wasted retry tokens.",
+    rule_snippet: `# Clean Reasoning Isolation Rule (Temporary Chat / History Off)
+1. For hard math proofs, algorithm design, security audits, or subtle debugging, open a fresh Temporary Chat or disable cross-chat history/memory.
+2. Supply only the exact problem statement, constraints, and minimal code/math context needed for that single task.
+3. Keep everyday personal/admin chats in normal history-enabled threads so stylistic or unrelated past context never leaks into heavy reasoning runs.`,
+    verification_note:
+      "Verified Dec 30, 2026: cites Tim Sweeney's Dec 30 GPT-6.3 Astra Extra High math regression report and OpenAI's confirmation that cross-chat history shifts reasoning behavior; isolate heavy math and coding in clean Temporary Chat sessions.",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 92,
+    copies_count: 245,
+    created_at: "2026-12-30T19:23:00Z",
+  },
 ];
 
 export const SEED_BOUNTIES: EcosystemBounty[] = [
