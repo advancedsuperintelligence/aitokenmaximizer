@@ -158,9 +158,9 @@ async function runSuite(): Promise<void> {
 
   let passedGroups = 0;
 
-  // GROUP 1: All 122 seed playbooks math & snippets
+  // GROUP 1: All 143 seed playbooks math & snippets
   {
-    assert(SEED_PLAYBOOKS.length === 122, `Expected 122 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
+    assert(SEED_PLAYBOOKS.length === 143, `Expected 143 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
     const seenSlugs = new Set<string>();
     for (const pb of SEED_PLAYBOOKS) {
       assert(!seenSlugs.has(pb.slug), `Duplicate playbook slug: ${pb.slug}`);
@@ -249,11 +249,32 @@ async function runSuite(): Promise<void> {
       "unbloat-5min-cache-aware-context-folding",
       "minicpm-o-55-35b-3b-omni-moe-local-coding",
       "temporary-chat-history-isolation-heavy-reasoning",
+      "tokenfold-private-reversible-context-compression",
+      "lastkv-1layer-shared-kv-cache-vllm-v1",
+      "tool-eval-bench-deterministic-kv-quant-kl-drift",
+      "tomc-cpu-context-compression-task-memory-mcp",
+      "supercompress-query-aware-context-compression",
+      "ombori-rust-blackwell-sm120-1m-cacheslide-kvpark",
+      "bloodwall-local-agent-firewall-mcp-budget-enforcer",
+      "aether-flash-apple-silicon-splash-dflash2-coding",
+      "myria-kv-distributed-dram-nvme-iouring-kv-cache",
+      "veloxquant-mlx-43-kv-quant-metal-kernels",
+      "phase-attn-21x-kv-compression-llamacpp-vulkan",
+      "vapor-unified-terminal-quota-usage-monitor",
+      "solokv-cross-layer-shared-kv-cache-delos",
+      "agy-live-compact-kv-aware-output-shadow-vault",
+      "kroq-sub4bit-kronecker-fisher-quant-lean4",
+      "oneclick-harness-pricing-cliff-zero-cache-bust-mcp",
+      "cachonomics-prompt-cache-forensics-cost-breaks",
+      "local-delegate-mcp-offload-coding-to-local-llms",
+      "river-1-base-266t-52b-active-96to1-moe-1m",
+      "rsi-kit-iterative-search-memory-kernel-optimization",
+      "ai-pose-gallery-zero-auth-remote-pose-ref-mcp",
     ]) {
       assert(seenSlugs.has(requiredSlug), `Missing required Dec 2026 playbook slug: ${requiredSlug}`);
     }
     passedGroups++;
-    console.log("PASS [01/12] All 122 seed playbooks math, snippets, and verifier compliance");
+    console.log("PASS [01/12] All 143 seed playbooks math, snippets, and verifier compliance");
   }
 
   // GROUP 2: All 18 seed bounties across all 7 platforms & 3 budget tiers

@@ -3095,6 +3095,531 @@ When reporting back to a parent coordinator or workflow stage:
     copies_count: 245,
     created_at: "2026-12-30T19:23:00Z",
   },
+  {
+    slug: "tokenfold-private-reversible-context-compression",
+    title: "tokenfold: Private Reversible Context Compression for Schemas & Logs Inside Perimeter (Apache-2.0)",
+    tagline:
+      "Reversibly compress verbose database schemas, JSON payloads, and logs inside your local perimeter before sending prompts to LLMs.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 64,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 936000,
+    cache_hit_gain_pct: 22,
+    mechanism:
+      "Repeated SQL schemas, OpenAPI specs, and structured service logs consume tens of thousands of input tokens while carrying sensitive internal identifiers. snchimata/tokenfold (Apache-2.0) performs private, reversible context compression inside your security perimeter, folding repetitive structure into compact tokens and deterministically restoring exact identifiers on output.",
+    rule_snippet: `# Perimeter Reversible Context Folding (snchimata/tokenfold, Apache-2.0)
+1. Install github.com/snchimata/tokenfold locally inside your development perimeter.
+2. Route large schema dumps, structured JSON payloads, and repetitive log blocks through tokenfold before injecting them into agent context.
+3. Expand compressed references back to exact local identifiers automatically after model generation so diffs stay exact.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/snchimata/tokenfold (963 stars, Apache-2.0 license; private reversible context compression for schemas and logs inside perimeter).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 91,
+    copies_count: 234,
+    created_at: "2026-12-31T14:00:00Z",
+  },
+  {
+    slug: "lastkv-1layer-shared-kv-cache-vllm-v1",
+    title: "LastKV: Unified PyTorch + Triton 1-Layer Shared KV-Cache (-90% KV Memory) with vLLM V1 Overlay (MIT)",
+    tagline:
+      "Cut self-hosted KV-cache VRAM up to 90% using a unified PyTorch and Triton 1-layer shared KV-cache with a drop-in vLLM V1 overlay.",
+    category: "cache-pinning",
+    tools: ["multi-agent", "claude-code", "codex", "antigravity"],
+    reduction_pct: 76,
+    before_tokens_50t: 3100000,
+    after_tokens_50t: 744000,
+    cache_hit_gain_pct: 64,
+    mechanism:
+      "Long-context agent swarms quickly exhaust GPU HBM with per-layer KV tensors, forcing prefix eviction and costly cloud fallback. Zefan-Cai/LastKV (MIT) implements a unified PyTorch + Triton 1-layer shared KV-cache architecture with a vLLM V1 overlay, cutting KV-cache memory by up to 90% so many more concurrent long-context coding sessions stay pinned on local GPUs.",
+    rule_snippet: `# 1-Layer Shared KV-Cache Serving (Zefan-Cai/LastKV, MIT)
+1. Clone github.com/Zefan-Cai/LastKV and apply its vLLM V1 overlay with Triton kernels on your local inference node.
+2. Enable 1-layer shared KV caching to cut KV VRAM footprint by up to 90% for high-concurrency agent prefixes.
+3. Route multi-agent coding and verification swarms to the expanded local vLLM pool before overflowing to paid cloud APIs.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/Zefan-Cai/LastKV (694 stars, MIT license; unified PyTorch + Triton 1-layer shared KV-cache achieving author-reported -90% KV memory with vLLM V1 overlay).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 90,
+    copies_count: 221,
+    created_at: "2026-12-31T14:01:00Z",
+  },
+  {
+    slug: "tool-eval-bench-deterministic-kv-quant-kl-drift",
+    title: "tool-eval-bench: Deterministic LLM Serving & Tool-Calling Benchmark with KV-Cache & Quant KL Drift (MIT)",
+    tagline:
+      "Measure exact tool-calling accuracy and KL divergence drift across KV-cache compression and quantization settings before deploying.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 48,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 1144000,
+    cache_hit_gain_pct: 32,
+    mechanism:
+      "Blindly adopting aggressive KV-cache compression or low-bit quantization can silently break JSON tool calls and cause multi-turn retry storms that wipe out token savings. SeraphimSerapis/tool-eval-bench (MIT) provides deterministic LLM serving and tool-calling benchmarks with KV-cache and quantization KL-drift checks so you pick the lowest-cost local config that preserves reliable tool execution.",
+    rule_snippet: `# Deterministic Tool-Call & KL-Drift Gate (SeraphimSerapis/tool-eval-bench, MIT)
+1. Run github.com/SeraphimSerapis/tool-eval-bench against each candidate local quant or KV-cache compression profile.
+2. Check both deterministic tool-calling pass rates and KL divergence drift before promoting a config to daily coding agents.
+3. Reject any quant/KV preset whose tool-schema error rate triggers retry loops that erase its nominal VRAM savings.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/SeraphimSerapis/tool-eval-bench (460 stars, MIT license; deterministic LLM serving and tool-calling benchmark with KV-cache and quantization KL drift measurement).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 194,
+    created_at: "2026-12-31T14:02:00Z",
+  },
+  {
+    slug: "tomc-cpu-context-compression-task-memory-mcp",
+    title: "TOMC: CPU Context Compression & Task Memory for Codex, Claude Code, Cursor & MCP Clients (MIT)",
+    tagline:
+      "Run fast CPU-side context compression and persistent task memory across Codex, Claude Code, Cursor, and MCP clients with zero GPU cost.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "cursor", "antigravity", "multi-agent"],
+    reduction_pct: 62,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 950000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Long coding sessions repeat resolved subtasks and bloated file excerpts across every turn, yet spinning up a separate GPU compressor is impractical on laptops. ZipengWu365/TOMC (MIT) provides lightweight CPU context compression and structured task memory built for Codex, Claude Code, Cursor, and MCP clients so active prompts stay compact across multi-hour builds.",
+    rule_snippet: `# CPU Context Compression & Task Memory (ZipengWu365/TOMC, MIT)
+1. Install github.com/ZipengWu365/TOMC and connect it to Codex, Claude Code, Cursor, or your MCP client.
+2. Store milestone summaries and architectural decisions in TOMC task memory instead of carrying raw transcript history.
+3. Compress bulky intermediate context on CPU before sending follow-up turns to frontier cloud models.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/ZipengWu365/TOMC (265 stars, MIT license; CPU context compression and task memory for Codex, Claude Code, Cursor, and MCP clients).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 85,
+    copies_count: 189,
+    created_at: "2026-12-31T14:03:00Z",
+  },
+  {
+    slug: "supercompress-query-aware-context-compression",
+    title: "Supercompress: Query-Aware Context Compression (~65% Input Token Reduction) (MIT)",
+    tagline:
+      "Trim irrelevant passages relative to the active user query for ~65% input token reduction before frontier model inference.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "web-chat"],
+    reduction_pct: 65,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 840000,
+    cache_hit_gain_pct: 20,
+    mechanism:
+      "Generic RAG and file dumps attach entire documentation pages and code modules even when only a fraction answers the current question. Supercompress/Supercompress (MIT) applies query-aware context compression to retain high-signal spans aligned to the active task, delivering around 65% input token reduction without dropping critical constraints.",
+    rule_snippet: `# Query-Aware Context Compression (Supercompress/Supercompress, MIT)
+1. Integrate github.com/Supercompress/Supercompress ahead of large document, spec, or retrieval prompt assembly.
+2. Pass the active task query alongside retrieved chunks so low-relevance spans are pruned before LLM billing (~65% fewer input tokens).
+3. Keep static system prompts uncompressed at the prefix and apply query-aware compression only to dynamic per-turn retrieval blocks.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/Supercompress/Supercompress (157 stars, MIT license; query-aware context compression with author-reported ~65% input token reduction).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 83,
+    copies_count: 176,
+    created_at: "2026-12-31T14:04:00Z",
+  },
+  {
+    slug: "ombori-rust-blackwell-sm120-1m-cacheslide-kvpark",
+    title: "ombori DeepSeek-V4.1-Flash Rust Blackwell SM120: 1M-Context Engine with CacheSlide & KvPark (Apache-2.0)",
+    tagline:
+      "Serve 1M-context DeepSeek-V4.1-Flash locally in native Rust on Blackwell SM120 GPUs using CacheSlide and KvPark KV management.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 78,
+    before_tokens_50t: 3200000,
+    after_tokens_50t: 704000,
+    cache_hit_gain_pct: 66,
+    mechanism:
+      "Repository-wide 1M-token prompts on metered cloud APIs burn budgets rapidly, while Python runtimes struggle to saturate consumer Blackwell GPUs at extreme context lengths. ombori/deepseek-v4.1-flash-1214-rust-blackwell (Apache-2.0) pairs native Rust and Blackwell SM120 kernels with CacheSlide and KvPark KV-cache lifecycle management so million-token coding sessions run locally with fast prefix reuse.",
+    rule_snippet: `# Native Rust Blackwell SM120 1M-Context Serving (ombori/deepseek-v4.1-flash-1214-rust-blackwell, Apache-2.0)
+1. Build github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell on Blackwell SM120 hardware.
+2. Enable CacheSlide and KvPark to keep long 1M-context coding prefixes warm across multi-turn agent sessions.
+3. Offload whole-repo indexing, architecture Q&A, and large diff reviews from cloud APIs to your local Blackwell node.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell (68 stars, Apache-2.0 license; native Rust + Blackwell SM120 1M-context inference engine with CacheSlide and KvPark).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 168,
+    created_at: "2026-12-31T14:05:00Z",
+  },
+  {
+    slug: "bloodwall-local-agent-firewall-mcp-budget-enforcer",
+    title: "bloodwall: Local Agent Firewall with Secret Redaction, Hash-Pinned MCP Scanner & Token Budget Enforcer (MIT)",
+    tagline:
+      "Enforce hard token budgets, hash-pin MCP tool schemas against rug pulls, and redact secrets locally before agent tool calls leave your machine.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 52,
+    before_tokens_50t: 2300000,
+    after_tokens_50t: 1104000,
+    cache_hit_gain_pct: 24,
+    mechanism:
+      "Runaway agent loops and mutated MCP tool definitions waste massive token quotas while risking accidental credential leaks in tool traces. yanstd888/bloodwall (MIT) acts as a local agent firewall combining a secret-redaction hook, a hash-pinned MCP schema scanner, and a hard token budget enforcer so rogue loops halt before draining your subscription.",
+    rule_snippet: `# Local Agent Firewall & Token Budget Guard (yanstd888/bloodwall, MIT)
+1. Install github.com/yanstd888/bloodwall in front of your coding agent hooks and MCP servers.
+2. Hash-pin trusted MCP server definitions so silent schema mutations are blocked and never bust your prompt cache.
+3. Configure per-session token budget ceilings and automatic secret redaction hooks to stop runaway retry burn.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/yanstd888/bloodwall (65 stars, MIT license; local agent firewall featuring secret redaction hook, hash-pinned MCP scanner, and token budget enforcer).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 182,
+    created_at: "2026-12-31T14:06:00Z",
+  },
+  {
+    slug: "aether-flash-apple-silicon-splash-dflash2-coding",
+    title: "aether-flash: Zero-Config Local Coding Models on Apple Silicon with Splash + DFlash2 Speculative Decoding (MIT)",
+    tagline:
+      "Launch zero-config local coding models on Apple Silicon with Splash and DFlash2 speculative decoding for fast cloud-free agent turns.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor"],
+    reduction_pct: 70,
+    before_tokens_50t: 2700000,
+    after_tokens_50t: 810000,
+    cache_hit_gain_pct: 34,
+    mechanism:
+      "Developers on Apple Silicon laptops often stick to paid cloud models because local coding engines feel sluggish or painful to configure. d-ufrik/aether-flash (MIT) delivers zero-config local coding inference on Apple Silicon powered by Splash and DFlash2 speculative decoding, making local edits, test generation, and helper turns fast enough to replace most cloud token spend.",
+    rule_snippet: `# Zero-Config Apple Silicon Speculative Coding (d-ufrik/aether-flash, MIT)
+1. Install github.com/d-ufrik/aether-flash on your Apple Silicon Mac for zero-config local coding model serving.
+2. Use its Splash + DFlash2 speculative decoding pipeline to accelerate local code completion and refactor loops.
+3. Route routine implementation and test-writing turns locally while reserving cloud frontier models for complex architecture.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/d-ufrik/aether-flash (57 stars, MIT license; zero-config local coding models on Apple Silicon with Splash and DFlash2 speculative decoding).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 83,
+    copies_count: 165,
+    created_at: "2026-12-31T14:07:00Z",
+  },
+  {
+    slug: "myria-kv-distributed-dram-nvme-iouring-kv-cache",
+    title: "myria-kv: Distributed DRAM + NVMe SSD KV-Cache Engine with io_uring for SGLang & vLLM (Apache-2.0)",
+    tagline:
+      "Tier KV-cache prefixes across distributed DRAM and io_uring NVMe SSDs for SGLang and vLLM to eliminate cold prefill recomputation.",
+    category: "cache-pinning",
+    tools: ["multi-agent", "claude-code", "codex", "antigravity"],
+    reduction_pct: 74,
+    before_tokens_50t: 3000000,
+    after_tokens_50t: 780000,
+    cache_hit_gain_pct: 72,
+    mechanism:
+      "When multi-agent fleets exceed GPU HBM capacity, evicted prompt prefixes force full prefill recomputation on every task switch. myria-ai/myria-kv (Apache-2.0) builds a distributed DRAM + NVMe SSD KV-cache tier driven by Linux io_uring for SGLang and vLLM, streaming warm KV blocks back into GPU memory at high throughput instead of re-prefilling long codebases.",
+    rule_snippet: `# Tiered DRAM + NVMe io_uring KV Cache (myria-ai/myria-kv, Apache-2.0)
+1. Deploy github.com/myria-ai/myria-kv alongside your SGLang or vLLM inference cluster.
+2. Configure DRAM and io_uring-backed NVMe SSD tiers to persist shared repo and tool-schema KV prefixes across sessions.
+3. Measure prefix cache hit rates across multi-agent swarms to confirm near-zero redundant prefill compute.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/myria-ai/myria-kv (42 stars, Apache-2.0 license; distributed DRAM + NVMe SSD KV-cache engine with io_uring for SGLang and vLLM).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 158,
+    created_at: "2026-12-31T14:08:00Z",
+  },
+  {
+    slug: "veloxquant-mlx-43-kv-quant-metal-kernels",
+    title: "VeloxQuant-MLX: Apple Silicon MLX KV-Cache Quantization with 43 Methods & Custom Metal Kernels (MIT)",
+    tagline:
+      "Compress MLX KV caches on Apple Silicon with 43 quantization methods and custom Metal kernels to fit much longer local coding contexts.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "cursor"],
+    reduction_pct: 66,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 884000,
+    cache_hit_gain_pct: 52,
+    mechanism:
+      "Unified memory on Apple Silicon fills up fast under FP16 KV caches during 64k-256k token agent runs, forcing premature context truncation or cloud escalation. rajveer43/VeloxQuant-MLX (MIT) ships 43 KV-cache quantization methods backed by custom Metal kernels for MLX so local Mac setups hold multi-file coding histories cleanly in RAM.",
+    rule_snippet: `# Apple Silicon MLX KV-Cache Quantization (rajveer43/VeloxQuant-MLX, MIT)
+1. Install github.com/rajveer43/VeloxQuant-MLX into your Apple Silicon MLX inference environment.
+2. Benchmark candidate methods from its 43 KV-cache quantizers using custom Metal kernels against your coding workload.
+3. Enable the highest-compression lossless KV preset to keep long multi-turn agent contexts running locally without cloud fallback.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/rajveer43/VeloxQuant-MLX (40 stars, MIT license; Apple Silicon MLX KV-cache quantization toolkit with 43 methods and custom Metal kernels).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 81,
+    copies_count: 152,
+    created_at: "2026-12-31T14:09:00Z",
+  },
+  {
+    slug: "phase-attn-21x-kv-compression-llamacpp-vulkan",
+    title: "phase-attn: Zero-Retraining Up to 21.6x KV Compression & Native llama.cpp Vulkan Backend (MIT)",
+    tagline:
+      "Compress KV caches up to 21.6x with zero retraining and run long contexts natively across GPUs via its llama.cpp Vulkan backend.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 72,
+    before_tokens_50t: 2900000,
+    after_tokens_50t: 812000,
+    cache_hit_gain_pct: 60,
+    mechanism:
+      "Standard local llama.cpp setups run out of VRAM long before filling large context windows on consumer NVIDIA, AMD, or Intel GPUs. jacksonjp0311-gif/phase-attn (MIT) delivers zero-retraining KV-cache compression up to 21.6x paired with a native llama.cpp Vulkan backend, unlocking long-context local coding sessions on modest GPUs without retraining base weights.",
+    rule_snippet: `# Zero-Retraining 21.6x KV Compression on Vulkan (jacksonjp0311-gif/phase-attn, MIT)
+1. Clone github.com/jacksonjp0311-gif/phase-attn and build its native llama.cpp Vulkan backend.
+2. Enable zero-retraining phase-attention KV compression (up to 21.6x author-reported reduction) for long-context local models.
+3. Route heavy codebase-reading and log-analysis agent turns to the compressed local Vulkan endpoint to save cloud tokens.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/jacksonjp0311-gif/phase-attn (33 stars, MIT license; zero-retraining up to 21.6x author-reported KV compression with native llama.cpp Vulkan backend).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 155,
+    created_at: "2026-12-31T14:10:00Z",
+  },
+  {
+    slug: "vapor-unified-terminal-quota-usage-monitor",
+    title: "vapor: Unified Terminal Monitor for Claude Code, Codex, Antigravity & OpenCode Usage Limits (MIT)",
+    tagline:
+      "Track rolling usage limits and reset windows across Claude Code, Codex, Antigravity, and OpenCode from one unified terminal dashboard.",
+    category: "reset-automation",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 42,
+    before_tokens_50t: 2100000,
+    after_tokens_50t: 1218000,
+    cache_hit_gain_pct: 18,
+    mechanism:
+      "Juggling four separate AI coding subscriptions without a single utilization view leads to surprise mid-sprint rate limits on one tool while expiring quotas sit unused on another. vaportown/vapor (MIT) provides a unified terminal monitor tracking Claude Code, Codex, Antigravity, and OpenCode usage limits side by side so you shift workloads smoothly and harvest expiring capacity.",
+    rule_snippet: `# Unified Multi-Tool Quota Terminal Monitor (vaportown/vapor, MIT)
+1. Install github.com/vaportown/vapor and keep it open in a dedicated terminal pane during coding sprints.
+2. Watch remaining quota and reset timers across Claude Code, Codex, Antigravity, and OpenCode in one view.
+3. Shift background tasks to whichever subscription has surplus capacity approaching reset instead of stalling on a single throttled tool.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/vaportown/vapor (31 stars, MIT license; unified terminal monitor for Claude Code, Codex, Antigravity, and OpenCode usage limits).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 171,
+    created_at: "2026-12-31T14:11:00Z",
+  },
+  {
+    slug: "solokv-cross-layer-shared-kv-cache-delos",
+    title: "SoloKV: Cross-Layer Shared KV-Caching Library & Runtime for DELOS (Apache-2.0)",
+    tagline:
+      "Share KV representations across transformer layers with the SoloKV library and runtime for DELOS to cut serving memory and boost prefix capacity.",
+    category: "cache-pinning",
+    tools: ["multi-agent", "claude-code", "codex", "antigravity"],
+    reduction_pct: 68,
+    before_tokens_50t: 2700000,
+    after_tokens_50t: 864000,
+    cache_hit_gain_pct: 56,
+    mechanism:
+      "Duplicating independent KV caches at every transformer layer limits how many concurrent agent prefixes fit in local GPU memory. Alexios-M/SoloKV (Apache-2.0) provides a cross-layer shared KV-caching library and runtime for DELOS, shrinking per-sequence KV footprint so self-hosted multi-agent workloads retain far more cached prompt prefixes concurrently.",
+    rule_snippet: `# Cross-Layer Shared KV-Cache Runtime (Alexios-M/SoloKV, Apache-2.0)
+1. Integrate github.com/Alexios-M/SoloKV into your DELOS-compatible local inference stack.
+2. Enable cross-layer KV sharing to expand concurrent prefix slot capacity inside fixed VRAM budgets.
+3. Keep shared repository system prompts warm across parallel agent workers instead of evicting and re-prefilling.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/Alexios-M/SoloKV (30 stars, Apache-2.0 license; cross-layer shared KV-caching library and runtime for DELOS).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 146,
+    created_at: "2026-12-31T14:12:00Z",
+  },
+  {
+    slug: "agy-live-compact-kv-aware-output-shadow-vault",
+    title: "agy-live-compact: Antigravity KV-Cache-Aware Command Output Offloading & Shadow Vault Recall (MIT)",
+    tagline:
+      "Offload bulky Antigravity terminal logs into a Shadow Vault while keeping KV prompt caches intact and recalling exact lines on demand.",
+    category: "cache-pinning",
+    tools: ["antigravity", "multi-agent", "claude-code"],
+    reduction_pct: 66,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 850000,
+    cache_hit_gain_pct: 58,
+    mechanism:
+      "Verbose build logs, test matrices, and stack traces permanently bloat Antigravity conversation history, while aggressive mid-session rewriting breaks KV prompt cache hits. MerkyorLynn/agy-live-compact (MIT) offloads bulky command outputs into a local Shadow Vault in a KV-cache-aware way, leaving tiny structured summaries in context with instant on-demand recall of full raw output.",
+    rule_snippet: `# Antigravity Live Compact & Shadow Vault (MerkyorLynn/agy-live-compact, MIT)
+1. Install github.com/MerkyorLynn/agy-live-compact in your Antigravity workspace.
+2. Let bulky command outputs offload automatically to the Shadow Vault while keeping the warm prompt prefix untouched.
+3. Query the Shadow Vault only when a specific failing line or stack trace actually needs deeper inspection.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/MerkyorLynn/agy-live-compact (10 stars, MIT license; Antigravity Live Compact KV-cache-aware command output offloading and Shadow Vault recall).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 162,
+    created_at: "2026-12-31T14:13:00Z",
+  },
+  {
+    slug: "kroq-sub4bit-kronecker-fisher-quant-lean4",
+    title: "KroQ: Sub-4-Bit Kronecker-Fisher Quantization with Intel Xe2 & CUDA Kernels + 334 Lean 4 Theorems (Apache-2.0)",
+    tagline:
+      "Pack larger coding models into consumer Intel Xe2 and CUDA GPUs using formally backed sub-4-bit Kronecker-Fisher quantization.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 68,
+    before_tokens_50t: 2800000,
+    after_tokens_50t: 896000,
+    cache_hit_gain_pct: 30,
+    mechanism:
+      "Fitting frontier-class open-weight models into 12-24 GB GPUs often requires sub-4-bit quantization, where naive rounding degrades code quality. SergiioB/kroq (Apache-2.0) implements sub-4-bit Kronecker-Fisher quantization backed by 334 Lean 4 theorems alongside custom Intel Xe2 and CUDA kernels, enabling higher-capability local models to absorb cloud coding volume.",
+    rule_snippet: `# Sub-4-Bit Kronecker-Fisher Local Quantization (SergiioB/kroq, Apache-2.0)
+1. Build github.com/SergiioB/kroq with its native Intel Xe2 or CUDA kernels for your workstation GPU.
+2. Quantize target open-weight coding models below 4 bits using Kronecker-Fisher geometry to preserve accuracy in tight VRAM.
+3. Serve the quantized checkpoint locally for high-volume refactoring and helper turns instead of paying cloud API rates.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/SergiioB/kroq (6 stars, Apache-2.0 license; KroQ sub-4-bit Kronecker-Fisher quantization with Intel Xe2 and CUDA kernels plus 334 Lean 4 theorems).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 149,
+    created_at: "2026-12-31T14:14:00Z",
+  },
+  {
+    slug: "oneclick-harness-pricing-cliff-zero-cache-bust-mcp",
+    title: "oneclick-harness: Model-Adaptive Python Harness with Pricing-Cliff Context Control & Zero-Cache-Busting MCP (MIT)",
+    tagline:
+      "Stay below long-context pricing cliffs and discover MCP tools without invalidating warm prompt caches in a model-adaptive Python harness.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 61,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 1014000,
+    cache_hit_gain_pct: 52,
+    mechanism:
+      "Crossing provider long-context pricing cliffs (such as 200k-token tier jumps) doubles per-token costs instantly, while dynamic MCP tool injection mid-session busts cached prefixes. lxb12123/oneclick-harness (MIT) combines model-adaptive pricing-cliff context control with zero-cache-busting MCP discovery so automated Python agent loops remain cheap and cache-warm.",
+    rule_snippet: `# Pricing-Cliff & Zero-Cache-Bust MCP Harness (lxb12123/oneclick-harness, MIT)
+1. Adopt github.com/lxb12123/oneclick-harness for scripted Python agent workflows.
+2. Enforce automatic context ceilings below each model's long-context pricing cliff to prevent 2x rate jumps.
+3. Use its zero-cache-busting MCP discovery pattern so adding tool capabilities never invalidates the static prefix hash.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/lxb12123/oneclick-harness (5 stars, MIT license; model-adaptive Python harness with pricing-cliff context control and zero-cache-busting MCP discovery).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 144,
+    created_at: "2026-12-31T14:15:00Z",
+  },
+  {
+    slug: "cachonomics-prompt-cache-forensics-cost-breaks",
+    title: "cachonomics: Prompt-Cache Forensics Pinpointing Exact Cache Breaks & Dollar Cost in Agent Sessions (MIT)",
+    tagline:
+      "Audit coding-agent session logs to pinpoint the exact turn, header change, or tool mutation that broke prompt caching and calculate its dollar cost.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 58,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 1008000,
+    cache_hit_gain_pct: 62,
+    mechanism:
+      "A single unstable system-prompt field, reordered tool list, or mid-session TTL miss can silently drop cache hit ratios from 90% to 10%, multiplying session spend overnight. Rantax-Shavesh/cachonomics (MIT) runs prompt-cache forensics over coding-agent transcripts, pinpointing every exact cache break and quantifying its dollar impact so you fix root causes fast.",
+    rule_snippet: `# Prompt-Cache Forensics & Break Attribution (Rantax-Shavesh/cachonomics, MIT)
+1. Run github.com/Rantax-Shavesh/cachonomics against recent coding-agent session logs after any expensive sprint.
+2. Inspect the exact turns where cache reads collapsed to uncached writes and identify the offending prefix diff or TTL gap.
+3. Patch the root cause (unstable timestamps, tool ordering, or idle gaps) and re-audit to verify 85%+ cache read retention.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/Rantax-Shavesh/cachonomics (2 stars, MIT license; prompt-cache forensics tool pinpointing cache breaks and dollar cost in coding-agent sessions).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 81,
+    copies_count: 147,
+    created_at: "2026-12-31T14:16:00Z",
+  },
+  {
+    slug: "local-delegate-mcp-offload-coding-to-local-llms",
+    title: "local-delegate-mcp: MCP Server Offloading Token-Heavy Coding Tasks from Cloud Agents to Local LLMs (MIT)",
+    tagline:
+      "Expose your local LLM as an MCP delegation tool so cloud coding agents automatically offload bulky reads, summaries, and boilerplate.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 67,
+    before_tokens_50t: 2700000,
+    after_tokens_50t: 891000,
+    cache_hit_gain_pct: 26,
+    mechanism:
+      "Frontier cloud agents burn expensive input and output tokens on mechanical subtasks like summarizing huge files, generating repetitive fixtures, or drafting docstrings. hwsy162122/local-delegate-mcp (MIT) wraps local LLMs behind a clean MCP server so your cloud coordinator delegates token-heavy grunt work locally and receives only concise verified results.",
+    rule_snippet: `# Cloud-to-Local MCP Task Offloading (hwsy162122/local-delegate-mcp, MIT)
+1. Register github.com/hwsy162122/local-delegate-mcp in your Claude Code, Codex, Cursor, or Antigravity MCP config.
+2. Add a routing rule instructing the cloud coordinator to delegate bulky file summarization, test fixture generation, and log parsing to the local MCP server.
+3. Keep the frontier cloud context focused strictly on high-leverage design, bug root-cause analysis, and final verification.`,
+    verification_note:
+      "Verified Dec 31, 2026 via GitHub: github.com/hwsy162122/local-delegate-mcp (2 stars, MIT license; MCP server offloading token-heavy coding tasks from cloud agents to local LLMs).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 141,
+    created_at: "2026-12-31T14:17:00Z",
+  },
+  {
+    slug: "river-1-base-266t-52b-active-96to1-moe-1m",
+    title: "River-1-Base: 2.66T Total / 52.8B Active (96:1 Sparse MoE), 1M Context & 57% MFU Open-Weight Model",
+    tagline:
+      "Evaluate permissive open-weight ultra-sparse MoE serving (2.66T total, 52.8B active, 96:1 sparsity, 1M context) for low-active-FLOP frontier routing.",
+    category: "model-routing",
+    tools: ["multi-agent", "claude-code", "codex", "antigravity", "web-chat"],
+    reduction_pct: 60,
+    before_tokens_50t: 3000000,
+    after_tokens_50t: 1200000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Dense frontier models pay massive per-token compute on every forward pass even for straightforward coding turns. River-1-Base (river.ai/river-1-base) demonstrates an ultra-sparse 96:1 MoE architecture with 2.66T total parameters, only 52.8B active parameters per token, native 1M-token context, and 57% MFU under permissive open weights, drastically lowering inference cost per million tokens at frontier scale.",
+    rule_snippet: `# Ultra-Sparse 96:1 MoE Routing Benchmark (river.ai/river-1-base)
+1. Track permissive open-weight ultra-sparse MoE releases like River-1-Base (2.66T total / 52.8B active, 1M context, 57% MFU) at https://river.ai/river-1-base.
+2. Route long-context (100k-1M token) coding synthesis and codebase audits to sparse-active open-weight MoE endpoints rather than dense proprietary tiers.
+3. Compare cost per solved task (tokens x active-parameter price) against dense cloud models before locking in monthly API spend.`,
+    verification_note:
+      "Verified Dec 31, 2026 via bookmark: https://river.ai/river-1-base (2.66T total / 52.8B active 96:1 sparse MoE, 1M context, 57% MFU permissive open-weight model; architectural specs as published by River).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 85,
+    copies_count: 173,
+    created_at: "2026-12-31T14:18:00Z",
+  },
+  {
+    slug: "rsi-kit-iterative-search-memory-kernel-optimization",
+    title: "RSI Kit: Iterative Search-and-Memory AI Kernel Optimization Pattern (147,734 -> 854 Cycles)",
+    tagline:
+      "Replace brute-force long-chat retries with an iterative search-and-memory optimization harness that compounds verified wins across short runs.",
+    category: "parallel-batching",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 71,
+    before_tokens_50t: 2800000,
+    after_tokens_50t: 812000,
+    cache_hit_gain_pct: 36,
+    mechanism:
+      "Pushing a single unbounded agent conversation to optimize low-level kernels or algorithms wastes millions of tokens repeating dead-end ideas as context saturates. Justin Wetch's RSI Kit pattern (demonstrated on the Anthropic Kernel Challenge, driving cycle count from 147,734 down to 854) pairs stateless short-context hypothesis generation with an external verified-best memory store and deterministic cycle profiler so every token explores genuinely new frontier candidates.",
+    rule_snippet: `# Iterative Search-and-Memory Optimization Harness (RSI Kit Pattern)
+1. Study the iterative search-and-memory pattern at https://justinwetch.com/blog/anthropic-kernel-challenge (147,734 -> 854 cycles).
+2. Store only the top-K verified implementations, exact benchmark metrics, and concise failure notes in an external memory file instead of a giant chat log.
+3. Spawn fresh short-context worker iterations that propose targeted mutations, run deterministic benchmarks, and promote strictly improving winners.`,
+    verification_note:
+      "Verified Dec 31, 2026 via bookmark: https://justinwetch.com/blog/anthropic-kernel-challenge (RSI Kit iterative search-and-memory AI kernel optimization pattern achieving author-reported 147,734 -> 854 cycles on Anthropic Kernel Challenge).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 88,
+    copies_count: 196,
+    created_at: "2026-12-31T14:19:00Z",
+  },
+  {
+    slug: "ai-pose-gallery-zero-auth-remote-pose-ref-mcp",
+    title: "anhao/ai-pose-gallery: Free Zero-Auth Remote MCP Server for 14,022 Pose, Outfit & Depth-Map Refs",
+    tagline:
+      "Query 14,022 curated pose, outfit, wireframe, and depth-map references over a free zero-auth remote MCP server without downloading 6.8 GB locally.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 55,
+    before_tokens_50t: 1900000,
+    after_tokens_50t: 855000,
+    cache_hit_gain_pct: 20,
+    mechanism:
+      "Multimodal image-generation and 3D-scene agents waste massive retry tokens describing human poses, camera angles, and outfit silhouettes in prose or pulling multi-gigabyte reference archives locally. anhao/ai-pose-gallery exposes a free zero-auth remote MCP server (https://ai-pose-gallery.anhao.app/mcp) serving 14,022 indexed pose, outfit, wireframe, and depth-map references on demand without downloading 6.8 GB locally.",
+    rule_snippet: `# Zero-Auth Remote Pose & Depth-Map Reference MCP (anhao/ai-pose-gallery)
+1. Configure the remote MCP endpoint https://ai-pose-gallery.anhao.app/mcp on demand for visual, 3D, or image-generation projects (zero auth, zero 6.8 GB local download).
+2. Query structured pose, outfit, wireframe, and depth-map references directly instead of burning multi-turn prompt retries describing anatomy in text.
+3. Keep the MCP server scoped to visual-asset workspace profiles so unrelated backend coding sessions carry zero extra tool schema tokens.`,
+    verification_note:
+      "Verified Dec 31, 2026 via bookmark: https://ai-pose-gallery.anhao.app/mcp (anhao/ai-pose-gallery free zero-auth remote MCP server exposing 14,022 pose, outfit, wireframe, and depth-map references without downloading 6.8 GB locally).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 81,
+    copies_count: 154,
+    created_at: "2026-12-31T14:20:00Z",
+  },
 ];
 
 export const SEED_BOUNTIES: EcosystemBounty[] = [
