@@ -3620,6 +3620,481 @@ When reporting back to a parent coordinator or workflow stage:
     copies_count: 154,
     created_at: "2026-12-31T14:20:00Z",
   },
+  {
+    slug: "rtk-ai-rtk-rust-cli-token-proxy",
+    title: "rtk-ai/rtk: Single-Binary Rust CLI Proxy Cutting Dev Command Tokens 60%-90%",
+    tagline:
+      "Drop a single-binary Rust CLI proxy in front of git, test, lint, and build commands to cut coding-agent token consumption by 60%-90%.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 75,
+    before_tokens_50t: 2800000,
+    after_tokens_50t: 700000,
+    cache_hit_gain_pct: 24,
+    mechanism:
+      "Standard developer CLI tools emit thousands of lines of progress bars, ANSI escape codes, passing test names, and repetitive compiler paths that bloat every subsequent agent turn. rtk-ai/rtk (Apache-2.0, 92.1k stars) runs as a single-binary Rust proxy that filters and summarizes noisy command output before it reaches the LLM, preserving failure diagnostics while cutting raw CLI token consumption 60%-90%.",
+    rule_snippet: `# Single-Binary Rust CLI Token Proxy (rtk-ai/rtk)
+1. Install rtk from https://github.com/rtk-ai/rtk (Apache-2.0, single Rust binary) and wrap repetitive dev commands (git status/diff/log, test runners, build logs).
+2. Route routine agent shell invocations through rtk so passing noise and progress bars are stripped before entering the model context window.
+3. Fall back to raw verbose output only on the specific failing target file or test case when deeper stack diagnostics are required.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/rtk-ai/rtk (Apache-2.0, 92.1k stars: single-binary Rust CLI proxy reducing LLM token consumption 60%-90% on dev commands).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 96,
+    copies_count: 284,
+    created_at: "2027-01-01T12:01:00Z",
+  },
+  {
+    slug: "headroomlabs-headroom-tool-log-rag-compressor",
+    title: "headroomlabs-ai/headroom: Pre-LLM Compression for Tool Outputs, Logs, Files & RAG",
+    tagline:
+      "Compress verbose tool outputs, logs, source files, and RAG chunks before they reach the LLM to reclaim context headroom across long sessions.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 70,
+    before_tokens_50t: 3000000,
+    after_tokens_50t: 900000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Unfiltered tool responses, multi-megabyte log dumps, and redundant RAG chunks rapidly saturate agent context windows and trigger expensive mid-task compaction or degraded recall. headroomlabs-ai/headroom (Apache-2.0, 82.9k stars) intercepts tool outputs, logs, files, and retrieval chunks before LLM ingestion, applying semantic and structural compression so only high-signal tokens enter the prompt.",
+    rule_snippet: `# Pre-LLM Tool, Log & RAG Compression Layer (headroomlabs-ai/headroom)
+1. Deploy headroom from https://github.com/headroomlabs-ai/headroom (Apache-2.0) between your agent harness and model endpoint.
+2. Enable pre-LLM compression policies for verbose tool outputs, stack logs, large source reads, and overlapping RAG chunks.
+3. Keep raw full payloads in local inspection logs so the agent can pull exact verbatim slices on demand without carrying raw bloat on every turn.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/headroomlabs-ai/headroom (Apache-2.0, 82.9k stars: compresses tool outputs, logs, files, and RAG chunks before reaching the LLM).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 95,
+    copies_count: 268,
+    created_at: "2027-01-01T12:02:00Z",
+  },
+  {
+    slug: "code-review-graph-local-mcp-cli-targeted-slices",
+    title: "tirth8205/code-review-graph: Local-First Code Intelligence Graph for MCP & CLI",
+    tagline:
+      "Serve a local-first code intelligence graph over MCP and CLI so agents read targeted dependency slices instead of whole repositories.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 74,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 676000,
+    cache_hit_gain_pct: 26,
+    mechanism:
+      "During code review and cross-module refactors, agents routinely read dozens of tangential files to trace callers, definitions, and blast radius. tirth8205/code-review-graph (MIT, 33.3k stars) builds a local-first code intelligence graph exposed via MCP and CLI so agents query exact impact subgraphs and read only minimal targeted slices.",
+    rule_snippet: `# Local-First Code Intelligence Graph (tirth8205/code-review-graph)
+1. Install code-review-graph from https://github.com/tirth8205/code-review-graph (MIT) and index the repository locally.
+2. Connect its MCP server or CLI commands so code-review and refactor agents query callers, callees, and blast-radius slices first.
+3. Restrict full-file reads to symbols explicitly surfaced by the graph query to avoid redundant directory scans.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/tirth8205/code-review-graph (MIT, 33.3k stars: local-first code intelligence graph for MCP and CLI so agents read targeted slices).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 93,
+    copies_count: 245,
+    created_at: "2027-01-01T12:03:00Z",
+  },
+  {
+    slug: "ibm-mcp-context-forge-ai-gateway-registry-proxy",
+    title: "IBM/mcp-context-forge: Unified AI Gateway, Registry & Proxy for MCP, A2A & REST/gRPC",
+    tagline:
+      "Consolidate scattered MCP, A2A, and REST/gRPC tools behind one AI gateway and virtual registry to prune unused tool schemas per workspace.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 62,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 912000,
+    cache_hit_gain_pct: 22,
+    mechanism:
+      "Wiring separate MCP servers, agent-to-agent endpoints, and internal REST/gRPC APIs directly into every agent client duplicates tool schemas and bloats the static prompt prefix. IBM/mcp-context-forge (Apache-2.0, 5.1k stars) provides an open-source AI gateway, registry, and proxy fronting MCP, A2A, and REST/gRPC services so each agent profile receives only a minimal curated virtual toolset.",
+    rule_snippet: `# Unified MCP, A2A & REST/gRPC Gateway (IBM/mcp-context-forge)
+1. Stand up IBM/mcp-context-forge from https://github.com/IBM/mcp-context-forge (Apache-2.0) to register MCP servers, A2A agents, and REST/gRPC APIs in one catalog.
+2. Expose task-scoped virtual server endpoints per workflow (coding, data, ops) instead of attaching all tools globally to every agent session.
+3. Enforce gateway-level rate limits, observability, and schema governance without duplicating tool definitions across clients.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/IBM/mcp-context-forge (Apache-2.0, 5.1k stars: AI Gateway, registry, and proxy fronting MCP, A2A, and REST/gRPC APIs).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 90,
+    copies_count: 212,
+    created_at: "2027-01-01T12:04:00Z",
+  },
+  {
+    slug: "ovg-kvcached-virtualized-elastic-kv-cache",
+    title: "ovg-project/kvcached: Virtualized Elastic KV Cache for Dynamic Multi-Tenant GPU Sharing",
+    tagline:
+      "Virtualize GPU KV-cache memory elastically across co-located LLM engines so multi-tenant local serving avoids static VRAM fragmentation.",
+    category: "cache-pinning",
+    tools: ["multi-agent", "codex", "claude-code", "antigravity"],
+    reduction_pct: 70,
+    before_tokens_50t: 3200000,
+    after_tokens_50t: 960000,
+    cache_hit_gain_pct: 58,
+    mechanism:
+      "Static pre-allocation of KV-cache slabs forces multi-model local GPU setups to reserve idle VRAM per engine, shrinking active prefix caches and triggering cloud fallback during parallel agent bursts. ovg-project/kvcached (Apache-2.0, 2k stars) introduces a virtualized elastic KV cache that dynamically grows and shrinks physical GPU pages across co-located LLM engines on demand.",
+    rule_snippet: `# Virtualized Elastic KV Cache for GPU Sharing (ovg-project/kvcached)
+1. Integrate kvcached from https://github.com/ovg-project/kvcached (Apache-2.0) into multi-tenant or multi-model local LLM GPU deployments.
+2. Replace static worst-case KV-cache VRAM reservations with elastic on-demand page allocation shared across active inference workers.
+3. Preserve hot prefix blocks during idle periods while instantaneously reclaiming pages when a sibling coding or verification model spikes.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/ovg-project/kvcached (Apache-2.0, 2k stars: Virtualized Elastic KV Cache for dynamic GPU sharing and multi-tenant LLM serving).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 89,
+    copies_count: 198,
+    created_at: "2027-01-01T12:05:00Z",
+  },
+  {
+    slug: "wici-inferssd-moe-ssd-streaming-llamacpp",
+    title: "wici-ai/inferssd: Stream Oversized MoE Experts Directly from SSD on llama.cpp",
+    tagline:
+      "Stream sparse Mixture-of-Experts layers larger than system RAM and GPU VRAM directly from NVMe SSD inside llama.cpp.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 78,
+    before_tokens_50t: 3400000,
+    after_tokens_50t: 748000,
+    cache_hit_gain_pct: 18,
+    mechanism:
+      "Frontier-class open-weight Mixture-of-Experts models often exceed both GPU VRAM and host DRAM on developer workstations, pushing teams back to paid cloud APIs for long batch jobs. wici-ai/inferssd (Apache-2.0, 1.1k stars) extends llama.cpp to stream only the active MoE experts directly from fast NVMe SSD, unlocking local zero-marginal-cost execution of giant sparse models.",
+    rule_snippet: `# Direct SSD MoE Expert Streaming on llama.cpp (wici-ai/inferssd)
+1. Build inferssd from https://github.com/wici-ai/inferssd (Apache-2.0) on a workstation equipped with fast NVMe SSD storage.
+2. Keep shared attention layers, embeddings, and KV cache resident in VRAM/RAM while streaming sparse MoE expert blocks directly from SSD.
+3. Route offline refactors, bulk test generation, and background code audits to the local MoE server to save paid frontier cloud quota.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/wici-ai/inferssd (Apache-2.0, 1.1k stars: stream MoE experts larger than RAM/VRAM directly from SSD on llama.cpp).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 88,
+    copies_count: 194,
+    created_at: "2027-01-01T12:06:00Z",
+  },
+  {
+    slug: "claude-code-usage-bar-statusline-cache-tracker",
+    title: "leeguooooo/claude-code-usage-bar: StatusLine for 5h/7d Rate Limits & Prompt-Cache Hits",
+    tagline:
+      "Monitor live 5-hour and 7-day rate limits, reset countdowns, and prompt-cache hit rates directly in your Claude Code statusLine.",
+    category: "reset-automation",
+    tools: ["claude-code"],
+    reduction_pct: 52,
+    before_tokens_50t: 2100000,
+    after_tokens_50t: 1008000,
+    cache_hit_gain_pct: 38,
+    mechanism:
+      "Running blind inside long Claude Code sessions hides silent prompt-cache drops and causes either unexpected mid-task 5-hour lockouts or wasted unspent quota at window reset. leeguooooo/claude-code-usage-bar (MIT, 397 stars) renders a compact statusLine displaying 5h/7d utilization bars, exact reset countdowns, and live prompt-cache hit percentages so you spot cache breaks and pace work immediately.",
+    rule_snippet: `# Live 5h/7d Rate-Limit & Cache StatusLine (leeguooooo/claude-code-usage-bar)
+1. Install claude-code-usage-bar from https://github.com/leeguooooo/claude-code-usage-bar (MIT) and wire it into your Claude Code statusLine config.
+2. Watch the live prompt-cache hit percentage after editing hooks, MCP configs, or system rules; investigate immediately if hit rate drops below 80%.
+3. Use the 5h and 7d reset countdowns to schedule heavy test-generation or doc-audit sweeps right before unused quota expires.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/leeguooooo/claude-code-usage-bar (MIT, 397 stars: Claude Code statusLine tracking 5h/7d rate limits, reset countdowns, and prompt-cache hit rates).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 185,
+    created_at: "2027-01-01T12:07:00Z",
+  },
+  {
+    slug: "ghuntley-underclass-session-pinned-pooling-proxy",
+    title: "ghuntley/underclass: OpenAI-Compatible Pooling Proxy Pinning Sessions & Warm Caches",
+    tagline:
+      "Pin active coding sessions to sticky upstream routes so KV prompt caches stay warm while cooling rate-limited quota windows.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 66,
+    before_tokens_50t: 2900000,
+    after_tokens_50t: 986000,
+    cache_hit_gain_pct: 62,
+    mechanism:
+      "Naive round-robin load balancing across multiple API keys or upstream routes destroys provider-side KV prefix caching on every single turn, multiplying billed input tokens by 5x-10x. ghuntley/underclass (MIT, 334 stars) is an OpenAI-compatible pooling proxy that pins each active session to a sticky upstream backend to keep prompt caches warm while letting saturated quota pools cool cleanly.",
+    rule_snippet: `# Session-Pinned Cache-Warming Pooling Proxy (ghuntley/underclass)
+1. Deploy underclass from https://github.com/ghuntley/underclass (MIT) as your local OpenAI-compatible routing proxy for multi-endpoint coding setups.
+2. Enable session-sticky pinning so consecutive turns of a long agent thread always hit the same warm KV prefix cache.
+3. Configure cooldown windows so only new sessions or exhausted routes rotate to fresh upstream capacity without thrashing active caches.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/ghuntley/underclass (MIT, 334 stars: OpenAI-compatible pooling proxy pinning sessions to keep prompt caches warm while cooling quota limits).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 85,
+    copies_count: 179,
+    created_at: "2027-01-01T12:08:00Z",
+  },
+  {
+    slug: "lightseekorg-torchspec-pytorch-speculative-draft",
+    title: "lightseekorg/TorchSpec: PyTorch-Native Library for Speculative Decoding Draft Models",
+    tagline:
+      "Train domain-aligned speculative decoding draft models natively in PyTorch to speed up lossless local coding inference.",
+    category: "model-routing",
+    tools: ["multi-agent", "codex", "claude-code", "antigravity"],
+    reduction_pct: 68,
+    before_tokens_50t: 2800000,
+    after_tokens_50t: 896000,
+    cache_hit_gain_pct: 14,
+    mechanism:
+      "Generic off-the-shelf draft models suffer low token acceptance rates on specialized codebases, limiting local speculative decoding speedups and pushing impatient developers back to paid cloud APIs. lightseekorg/TorchSpec (MIT, 292 stars) provides a clean PyTorch-native library for training lightweight speculative draft heads and models tailored to your target distribution with mathematically lossless verification.",
+    rule_snippet: `# PyTorch-Native Speculative Draft Training (lightseekorg/TorchSpec)
+1. Clone TorchSpec from https://github.com/lightseekorg/TorchSpec (MIT) to train lightweight speculative decoding draft models in standard PyTorch.
+2. Distill a repo-specific or language-specific draft model on your target coding distribution to maximize mean accepted tokens per verification step.
+3. Pair the trained draft model with your local serving engine so high-throughput local coding loops replace paid cloud generation.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/lightseekorg/TorchSpec (MIT, 292 stars: PyTorch-native library for training speculative decoding draft models).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 168,
+    created_at: "2027-01-01T12:09:00Z",
+  },
+  {
+    slug: "morrowmake-fitq-trellis-quant-cuda-rocm-metal",
+    title: "Morrowmake/fitq: FITQ 2.0 Trellis Weight Format (0.5-8 bpw) for CUDA, ROCm & Metal",
+    tagline:
+      "Compress local coding models down to 0.5-8 bits per weight with FITQ 2.0 trellis quantization and native CUDA, ROCm, and Metal kernels.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 76,
+    before_tokens_50t: 3300000,
+    after_tokens_50t: 792000,
+    cache_hit_gain_pct: 16,
+    mechanism:
+      "Standard uniform 4-bit quantization degrades rapidly below 3 bpw, forcing local users to drop to smaller, weaker models or pay cloud token rates. Morrowmake/fitq (Apache-2.0, 262 stars) implements the FITQ 2.0 trellis weight format across 0.5 to 8 bits per weight with cross-vendor CUDA, ROCm, and Metal kernels, preserving strong coding perplexity while freeing VRAM for longer KV caches.",
+    rule_snippet: `# FITQ 2.0 Cross-Vendor Trellis Quantization (Morrowmake/fitq)
+1. Install fitq from https://github.com/Morrowmake/fitq (Apache-2.0) on NVIDIA CUDA, AMD ROCm, or Apple Metal workstations.
+2. Quantize or load FITQ 2.0 trellis checkpoints (2.0-4.0 bpw sweet spot) to fit larger reasoning models into existing GPU VRAM.
+3. Reinvest the freed VRAM directly into larger local KV-cache context windows so multi-turn coding threads stay local instead of spilling to cloud APIs.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/Morrowmake/fitq (Apache-2.0, 262 stars: FITQ 2.0 trellis weight format 0.5-8 bpw with CUDA, ROCm, and Metal kernels).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 171,
+    created_at: "2027-01-01T12:10:00Z",
+  },
+  {
+    slug: "novitalabs-pegaflow-kv-offload-ssd-rdma-sharing",
+    title: "novitalabs/pegaflow: KV Cache Storage with GPU Offloading, SSD Caching & RDMA Sharing",
+    tagline:
+      "Tier KV caches across GPU HBM, host DRAM, NVMe SSD, and cross-node RDMA so multi-agent fleets reuse prefilled prefixes at wire speed.",
+    category: "cache-pinning",
+    tools: ["multi-agent", "codex", "claude-code", "antigravity"],
+    reduction_pct: 74,
+    before_tokens_50t: 3500000,
+    after_tokens_50t: 910000,
+    cache_hit_gain_pct: 68,
+    mechanism:
+      "In multi-node or multi-agent coding clusters, evicting a 100k-token repository prefix from GPU VRAM forces expensive full prefill recomputation whenever another worker touches the same branch. novitalabs/pegaflow (Apache-2.0, 230 stars) builds a dedicated KV-cache storage tier combining GPU offloading, NVMe SSD persistence, and cross-node RDMA sharing so prefilled context blocks move across workers without recomputing attention.",
+    rule_snippet: `# Tiered GPU/SSD/RDMA KV Cache Storage (novitalabs/pegaflow)
+1. Deploy pegaflow from https://github.com/novitalabs/pegaflow (Apache-2.0) alongside your local or cluster LLM inference engines.
+2. Configure tiered KV offloading (VRAM -> DRAM -> NVMe SSD) so paused agent sessions survive eviction without full prefill replay.
+3. Enable cross-node RDMA KV sharing when running parallel subagent swarms against the same repository prefix.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/novitalabs/pegaflow (Apache-2.0, 230 stars: KV cache storage with GPU offloading, SSD caching, and cross-node RDMA sharing).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 83,
+    copies_count: 166,
+    created_at: "2027-01-01T12:11:00Z",
+  },
+  {
+    slug: "hystax-optscale-kompressor-cache-safe-compression",
+    title: "hystax/optscale-kompressor: Cut Codex & Claude Code API Bills 20%+ Without Cache Busts",
+    tagline:
+      "Trim redundant prompt bloat in Codex and Claude Code traffic by 20%+ while strictly preserving the cached prefix hash.",
+    category: "cache-pinning",
+    tools: ["codex", "claude-code", "cursor", "multi-agent"],
+    reduction_pct: 30,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 1680000,
+    cache_hit_gain_pct: 44,
+    mechanism:
+      "Many naive prompt compressors rewrite earlier conversation turns on every request, accidentally invalidating the provider KV prefix cache and increasing total API spend instead of lowering it. hystax/optscale-kompressor (MIT, 106 stars) specifically targets Codex and Claude Code traffic with cache-prefix-aware compression that trims uncached tail bloat while leaving the cached prefix byte-identical, cutting API bills 20%+.",
+    rule_snippet: `# Cache-Safe API Proxy Compression (hystax/optscale-kompressor)
+1. Install optscale-kompressor from https://github.com/hystax/optscale-kompressor (MIT) in front of Codex or Claude Code API traffic.
+2. Enforce prefix-immutability mode so only newly appended uncached turns and noisy tool tails are compressed.
+3. Audit before/after cache-read ratio alongside total billed tokens to confirm net cost drops without cache-miss regressions.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/hystax/optscale-kompressor (MIT, 106 stars: cuts Codex and Claude Code API bills 20%+ without invalidating prompt prefix cache).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 162,
+    created_at: "2027-01-01T12:12:00Z",
+  },
+  {
+    slug: "helasaoudi-llm-inspector-vram-quant-htop",
+    title: "helasaoudi/llm-inspector: htop for LLM Inference Showing Per-GB VRAM & Quant Savings",
+    tagline:
+      "Inspect exact per-GB VRAM allocation, KV-cache overhead, and real quantization memory savings in an htop-style terminal dashboard.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 55,
+    before_tokens_50t: 2200000,
+    after_tokens_50t: 990000,
+    cache_hit_gain_pct: 22,
+    mechanism:
+      "Misconfigured local LLM servers routinely waste gigabytes of VRAM on oversized activation buffers or suboptimal quantization splits, triggering OOM crashes or forced CPU offload that push developers back to cloud tokens. helasaoudi/llm-inspector (MIT, 80 stars) acts as an htop for LLM inference, breaking down exact per-GB VRAM allocation and real quantization savings so you right-size context length and KV cache cleanly.",
+    rule_snippet: `# Per-GB VRAM & Quantization Inspector (helasaoudi/llm-inspector)
+1. Run llm-inspector from https://github.com/helasaoudi/llm-inspector (MIT) while loading local coding models to audit exact per-GB VRAM splits.
+2. Compare actual weights, KV-cache, and activation memory across quantization tiers before locking in max context length.
+3. Tune batch slots and KV quantization using measured headroom so local inference stays 100% GPU-resident without cloud fallback.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/helasaoudi/llm-inspector (MIT, 80 stars: htop for LLM inference inspecting per-GB VRAM allocation and real quantization savings).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 81,
+    copies_count: 158,
+    created_at: "2027-01-01T12:13:00Z",
+  },
+  {
+    slug: "rossoctl-context-guru-coding-agent-context-layer",
+    title: "rossoctl/context-guru: Context Optimization Layer Lowering Agent Token Spend & Latency",
+    tagline:
+      "Insert a context optimization layer into AI coding agents to prune redundant context blocks and lower both token spend and latency.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 64,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 936000,
+    cache_hit_gain_pct: 30,
+    mechanism:
+      "Long coding threads accumulate stale file snapshots, superseded diffs, and low-relevance search snippets that slow time-to-first-token and inflate every billing cycle. rossoctl/context-guru (Apache-2.0, 79 stars) operates as a dedicated context optimization layer for AI coding agents, shaping and deduplicating active context payloads to cut token spend and response latency simultaneously.",
+    rule_snippet: `# Coding-Agent Context Optimization Layer (rossoctl/context-guru)
+1. Integrate context-guru from https://github.com/rossoctl/context-guru (Apache-2.0) into your AI coding agent pipeline.
+2. Deduplicate repeated file reads and prune superseded diff blocks before each prompt dispatch.
+3. Track both token reduction and time-to-first-token latency improvements across 30+ turn feature branches.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/rossoctl/context-guru (Apache-2.0, 79 stars: context optimization layer for AI coding agents lowering token spend and latency).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 151,
+    created_at: "2027-01-01T12:14:00Z",
+  },
+  {
+    slug: "tejachavali-prefixwise-prompt-cache-miss-ledger",
+    title: "tejachavali/prefixwise: Model-Agnostic Prompt-Cache Miss Ledger & Fix Verifier",
+    tagline:
+      "Diagnose exact prompt-cache miss boundaries across any model provider, price every miss in dollars, and verify fixes automatically.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 62,
+    before_tokens_50t: 2700000,
+    after_tokens_50t: 1026000,
+    cache_hit_gain_pct: 56,
+    mechanism:
+      "A single unstable tool-schema ordering change or injected timestamp silently turns a 90% cache-hit workflow into full-price uncached prefill across every provider. tejachavali/prefixwise (MIT, 41 stars) maintains a model-agnostic prompt-cache ledger that pinpoints the exact byte/token offset where prefixes diverge, prices each cache miss, and verifies that your patch restores high cache hit rates.",
+    rule_snippet: `# Model-Agnostic Prompt-Cache Miss Ledger (tejachavali/prefixwise)
+1. Connect prefixwise from https://github.com/tejachavali/prefixwise (MIT) to inspect multi-turn request prefixes across Anthropic, OpenAI, and Gemini sessions.
+2. Review the priced miss ledger to locate the exact token boundary where dynamic headers, tool schemas, or volatile metadata broke prefix stability.
+3. Re-run prefixwise verification after fixing the root cause to confirm cache-read ratio stays locked above 85%.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/tejachavali/prefixwise (MIT, 41 stars: model-agnostic ledger diagnosing prompt-cache misses, pricing each miss, and verifying fixes).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 149,
+    created_at: "2027-01-01T12:15:00Z",
+  },
+  {
+    slug: "meta-stone-meta-infer-pcie-long-context-engine",
+    title: "Meta-Stone-AI/Meta-Infer: Hardware-Aware Long-Context LLM Engine on PCIe GPUs",
+    tagline:
+      "Run long-context LLM inference efficiently on standard PCIe GPUs using hardware-aware low-bit compute kernels.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 74,
+    before_tokens_50t: 3200000,
+    after_tokens_50t: 832000,
+    cache_hit_gain_pct: 20,
+    mechanism:
+      "Commodity multi-GPU workstations connected over PCIe (without NVLink) stall badly on long-context attention and tensor-parallel communication, making local repository-scale agents impractical. Meta-Stone-AI/Meta-Infer (Apache-2.0, 31 stars) pairs hardware-aware scheduling with low-bit compute kernels engineered specifically for PCIe GPUs so long-context agent sessions stay local at zero per-token cloud cost.",
+    rule_snippet: `# PCIe GPU Long-Context Inference Engine (Meta-Stone-AI/Meta-Infer)
+1. Deploy Meta-Infer from https://github.com/Meta-Stone-AI/Meta-Infer (Apache-2.0) on consumer or workstation PCIe GPU rigs.
+2. Enable its low-bit compute and hardware-aware long-context scheduling to minimize PCIe synchronization bottlenecks.
+3. Offload high-context repository reviews and multi-file analysis to the local PCIe server to preserve paid frontier quota.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/Meta-Stone-AI/Meta-Infer (Apache-2.0, 31 stars: hardware-aware long-context LLM inference engine on PCIe GPUs with low-bit compute).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 79,
+    copies_count: 145,
+    created_at: "2027-01-01T12:16:00Z",
+  },
+  {
+    slug: "xukp20-agy-lens-antigravity-telemetry-sidecar",
+    title: "xukp20/agy-lens: Local-First Antigravity Telemetry Sidecar & Prompt-Cache Observatory",
+    tagline:
+      "Monitor Antigravity Desktop sessions with a local-first telemetry sidecar featuring a live context gauge and prompt-cache observatory.",
+    category: "reset-automation",
+    tools: ["antigravity", "multi-agent"],
+    reduction_pct: 56,
+    before_tokens_50t: 2300000,
+    after_tokens_50t: 1012000,
+    cache_hit_gain_pct: 46,
+    mechanism:
+      "Multi-agent Antigravity sessions can quietly accumulate large tool outputs or experience prefix cache drops across subagent turns without surfacing per-turn economics. xukp20/agy-lens (MIT, 24 stars) runs as a local-first telemetry sidecar for Antigravity Desktop, giving you a real-time context fill gauge and prompt-cache hit observatory so you compact or branch at the exact optimal threshold.",
+    rule_snippet: `# Local-First Antigravity Telemetry Sidecar (xukp20/agy-lens)
+1. Install agy-lens from https://github.com/xukp20/agy-lens (MIT) alongside Antigravity Desktop with zero external telemetry upload.
+2. Watch the live context fill gauge and trigger clean session handoffs before hitting high-cost context cliffs.
+3. Use the prompt-cache observatory to verify that AGENTS.md edits, skill loads, and tool calls preserve high prefix reuse.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/xukp20/agy-lens (MIT, 24 stars: local-first Antigravity Desktop telemetry sidecar with live context gauge and prompt-cache observatory).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 79,
+    copies_count: 144,
+    created_at: "2027-01-01T12:17:00Z",
+  },
+  {
+    slug: "altena-works-kumiko-runtime-polar-lattice-quant",
+    title: "Altena-Works/kumiko-runtime: Cross-GPU Runtime for Polar-Coded Lattice Quant (1.5-8 bpw)",
+    tagline:
+      "Run Polar-Coded Lattice Quantized weights from 1.5 to 8.0 bpw across heterogeneous GPUs to unlock stronger local coding models.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 74,
+    before_tokens_50t: 3100000,
+    after_tokens_50t: 806000,
+    cache_hit_gain_pct: 15,
+    mechanism:
+      "Ultra-low-bit scalar quantization destroys coding accuracy on syntax-sensitive refactors, forcing developers onto expensive cloud endpoints when VRAM is tight. Altena-Works/kumiko-runtime (MIT, 13 stars) provides a cross-GPU inference runtime for Polar-Coded Lattice Quantization spanning 1.5 to 8.0 bits per weight, retaining sharper weight fidelity per bit so larger local models fit comfortably on consumer GPUs.",
+    rule_snippet: `# Polar-Coded Lattice Quantization Runtime (Altena-Works/kumiko-runtime)
+1. Build kumiko-runtime from https://github.com/Altena-Works/kumiko-runtime (MIT) for your local GPU backend.
+2. Load Polar-Coded Lattice Quantized checkpoints (1.5-8.0 bpw) matched to your available VRAM and accuracy target.
+3. Route routine code generation, unit-test drafting, and lint-fix loops locally while saving frontier cloud tokens for architecture and final review.`,
+    verification_note:
+      "Verified Jan 1, 2027 via https://github.com/Altena-Works/kumiko-runtime (MIT, 13 stars: cross-GPU inference runtime for Polar-Coded Lattice Quantization 1.5-8.0 bpw).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 78,
+    copies_count: 138,
+    created_at: "2027-01-01T12:18:00Z",
+  },
+  {
+    slug: "azakhary-unmotor-engineless-gamedev-mega-skill",
+    title: "azakhary/unmotor: Engine-Less OSS Game-Dev Mega-Skill Routing Agents to Free Tools",
+    tagline:
+      "Route coding agents across tested free CLI and code-first game-dev tools instead of burning tokens wrestling proprietary engine editors.",
+    category: "parallel-batching",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 62,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 950000,
+    cache_hit_gain_pct: 24,
+    mechanism:
+      "Coding agents waste enormous token budgets trying to manipulate GUI-heavy proprietary game engine scene files, binary prefabs, and opaque project metadata. azakhary/unmotor (MIT, https://unmotor.dev) packages an engine-less open-source game-dev mega-skill that routes agents deterministically across tested free code-first libraries, asset pipelines, and headless build verifiers.",
+    rule_snippet: `# Engine-Less OSS Game-Dev Mega-Skill (azakhary/unmotor)
+1. Install or reference the unmotor mega-skill from https://github.com/azakhary/unmotor (MIT, docs at https://unmotor.dev).
+2. Route 2D/3D game prototypes and expiring-quota game-dev bounties through its tested free CLI and code-first toolchains instead of GUI-bound engine editors.
+3. Pair deterministic asset generation and automated headless smoke checks to ship playable builds in a single bounded quota sprint.`,
+    verification_note:
+      "Verified Jan 1, 2027 via bookmark: https://unmotor.dev and https://github.com/azakhary/unmotor (MIT: engine-less OSS game-dev mega-skill routing coding agents across tested free tools).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 164,
+    created_at: "2027-01-01T12:19:00Z",
+  },
 ];
 
 export const SEED_BOUNTIES: EcosystemBounty[] = [
