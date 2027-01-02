@@ -158,9 +158,9 @@ async function runSuite(): Promise<void> {
 
   let passedGroups = 0;
 
-  // GROUP 1: All 162 seed playbooks math & snippets
+  // GROUP 1: All 183 seed playbooks math & snippets
   {
-    assert(SEED_PLAYBOOKS.length === 162, `Expected 162 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
+    assert(SEED_PLAYBOOKS.length === 183, `Expected 183 seed playbooks, got ${SEED_PLAYBOOKS.length}`);
     const seenSlugs = new Set<string>();
     for (const pb of SEED_PLAYBOOKS) {
       assert(!seenSlugs.has(pb.slug), `Duplicate playbook slug: ${pb.slug}`);
@@ -289,11 +289,32 @@ async function runSuite(): Promise<void> {
       "xukp20-agy-lens-antigravity-telemetry-sidecar",
       "altena-works-kumiko-runtime-polar-lattice-quant",
       "azakhary-unmotor-engineless-gamedev-mega-skill",
+      "graphify-labs-graphify-local-ast-knowledge-graph",
+      "farion1231-cc-switch-rust-multi-harness-manager",
+      "justvugg-colibri-hierarchical-c-moe-engine",
+      "jundot-omlx-apple-silicon-mlx-ssd-cache-server",
+      "maximhq-bifrost-go-llm-mcp-gateway-code-mode",
+      "samanhappy-mcphub-self-hosted-mcp-control-plane",
+      "helldez-bigmoeonedge-lossless-llamacpp-streaming",
+      "karanb192-awesome-claude-code-mods-audited-index",
+      "zach0028-oxil-rust-metal4-zero-cold-start-engine",
+      "btsouth-toolport-rust-agent-audit-mcp-gateway",
+      "rodolfonavarro-token-meter-preflight-cost-cli",
+      "farrashaykar-anywheremcp-rust-scoped-mcp-gateway",
+      "ashanpicture-narrowband-stdio-mcp-schema-slimmer",
+      "catonooka-nefon-exl3-4bpw-cuda-photon-dfly2",
+      "zackruce-antigravity-token-guard-5layer-cache",
+      "raysnows-dsh-live-compact-x-prefix-safe-compaction",
+      "vihaanj4ck-vexel-cache-safe-proxy-spam-sweeper",
+      "campfireshuffle-pi-siesta-pre-ttl-idle-compaction",
+      "cloudflare-computer-durable-object-agent-workspace",
+      "google-gemini-api-cli-multimodal-deep-research",
+      "poteto-hardware-limits-hot-path-perf-prompt",
     ]) {
       assert(seenSlugs.has(requiredSlug), `Missing required playbook slug: ${requiredSlug}`);
     }
     passedGroups++;
-    console.log("PASS [01/12] All 162 seed playbooks math, snippets, and verifier compliance");
+    console.log("PASS [01/12] All 183 seed playbooks math, snippets, and verifier compliance");
   }
 
   // GROUP 2: All 18 seed bounties across all 7 platforms & 3 budget tiers

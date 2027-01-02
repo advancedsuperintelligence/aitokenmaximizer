@@ -4095,6 +4095,531 @@ When reporting back to a parent coordinator or workflow stage:
     copies_count: 164,
     created_at: "2027-01-01T12:19:00Z",
   },
+  {
+    slug: "graphify-labs-graphify-local-ast-knowledge-graph",
+    title: "Graphify-Labs/graphify: Deterministic Local AST Knowledge-Graph Skill",
+    tagline:
+      "Query a deterministic local AST knowledge graph instead of burning 70%+ of context on blind multi-file reads and recursive grep.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 76,
+    before_tokens_50t: 3100000,
+    after_tokens_50t: 744000,
+    cache_hit_gain_pct: 32,
+    mechanism:
+      "Exploratory coding turns routinely burn tens of thousands of input tokens reading unrelated files to reconstruct call graphs, symbol ownership, and module boundaries. Graphify-Labs/graphify (Apache-2.0, 168.5k stars) builds a deterministic local AST knowledge graph skill so agents resolve exact callers, callees, and impacted files before opening a single bounded slice.",
+    rule_snippet: `# Deterministic Local AST Knowledge-Graph Skill (Graphify-Labs/graphify)
+1. Install graphify from https://github.com/Graphify-Labs/graphify (Apache-2.0) and index your repository AST locally.
+2. Require coding agents to query the local knowledge graph for symbol definitions, call paths, and impact radius before calling file-read tools.
+3. Read only the exact AST-verified line ranges returned by graphify to eliminate blind directory traversal and repeated full-file dumps.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/Graphify-Labs/graphify (Apache-2.0, 168.5k stars: deterministic local AST knowledge-graph skill slashing blind file reads).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 96,
+    copies_count: 248,
+    created_at: "2027-01-02T16:01:00Z",
+  },
+  {
+    slug: "farion1231-cc-switch-rust-multi-harness-manager",
+    title: "farion1231/cc-switch: Cross-Platform Rust Multi-Harness Provider Manager",
+    tagline:
+      "Switch providers and quota pools across Claude Code, Codex, OpenCode, and DeepSeek Harness from one native Rust desktop assistant.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 58,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 1092000,
+    cache_hit_gain_pct: 26,
+    mechanism:
+      "Staying pinned to a single frontier provider during rate-limit cliffs or routine boilerplate tasks wastes expensive subscription quota and stalls long coding sessions. farion1231/cc-switch (MIT, 165.8k stars) is a cross-platform Rust desktop assistant that centrally manages provider endpoints, keys, and profiles across Claude Code, Codex, OpenCode, and DeepSeek Harness for instant cost-tier failover.",
+    rule_snippet: `# Cross-Platform Multi-Harness Provider Switcher (farion1231/cc-switch)
+1. Install cc-switch from https://github.com/farion1231/cc-switch (MIT) to unify provider profiles across Claude Code, Codex, OpenCode, and DeepSeek Harness.
+2. Configure a frontier profile for architecture/debugging and a low-cost or local profile for mechanical edits and test scaffolding.
+3. Switch active harness profiles cleanly between tasks without manually editing config files or leaking stale provider headers.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/farion1231/cc-switch (MIT, 165.8k stars: cross-platform Rust desktop assistant managing Claude Code, Codex, OpenCode, and DeepSeek Harness providers).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 95,
+    copies_count: 236,
+    created_at: "2027-01-02T16:02:00Z",
+  },
+  {
+    slug: "justvugg-colibri-hierarchical-c-moe-engine",
+    title: "JustVugg/colibri: Hierarchical C MoE Inference Engine Across GPU/RAM/NVMe",
+    tagline:
+      "Serve frontier MoE models locally across tiered GPU VRAM, system RAM, and NVMe storage with a lean hierarchical C engine.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 78,
+    before_tokens_50t: 3400000,
+    after_tokens_50t: 748000,
+    cache_hit_gain_pct: 20,
+    mechanism:
+      "Frontier sparse MoE checkpoints exceed single-workstation VRAM even though only a tiny fraction of expert weights activate per token. JustVugg/colibri (Apache-2.0, 58.2k stars) implements a hierarchical C inference engine that tiers hot experts in GPU VRAM, warm experts in host RAM, and cold experts on NVMe so local workstations run frontier MoE coding turns at zero marginal API cost.",
+    rule_snippet: `# Hierarchical GPU/RAM/NVMe C MoE Engine (JustVugg/colibri)
+1. Build colibri from https://github.com/JustVugg/colibri (Apache-2.0) on your multi-tier GPU + RAM + NVMe workstation.
+2. Pin shared attention layers and hot routing experts in VRAM while streaming cold MoE experts from RAM and NVMe.
+3. Route bulk repository analysis, refactoring drafts, and local test-fix iterations to colibri to preserve paid cloud token caps.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/JustVugg/colibri (Apache-2.0, 58.2k stars: hierarchical C inference engine for frontier MoE models across GPU, RAM, and NVMe).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 93,
+    copies_count: 214,
+    created_at: "2027-01-02T16:03:00Z",
+  },
+  {
+    slug: "jundot-omlx-apple-silicon-mlx-ssd-cache-server",
+    title: "jundot/omlx: Apple Silicon MLX Server with Continuous Batching & SSD KV Cache",
+    tagline:
+      "Run multi-agent local coding workloads on Apple Silicon with continuous batching and persistent SSD prompt/KV caching.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 75,
+    before_tokens_50t: 3200000,
+    after_tokens_50t: 800000,
+    cache_hit_gain_pct: 38,
+    mechanism:
+      "Vanilla single-stream local servers serialize parallel subagent calls and discard computed KV prefixes between sessions, forcing slow re-prefills that push developers back to paid cloud APIs. jundot/omlx (Apache-2.0, 26.7k stars) delivers an Apple Silicon MLX inference server with continuous batching and SSD-backed prefix caching so parallel coding agents stay fast and local.",
+    rule_snippet: `# Apple Silicon MLX Server with Continuous Batching & SSD Cache (jundot/omlx)
+1. Install and start oMLX from https://github.com/jundot/omlx (Apache-2.0) on your Apple Silicon Mac.
+2. Enable continuous batching and SSD KV prefix caching so parallel subagents share warm repository prefixes across turns.
+3. Point secondary coding scouts, lint-fix loops, and summarization agents at your local oMLX endpoint to slash paid cloud token burn.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/jundot/omlx (Apache-2.0, 26.7k stars: Apple Silicon MLX inference server with continuous batching and SSD caching).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 91,
+    copies_count: 198,
+    created_at: "2027-01-02T16:04:00Z",
+  },
+  {
+    slug: "maximhq-bifrost-go-llm-mcp-gateway-code-mode",
+    title: "maximhq/bifrost: Sub-200us Go LLM/MCP Gateway with Semantic Cache & Code Mode",
+    tagline:
+      "Enforce token budgets, semantic caching, and MCP Code Mode across all LLM and MCP traffic with under 200us Go gateway overhead.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 68,
+    before_tokens_50t: 2900000,
+    after_tokens_50t: 928000,
+    cache_hit_gain_pct: 48,
+    mechanism:
+      "Uncontrolled multi-agent fleets repeatedly invoke identical prompts and dump verbose MCP tool schemas into every request without hard budget guardrails. maximhq/bifrost (Apache-2.0, 10.8k stars) is a Go unified LLM and MCP gateway adding under 200 microseconds of overhead while providing semantic response caching, hard per-key token budgets, and MCP Code Mode to collapse multi-tool round trips.",
+    rule_snippet: `# Go Unified LLM & MCP Gateway with Code Mode (maximhq/bifrost)
+1. Deploy bifrost from https://github.com/maximhq/bifrost (Apache-2.0) as the unified gateway in front of your LLM providers and MCP servers.
+2. Enable semantic caching for repeated lookup/classification calls and set explicit per-agent token budgets to block runaway loops.
+3. Turn on MCP Code Mode so agents compose multi-step tool chains in code instead of burning full context round trips per tool call.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/maximhq/bifrost (Apache-2.0, 10.8k stars: Go unified LLM/MCP gateway with <200us overhead, semantic caching, budgets, and MCP Code Mode).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 89,
+    copies_count: 186,
+    created_at: "2027-01-02T16:05:00Z",
+  },
+  {
+    slug: "samanhappy-mcphub-self-hosted-mcp-control-plane",
+    title: "samanhappy/mcphub: Self-Hosted MCP Gateway & Multi-Server Fleet Control Plane",
+    tagline:
+      "Consolidate sprawling MCP servers behind one self-hosted control plane with scoped server groups so agents load only needed tools.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 62,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 950000,
+    cache_hit_gain_pct: 30,
+    mechanism:
+      "Attaching a dozen individual MCP servers directly to every IDE and CLI client inflates every prompt prefix with thousands of unused JSON schemas and creates inconsistent tool availability across agents. samanhappy/mcphub (Apache-2.0, 3k stars) runs a self-hosted MCP gateway and fleet control plane that groups servers into minimal task-scoped bundles.",
+    rule_snippet: `# Self-Hosted MCP Fleet Control Plane (samanhappy/mcphub)
+1. Deploy mcphub from https://github.com/samanhappy/mcphub (Apache-2.0) to centralize your multi-server MCP fleet.
+2. Partition tools into lean task-specific server groups (for example, coding-core vs docs-only) instead of exposing every MCP server globally.
+3. Point each agent workspace at its minimal mcphub group endpoint to trim static tool-schema tax on every turn.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/samanhappy/mcphub (Apache-2.0, 3k stars: self-hosted MCP gateway and control plane for multi-server MCP fleets).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 172,
+    created_at: "2027-01-02T16:06:00Z",
+  },
+  {
+    slug: "helldez-bigmoeonedge-lossless-llamacpp-streaming",
+    title: "Helldez/BigMoeOnEdge: Lossless Adaptive Streaming for RAM-Exceeding MoE on llama.cpp",
+    tagline:
+      "Run frontier MoE models larger than total system RAM on llama.cpp via lossless adaptive expert streaming instead of paying cloud API rates.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 76,
+    before_tokens_50t: 3300000,
+    after_tokens_50t: 792000,
+    cache_hit_gain_pct: 18,
+    mechanism:
+      "When a frontier MoE model slightly exceeds host RAM, naive mmap thrashing collapses decode speed and forces developers back to metered cloud endpoints. Helldez/BigMoeOnEdge (Apache-2.0, 1.7k stars) adds a lossless adaptive streaming optimizer on top of llama.cpp that schedules expert loads intelligently so oversized MoE models stay usable on edge workstations.",
+    rule_snippet: `# Lossless Adaptive MoE Streaming on llama.cpp (Helldez/BigMoeOnEdge)
+1. Install BigMoeOnEdge from https://github.com/Helldez/BigMoeOnEdge (Apache-2.0) alongside your llama.cpp setup.
+2. Enable lossless adaptive expert streaming when serving MoE checkpoints larger than available VRAM + RAM.
+3. Offload overnight refactoring, code review, and batch test generation to your local llama.cpp MoE endpoint at zero marginal token cost.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/Helldez/BigMoeOnEdge (Apache-2.0, 1.7k stars: lossless adaptive streaming optimizer running frontier MoE larger than RAM on llama.cpp).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 85,
+    copies_count: 168,
+    created_at: "2027-01-02T16:07:00Z",
+  },
+  {
+    slug: "karanb192-awesome-claude-code-mods-audited-index",
+    title: "karanb192/awesome-claude-code-mods: Permission-Audited Index of 10k+ Mods & Cache Warmers",
+    tagline:
+      "Adopt permission-audited Claude Code token meters, hooks, and prompt-cache warmers without risking supply-chain bloat or secret leaks.",
+    category: "reset-automation",
+    tools: ["claude-code", "multi-agent"],
+    reduction_pct: 54,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 1104000,
+    cache_hit_gain_pct: 42,
+    mechanism:
+      "Ad-hoc Claude Code plugins and hooks often inject noisy status payloads, request over-broad shell permissions, or silently break prefix caching. karanb192/awesome-claude-code-mods (CC0-1.0, 1.2k stars) curates a permission-audited catalog of 10,000+ Claude Code mods, token meters, and cache warmers so you can pick minimal, verified efficiency tooling.",
+    rule_snippet: `# Permission-Audited Claude Code Mods & Cache Warmers (karanb192/awesome-claude-code-mods)
+1. Browse https://github.com/karanb192/awesome-claude-code-mods (CC0-1.0) before installing third-party hooks, meters, or cache warmers.
+2. Filter specifically for audited low-permission token meters and cache-warming utilities that do not mutate static system prefixes.
+3. Audit your active hook list monthly and remove any mod that adds verbose stdout to turn context.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/karanb192/awesome-claude-code-mods (CC0-1.0, 1.2k stars: permission-audited index of 10,000+ Claude Code mods, meters, and cache warmers).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 84,
+    copies_count: 162,
+    created_at: "2027-01-02T16:08:00Z",
+  },
+  {
+    slug: "zach0028-oxil-rust-metal4-zero-cold-start-engine",
+    title: "zach0028/oxil: Pure Rust + Direct Metal 4 Zero-Cold-Start Engine (MLX/FITQ/GGUF v3)",
+    tagline:
+      "Eliminate local model cold-start lag on Apple Silicon with a pure Rust Direct Metal 4 engine supporting MLX, FITQ, and GGUF v3.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 74,
+    before_tokens_50t: 3100000,
+    after_tokens_50t: 806000,
+    cache_hit_gain_pct: 22,
+    mechanism:
+      "Multi-second Python runtime startup and weight-loading delays discourage developers from routing short, frequent agent calls to local models. zach0028/oxil (Apache-2.0, 406 stars) is a pure Rust + Direct Metal 4 inference engine engineered for zero-cold-start execution across MLX, FITQ, and GGUF v3 checkpoints so quick coding subtasks stay instant and free.",
+    rule_snippet: `# Pure Rust + Direct Metal 4 Zero-Cold-Start Engine (zach0028/oxil)
+1. Build oxil from https://github.com/zach0028/oxil (Apache-2.0) on Apple Silicon for native Rust + Direct Metal 4 inference.
+2. Load your preferred MLX, FITQ, or GGUF v3 coding checkpoint with zero-cold-start responsiveness.
+3. Route fast commit-message drafting, diff summarization, and unit-test boilerplate to oxil instead of burning frontier cloud tokens.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/zach0028/oxil (Apache-2.0, 406 stars: pure Rust + Direct Metal 4 zero-cold-start engine supporting MLX, FITQ, and GGUF v3).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 83,
+    copies_count: 158,
+    created_at: "2027-01-02T16:09:00Z",
+  },
+  {
+    slug: "btsouth-toolport-rust-agent-audit-mcp-gateway",
+    title: "btsouth/toolport: Cross-Agent Rust CLI & Local MCP Gateway for Config Drift & Token Audits",
+    tagline:
+      "Audit cross-agent configs, skill drift, and per-tool token usage while consolidating local MCP servers through one Rust CLI gateway.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 58,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 1050000,
+    cache_hit_gain_pct: 28,
+    mechanism:
+      "Developers running multiple coding agents accumulate drifted MCP configs, duplicate skill files, and forgotten background servers that silently tax every session. btsouth/toolport (MIT, 255 stars) pairs a cross-agent Rust CLI with a local MCP gateway to audit agent configs, catch skill drift, and expose token usage hotspots in one place.",
+    rule_snippet: `# Cross-Agent Config Drift & Local MCP Gateway (btsouth/toolport)
+1. Install toolport from https://github.com/btsouth/toolport (MIT) across your Claude Code, Codex, Cursor, and Antigravity workspaces.
+2. Run regular config and skill drift audits to eliminate duplicate MCP definitions and bloated global skill loads.
+3. Inspect toolport token usage reports weekly to prune low-value MCP servers from your hot coding profile.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/btsouth/toolport (MIT, 255 stars: cross-agent Rust CLI and local MCP gateway auditing agent configs, drift, skills, and token usage).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 82,
+    copies_count: 154,
+    created_at: "2027-01-02T16:10:00Z",
+  },
+  {
+    slug: "rodolfonavarro-token-meter-preflight-cost-cli",
+    title: "RodolfoNavarro4251/token-meter: Zero-Dep Preflight Token & Cost Estimator CLI",
+    tagline:
+      "Measure exact token counts and projected API costs across GPT, Claude, and Gemini from the terminal before dispatching large prompts.",
+    category: "reset-automation",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "web-chat"],
+    reduction_pct: 48,
+    before_tokens_50t: 2100000,
+    after_tokens_50t: 1092000,
+    cache_hit_gain_pct: 16,
+    mechanism:
+      "Blindly pasting large log files, JSON dumps, or diff bundles into an agent session triggers surprise context cliffs and unnecessary frontier model spend. RodolfoNavarro4251/token-meter (MIT, 139 stars) is a zero-dependency CLI that estimates token counts and dollar costs across GPT, Claude, and Gemini prior to dispatch so you trim payloads first.",
+    rule_snippet: `# Preflight Token & Cost Estimator CLI (RodolfoNavarro4251/token-meter)
+1. Install token-meter from https://github.com/RodolfoNavarro4251/token-meter (MIT) as a zero-dependency preflight CLI.
+2. Pipe candidate prompt bundles, logs, or context packs through token-meter to check GPT, Claude, and Gemini token/cost estimates before sending.
+3. Enforce a preflight cap (for example <=8k tokens per pasted artifact) and slice or summarize anything above threshold.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/RodolfoNavarro4251/token-meter (MIT, 139 stars: zero-dep CLI estimating token counts and API costs across GPT, Claude, and Gemini before sending).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 81,
+    copies_count: 150,
+    created_at: "2027-01-02T16:11:00Z",
+  },
+  {
+    slug: "farrashaykar-anywheremcp-rust-scoped-mcp-gateway",
+    title: "farrashaykar/AnywhereMCP: Rust Self-Hosted Scoped MCP Gateway with Approvals & Audit Logs",
+    tagline:
+      "Expose tightly scoped dev-machine MCP capabilities with explicit approvals and audit logs instead of broad high-noise toolsets.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 60,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 960000,
+    cache_hit_gain_pct: 24,
+    mechanism:
+      "Broad, unscoped MCP tool exposures both enlarge prompt-schema overhead and let runaway agent loops execute expensive or unintended remote commands. farrashaykar/AnywhereMCP (MIT, 118 stars) is a Rust self-hosted MCP gateway providing scoped dev-machine access, human-in-the-loop approvals, and full audit logs so agents only see authorized, minimal tools.",
+    rule_snippet: `# Scoped Rust Self-Hosted MCP Gateway (farrashaykar/AnywhereMCP)
+1. Deploy AnywhereMCP from https://github.com/farrashaykar/AnywhereMCP (MIT) to gate dev-machine MCP access for remote or local agents.
+2. Define minimal per-workspace tool scopes so each agent session loads only the exact tools required for its task.
+3. Require explicit approval gates on destructive or high-output commands and review audit logs to catch repetitive tool-call waste.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/farrashaykar/AnywhereMCP (MIT, 118 stars: Rust self-hosted MCP gateway with scoped dev-machine access, approvals, and audit logs).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 146,
+    created_at: "2027-01-02T16:12:00Z",
+  },
+  {
+    slug: "ashanpicture-narrowband-stdio-mcp-schema-slimmer",
+    title: "ashanpicture-hue/narrowband: Drop-In Stdio MCP Proxy Slimming Schemas & Bounding Responses",
+    tagline:
+      "Wrap any verbose stdio MCP server with a drop-in proxy that strips bloated tool schemas and bounds oversized responses before they hit context.",
+    category: "mcp-hygiene",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 66,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 884000,
+    cache_hit_gain_pct: 36,
+    mechanism:
+      "Third-party stdio MCP servers frequently ship verbose parameter descriptions and return multi-megabyte JSON payloads that immediately poison the conversation context window. ashanpicture-hue/narrowband (MIT, 67 stars) acts as a drop-in stdio MCP proxy that compacts bloated tool schemas on startup and caps oversized tool responses deterministically.",
+    rule_snippet: `# Drop-In Stdio MCP Schema & Response Proxy (ashanpicture-hue/narrowband)
+1. Install narrowband from https://github.com/ashanpicture-hue/narrowband (MIT) and wrap verbose stdio MCP server commands in your agent config.
+2. Enable schema slimming to cut static per-turn tool declaration tokens without changing tool signatures.
+3. Configure strict response byte/token bounds so oversized JSON dumps are truncated cleanly before polluting the KV cache.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/ashanpicture-hue/narrowband (MIT, 67 stars: drop-in stdio MCP proxy slimming bloated tool schemas and bounding oversized responses).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 144,
+    created_at: "2027-01-02T16:13:00Z",
+  },
+  {
+    slug: "catonooka-nefon-exl3-4bpw-cuda-photon-dfly2",
+    title: "catonooka/nefon: Standalone EXL3 4bpw CUDA Engine for Qwen4-35B-A3B on 24GB GPU",
+    tagline:
+      "Run Qwen4-35B-A3B on a single 24GB CUDA GPU with EXL3 4bpw weights, PHOTON prefill, and DFly2 speculative decoding.",
+    category: "model-routing",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 76,
+    before_tokens_50t: 3200000,
+    after_tokens_50t: 768000,
+    cache_hit_gain_pct: 22,
+    mechanism:
+      "A single 24GB consumer GPU can handle the vast majority of interactive coding turns if prefill latency and decode throughput stay snappy at high weight quality. catonooka/nefon (MIT, 51 stars) is a standalone EXL3 4bpw CUDA engine built for Qwen4-35B-A3B on 24GB GPUs, combining PHOTON fast prefill with DFly2 speculative decoding to replace paid cloud turns.",
+    rule_snippet: `# Standalone EXL3 4bpw CUDA Engine (catonooka/nefon)
+1. Build nefon from https://github.com/catonooka/nefon (MIT) on a 24GB CUDA GPU workstation.
+2. Serve Qwen4-35B-A3B EXL3 4bpw with PHOTON prefill and DFly2 speculative decoding enabled for high-throughput local coding.
+3. Route routine code generation, refactoring, and test-fix loops to nefon while reserving cloud frontier quota for hardest design steps.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/catonooka/nefon (MIT, 51 stars: standalone EXL3 4bpw CUDA engine for Qwen4-35B-A3B on 24GB GPU with PHOTON prefill and DFly2 spec decode).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 80,
+    copies_count: 142,
+    created_at: "2027-01-02T16:14:00Z",
+  },
+  {
+    slug: "zackruce-antigravity-token-guard-5layer-cache",
+    title: "zackruce/antigravity-token-guard: 5-Layer Zero-Quality-Loss Token & Cache Pipeline",
+    tagline:
+      "Apply a 5-layer zero-quality-loss token-saving and prompt-cache pipeline tuned specifically for Google Antigravity workspaces.",
+    category: "cache-pinning",
+    tools: ["antigravity", "multi-agent"],
+    reduction_pct: 68,
+    before_tokens_50t: 2800000,
+    after_tokens_50t: 896000,
+    cache_hit_gain_pct: 58,
+    mechanism:
+      "Multi-turn Google Antigravity sessions lose huge amounts of cached prefix value when workspace context, tool outputs, and instruction layers drift across turns without structured guardrails. zackruce/antigravity-token-guard (MIT, 46 stars) implements a 5-layer zero-quality-loss token-saving and prompt-cache preservation pipeline tailored to Antigravity.",
+    rule_snippet: `# 5-Layer Antigravity Token & Cache Pipeline (zackruce/antigravity-token-guard)
+1. Configure antigravity-token-guard from https://github.com/zackruce/antigravity-token-guard (MIT) in your Antigravity workspace.
+2. Enable all 5 zero-quality-loss layers: static prefix pinning, bounded tool output guards, redundant read deduplication, cache-safe turn hygiene, and session telemetry.
+3. Verify sustained prompt-cache hit rates across 30+ turn multi-agent coding runs without degrading reasoning accuracy.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/zackruce/antigravity-token-guard (MIT, 46 stars: 5-layer zero-quality-loss token-saving and prompt-cache pipeline for Google Antigravity).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 81,
+    copies_count: 148,
+    created_at: "2027-01-02T16:15:00Z",
+  },
+  {
+    slug: "raysnows-dsh-live-compact-x-prefix-safe-compaction",
+    title: "Raysnows/dsh-live-compact-x: Prefix-Cache-Friendly Live Compaction with Recallable History",
+    tagline:
+      "Compact long coding threads without busting the KV prefix cache while keeping pruned history searchable and recallable on demand.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 64,
+    before_tokens_50t: 2700000,
+    after_tokens_50t: 972000,
+    cache_hit_gain_pct: 54,
+    mechanism:
+      "Naive mid-session history rewrites invalidate the entire upstream prompt prefix cache and erase subtle earlier decisions, forcing expensive re-reads and re-prefills. Raysnows/dsh-live-compact-x (MIT, 13 stars) provides a prefix-cache-friendly live context compaction plugin that preserves cache boundaries while archiving compacted turns into searchable, recallable history.",
+    rule_snippet: `# Prefix-Cache-Friendly Live Compaction (Raysnows/dsh-live-compact-x)
+1. Install dsh-live-compact-x from https://github.com/Raysnows/dsh-live-compact-x (MIT) into your coding harness.
+2. Trigger cache-friendly live compaction at clean milestone boundaries so static prefix hashes remain warm.
+3. Recall exact prior error traces or design decisions from the searchable archive on demand instead of keeping raw logs pinned in active context.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/Raysnows/dsh-live-compact-x (MIT, 13 stars: prefix-cache-friendly live context compaction plugin with searchable/recallable history).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 79,
+    copies_count: 138,
+    created_at: "2027-01-02T16:16:00Z",
+  },
+  {
+    slug: "vihaanj4ck-vexel-cache-safe-proxy-spam-sweeper",
+    title: "vihaanj4ck/vexel: Cache-Safe Local Proxy for Cache-Break Detection & Terminal Spam Sweeping",
+    tagline:
+      "Catch prompt-cache breaks and runaway subagents in real time while sweeping noisy terminal spam to disk before it bloats context.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 66,
+    before_tokens_50t: 2800000,
+    after_tokens_50t: 952000,
+    cache_hit_gain_pct: 56,
+    mechanism:
+      "Silent prefix mutations, looping subagents, and 10,000-line test/build stdout dumps are the three fastest ways to burn an entire coding quota in minutes. vihaanj4ck/vexel (MIT, 6 stars) runs a cache-safe local proxy that detects prompt-cache breaks, flags runaway subagents, and sweeps verbose terminal spam to disk with concise pointers.",
+    rule_snippet: `# Cache-Safe Local Proxy & Terminal Spam Sweeper (vihaanj4ck/vexel)
+1. Route your coding agent traffic through vexel from https://github.com/vihaanj4ck/vexel (MIT).
+2. Monitor real-time prompt-cache break alerts and runaway subagent detectors to stop quota-burning loops immediately.
+3. Let vexel sweep oversized terminal logs to disk and return bounded file pointers + tail summaries to the model.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/vihaanj4ck/vexel (MIT, 6 stars: cache-safe local proxy detecting prompt-cache breaks, runaway subagents, and sweeping terminal spam to disk).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 79,
+    copies_count: 136,
+    created_at: "2027-01-02T16:17:00Z",
+  },
+  {
+    slug: "campfireshuffle-pi-siesta-pre-ttl-idle-compaction",
+    title: "campfireshuffle/pi-siesta: Pre-TTL Idle Compaction from Warm Prompt Cache",
+    tagline:
+      "Summarize idle coding sessions directly from the warm prompt cache right before cache TTL expiry so resuming costs 10x less.",
+    category: "cache-pinning",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 62,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 988000,
+    cache_hit_gain_pct: 60,
+    mechanism:
+      "Stepping away from a 120k-token session for 6 minutes lets the 5-minute prompt cache TTL expire, forcing the very next turn or manual compaction to pay 100% uncached prefill pricing. campfireshuffle/pi-siesta (MIT, 6 stars) triggers idle compaction right before TTL expiration so the summary reads cheaply from the still-warm cache.",
+    rule_snippet: `# Pre-TTL Warm-Cache Idle Compaction (campfireshuffle/pi-siesta)
+1. Install pi-siesta from https://github.com/campfireshuffle/pi-siesta (MIT) alongside your coding agent session runner.
+2. Set the idle compaction timer just inside your provider prompt-cache TTL window (for example at ~4m15s for a 5m TTL).
+3. When you return after a break, resume from the freshly compacted checkpoint instead of paying cold full-context prefill.`,
+    verification_note:
+      "Verified Jan 2, 2027 via https://github.com/campfireshuffle/pi-siesta (MIT, 6 stars: idle compaction summarizing directly from warm prompt cache right before TTL expiry).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 79,
+    copies_count: 135,
+    created_at: "2027-01-02T16:18:00Z",
+  },
+  {
+    slug: "cloudflare-computer-durable-object-agent-workspace",
+    title: "cloudflare/computer: Persistent Durable Object Workspace & Shell Backend for AI Agents",
+    tagline:
+      "Give AI agents a persistent Durable Object filesystem and shell via @cloudflare/computer instead of re-bootstrapping ephemeral sandboxes.",
+    category: "parallel-batching",
+    tools: ["claude-code", "codex", "antigravity", "multi-agent"],
+    reduction_pct: 60,
+    before_tokens_50t: 2500000,
+    after_tokens_50t: 1000000,
+    cache_hit_gain_pct: 26,
+    mechanism:
+      "Ephemeral agent sandboxes force models to burn repeated setup turns re-cloning repos, reinstalling dependencies, and rediscovering workspace state after every pause. cloudflare/computer (MIT, 11.6k stars) provides @cloudflare/computer, a persistent Durable Object workspace and shell backend so agents resume stateful environments with minimal setup tokens.",
+    rule_snippet: `# Persistent Durable Object Agent Workspace (cloudflare/computer)
+1. Provision a persistent agent workspace using @cloudflare/computer from https://github.com/cloudflare/computer (MIT).
+2. Keep repo checkouts, dependency caches, and build artifacts resident inside the Durable Object workspace across turns and parallel workers.
+3. Eliminate redundant bootstrap/install tool calls so agent token budgets go strictly into editing, testing, and shipping code.`,
+    verification_note:
+      "Verified Jan 2, 2027 via bookmark: https://github.com/cloudflare/computer (MIT, 11.6k stars: @cloudflare/computer persistent Durable Object workspace and shell backend for AI agents).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 88,
+    copies_count: 182,
+    created_at: "2027-01-02T16:19:00Z",
+  },
+  {
+    slug: "google-gemini-api-cli-multimodal-deep-research",
+    title: "google-gemini/gemini-api-cli: Official CLI for Multimodal Generation & Deep Research",
+    tagline:
+      "Offload image/audio/video generation, transcription, and Deep Research from coding agents via one lightweight official Gemini CLI.",
+    category: "parallel-batching",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "multi-agent"],
+    reduction_pct: 64,
+    before_tokens_50t: 2600000,
+    after_tokens_50t: 936000,
+    cache_hit_gain_pct: 24,
+    mechanism:
+      "Stuffing raw audio, video frames, or sprawling multi-page web research into a primary coding-agent context burns massive token budgets and pollutes code-editing focus. google-gemini/gemini-api-cli (Apache-2.0, 6.5k stars) lets coding agents shell out directly to Gemini multimodal generation, transcription, and background Deep Research and ingest only compact output artifacts.",
+    rule_snippet: `# Official Gemini API CLI for Coding Agents (google-gemini/gemini-api-cli)
+1. Install gemini-api from https://github.com/google-gemini/gemini-api-cli (Apache-2.0) in your agent shell environment.
+2. Shell out media transcription, image/video generation, and multi-source Deep Research via CLI instead of attaching heavy raw blobs to the coding thread.
+3. Save structured outputs to local files and read only the concise summary needed for your implementation step.`,
+    verification_note:
+      "Verified Jan 2, 2027 via bookmark: https://github.com/google-gemini/gemini-api-cli (Apache-2.0, 6.5k stars: official Google Gemini API CLI for multimodal generation, transcription, and Deep Research from coding agents).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 87,
+    copies_count: 176,
+    created_at: "2027-01-02T16:20:00Z",
+  },
+  {
+    slug: "poteto-hardware-limits-hot-path-perf-prompt",
+    title: "Hardware-Limits Hot-Path Performance Prompt (@poteto Pattern)",
+    tagline:
+      "Compute real hardware limits in bandwidth, cycles, cores, and frame time, reject premature caches, and keep only measured hot-path gains.",
+    category: "context-diet",
+    tools: ["claude-code", "codex", "antigravity", "cursor", "web-chat"],
+    reduction_pct: 58,
+    before_tokens_50t: 2400000,
+    after_tokens_50t: 1008000,
+    cache_hit_gain_pct: 22,
+    mechanism:
+      "Unconstrained performance prompts cause coding agents to spin for 20+ turns adding speculative caches, redundant abstractions, and unmeasured micro-tweaks that bloat both code and context. The @poteto Jan 1 Hardware-Limits Hot-Path Performance Prompt forces agents to compute exact physical bounds (memory bandwidth, CPU cycles, core count, frame time), reject workarounds until the hot path is genuinely fast, keep only benchmark-verified gains, and leave cold bugfixes dead simple.",
+    rule_snippet: `# Hardware-Limits Hot-Path Performance Prompt (@poteto Jan 1 Pattern)
+1. Compute the hardware ceiling first: memory bandwidth (GB/s), CPU/GPU cycles per item, available cores, and target frame/latency budget.
+2. Reject speculative caches, memoization layers, or workarounds until the core hot-path algorithm and data layout approach the hardware limit.
+3. Benchmark every change, keep ONLY measured wins, revert zero-gain complexity immediately, and keep cold-path bugfixes minimal and simple.`,
+    verification_note:
+      "Verified Jan 2, 2027 via X bookmark (@poteto Jan 1, 2027 Hardware-Limits Hot-Path Performance Prompt pattern: compute hardware limits, reject workarounds until fast, iterate to bounds, keep only measured gains while leaving cold bugfixes simple).",
+    author_handle: "@advancedsuperintelligence",
+    status: "verified",
+    votes_count: 86,
+    copies_count: 174,
+    created_at: "2027-01-02T16:21:00Z",
+  },
 ];
 
 export const SEED_BOUNTIES: EcosystemBounty[] = [
